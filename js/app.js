@@ -15,7 +15,7 @@ function defaults() {
     grade: 6, niveau: { rekenen: 0, taal: 0, papiamentu: 0 }, daylog: {}, review: {}, potion: { streak: 0, last: '', best: 0, total: 0, got: {}, freezeWeek: '' },
     settings: { sound: true, anim: !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), big: false, jokes: true, lang: 'nl', dailyGoal: 10, theme: 'auto', vibrate: false, play: { on: false, from: '07:00', to: '19:30', max: 0 } },
     counters: { correct: 0, answered: 0, quizzes: 0, perfect: 0, bestStreak: 0, timed: 0, pap: 0, hard3: 0, purchases: 0, pets: 0, lessonRuns: 0, games: 0, garden: 0, walks: 0, calls: 0, challenge: 0, secret: 0, piano: 0, questAll: 0 },
-    stickers: [], toured: 0, quests: { day: '', ids: [], base: {}, done: [], s5: 0, all: 0 },
+    stickers: [], lijn: { done: {}, proef: {}, pos: {}, links: {}, trucs: {}, op: '', proefOn: true, stempels: true, stil: false }, toured: 0, quests: { day: '', ids: [], base: {}, done: [], s5: 0, all: 0 },
     lastSetup: { mode: 'practice', diff: 'easy', count: 10, duration: 60 }, subjectsTried: {}, created: Date.now()
   };
 }
@@ -91,6 +91,14 @@ function cleanSave(d) {
   out.toured = d.toured ? 1 : 0;
   const qq = obj(d.quests), strs = (a, n) => (Array.isArray(a) ? a : []).filter(x => typeof x === 'string').slice(0, n).map(x => x.slice(0, 12));
   out.quests = { day: isDay(qq.day) ? qq.day : '', ids: strs(qq.ids, 5), base: map(qq.base, v => num(v)), done: strs(qq.done, 5), s5: qq.s5 ? 1 : 0, all: qq.all ? 1 : 0 };
+  { const J = obj(d.lijn), idOk = x => typeof x === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(x), kOk = x => typeof x === 'string' && /^[a-z]{2,12}\/[a-z0-9-]{1,30}$/.test(x);
+    out.lijn = {
+      done: map(J.done, (v, k) => kOk(k) && Array.isArray(v) ? [...new Set(v.filter(idOk))].slice(0, 40) : undefined),
+      proef: map(J.proef, (v, k) => { v = obj(v); return kOk(k) ? { best: num(v.best, 0, 20), n: num(v.n, 0, 20), passed: v.passed ? 1 : 0, tries: num(v.tries, 0, 9999), hints: num(v.hints, 0, 9999), at: num(v.at, 0, 1e13) } : undefined; }),
+      pos: map(J.pos, (v, k) => { v = obj(v); return kOk(k) && idOk(v.les) ? { les: v.les, beat: pick(v.beat, ['aanpak', 'warm', 'film', 'samen', 'check', 'extra', 'zelf'], 'aanpak') } : undefined; }),
+      links: map(J.links, (v, k) => idOk(k) ? num(v, 0, 1e13) || 1 : undefined),
+      trucs: map(J.trucs, (v, k) => /^[A-Z]\d{2}$/.test(k) ? 1 : undefined),
+      op: kOk(J.op) ? J.op : '', proefOn: J.proefOn !== false, stempels: J.stempels !== false, stil: !!J.stil }; }
   const p = obj(d.potion);
   out.potion = { streak: num(p.streak), best: num(p.best), total: num(p.total), last: isDay(p.last) ? p.last : '', freezeWeek: str(p.freezeWeek, 12), got: map(p.got, v => num(v)) };
   return out;
@@ -239,6 +247,7 @@ function goBack() {
   if ($('#modal').classList.contains('show')) { if ($('#modal').dataset.closable !== '0') closeModal(); return; }
   if (current === 'quiz') return askStop();
   if (current === 'lesson') return lessonBack();
+  if (current === 'leerles') return leerBack();
   if (current === 'game') return stopGame();
   if (current === 'intro' || current === 'map') return;
   navBack = true;
@@ -294,7 +303,7 @@ function openMap() {
     ${sceneHTML(actors)}
     <div class="hero-row"><div class="hello-box"><div class="hello">${t('hi')} <b>${esc(playerName())}</b>!</div><div class="sub">${t('student')}</div></div>
       <div class="bubble pipsay" id="pipsay" aria-live="polite">${pipLine}</div></div>
-    ${potionCard()}
+    ${potionCard()}${typeof leerNextHTML === 'function' ? leerNextHTML() : ''}
     <h2 class="sect">${t('chooseWhere')}</h2>
     <div class="map">${PLACES.map(p => {
       const s = p.subject ? SUBJECT[p.subject] : null, open = placeOpen(p);
@@ -309,6 +318,7 @@ function openMap() {
     SND.click(); p.subject ? openClass(p.subject) : p.open();
   });
   $('#potgo').onclick = () => { SND.click(); startPotion(); };
+  if (typeof leerNextBind === 'function') leerNextBind(el);
   let jk = -1;
   $('#pipjoke').onclick = () => {
     SND.pop(); const pool = JOKES; jk = (jk + 1 + rnd(0, pool.length - 2)) % pool.length; const j = pool[jk];
@@ -348,7 +358,7 @@ function openClass(sid) {
     <div class="topic mix"><div class="t-ico">🎲</div><div class="t-body"><div class="t-name">${t('mix')}</div><div class="t-sub">${t('mixSub')}</div></div>
       <div class="t-btns"><button class="btn small" data-play="${sid}/mix">✨ ${t('practise')}</button></div></div></div></div>`;
   bindCommon(el); placeBind(el, sid); routeBind(el);
-  $$('[data-learn]', el).forEach(b => b.onclick = () => { SND.click(); openLesson(b.dataset.learn, 0, 'class'); });
+  $$('[data-learn]', el).forEach(b => b.onclick = () => { SND.click(); openLeren(b.dataset.learn, 'class'); });
   stagger($$('.topic', el), 'inUp', 40, 120);
   $$('[data-play]', el).forEach(b => b.onclick = () => { SND.click(); openSetup(b.dataset.play); });
   show('class');
@@ -502,6 +512,7 @@ function renderQuestion() {
   move($('#qcard'), 'inUp', { duration: 480 });
   stagger($$('.choice, .tw, .orderpool .ow', $('#qinput')), 'pop', 35, 120, 10);
   quizLabel(q);
+  if (typeof leerAanpakBtn === 'function') leerAanpakBtn(q);
   helpStart();
 }
 function updateBar() {

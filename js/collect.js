@@ -126,10 +126,11 @@ function calendarHTML(y, m) {
 }
 function progressExtras(el) {
   const now = new Date(), h = $('.sect', el); if (!h) return;
-  h.insertAdjacentHTML('afterend', `<div class="pbtns"><button class="btn" id="toalbum">📒 ${t('albumTitle')}</button><button class="btn" id="tobook">📖 ${t('bookTitle')}</button><button class="btn" id="tofriends">🧙 ${t('friendsTitle')}</button></div>${calendarHTML(now.getFullYear(), now.getMonth())}`);
+  h.insertAdjacentHTML('afterend', `<div class="pbtns"><button class="btn" id="toalbum">📒 ${t('albumTitle')}</button><button class="btn" id="tobook">📖 ${t('bookTitle')}</button><button class="btn" id="tofriends">🧙 ${t('friendsTitle')}</button>${typeof openTrucs === 'function' ? `<button class="btn" id="totrucs">📔 ${ls('trucjes')}</button><button class="btn" id="toverb">🔗 ${ls('verbs')}</button>` : ''}</div>${calendarHTML(now.getFullYear(), now.getMonth())}`);
   $('#toalbum', el).onclick = () => { SND.click(); openAlbum(); };
   $('#tobook', el).onclick = () => { SND.click(); openBook(); };
   $('#tofriends', el).onclick = () => { SND.click(); openFriends(); };
+  if ($('#totrucs', el)) { $('#totrucs', el).onclick = () => { SND.click(); openTrucs(); }; $('#toverb', el).onclick = () => { SND.click(); openVerbindingen(); }; }
 }
 function openBook() {
   const el = $('#book'), now = new Date(), y = now.getFullYear(), m = now.getMonth(), ym = `${y}-${pad2(m + 1)}`;

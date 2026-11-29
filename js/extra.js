@@ -192,7 +192,7 @@ function openProgress() {
     <h2 class="sect">${t('badges')}</h2><div class="badges">${BADGES.map(b => `<div class="badge ${D.badges[b[0]] ? 'on' : ''}"><span>${b[1]}</span><b>${b[2]}</b><small>${b[3]}</small></div>`).join('')}</div></div>`;
   bindCommon(el);
   progressExtras(el);
-  $$('[data-learn]', el).forEach(b => b.onclick = () => openLesson(b.dataset.learn, 0, 'class'));
+  $$('[data-learn]', el).forEach(b => b.onclick = () => openLeren(b.dataset.learn, 'class'));
   $$('[data-play]', el).forEach(b => b.onclick = () => openSetup(b.dataset.play));
   show('progress');
 }
@@ -317,6 +317,7 @@ function renderParents() {
   if (parTab === 'set') {
     body = `<label class="lbl">${t('parGrade')}</label><div class="chips">${[1, 2, 3, 4, 5, 6, 7, 8].map(g => `<button class="chip ${D.grade === g ? 'on' : ''}" data-grade="${g}">${g}</button>`).join('')}</div><p class="muted">${t('parGradeInfo')}</p>
       ${niveauParentHTML()}
+      ${typeof leerParentHTML === 'function' ? leerParentHTML() : ''}
       <label class="lbl">${t('parGoal')}</label><div class="chips">${[5, 10, 15, 20].map(g => `<button class="chip ${D.settings.dailyGoal === g ? 'on' : ''}" data-goal="${g}">${g}</button>`).join('')}</div>
       <label class="lbl">${t('themeLbl')}</label><div class="chips">${THEMES.map(k => `<button class="chip ${(D.settings.theme || 'auto') === k ? 'on' : ''}" data-th="${k}">${t('th_' + k)}</button>`).join('')}</div><p class="muted">${t('themeInfo')}</p>
       <label class="lbl">${t('parBackup')}</label><p class="muted">${t('parBackupInfo')}</p>
@@ -332,6 +333,7 @@ function renderParents() {
   $$('[data-tab]', el).forEach(b => b.onclick = () => { parTab = b.dataset.tab; renderParents(); });
   $$('[data-grade]', el).forEach(b => b.onclick = () => { D.grade = +b.dataset.grade; save(); renderParents(); });
   niveauParentBind(el, renderParents);
+  if (typeof leerParentBind === 'function') leerParentBind(el, renderParents);
   if (parTab === 'gezin') gezinParentBind(el, renderParents);
   $$('[data-goal]', el).forEach(b => b.onclick = () => { D.settings.dailyGoal = +b.dataset.goal; save(); renderParents(); });
   $$('[data-th]', el).forEach(b => b.onclick = () => { D.settings.theme = b.dataset.th; save(); applyTheme(); renderParents(); });
@@ -397,7 +399,7 @@ function backupRestore(file) {
   }).catch(() => toast(t('parLoadBad'), 4000));
 }
 function refreshCurrent() {
-  const r = { map: openMap, class: () => openClass(L.subject), wardrobe: openWardrobe, pets: openPets, games: openGames, progress: openProgress, jokes: openJokes, garden: openGarden, party: openParty, setup: renderSetup, lesson: renderLesson, parents: renderParents, album: openAlbum, book: openBook }[current];
+  const r = { map: openMap, class: () => openClass(L.subject), wardrobe: openWardrobe, pets: openPets, games: openGames, progress: openProgress, jokes: openJokes, garden: openGarden, party: openParty, setup: renderSetup, lesson: renderLesson, parents: renderParents, album: openAlbum, book: openBook, leerschool: () => openLeerschool(LEER.key), trucs: openTrucs, verbind: openVerbindingen }[current];
   if (r) r();
 }
 

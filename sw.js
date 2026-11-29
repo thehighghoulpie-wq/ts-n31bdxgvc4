@@ -1,10 +1,13 @@
 // Keeps Toverschool Sterrenlicht working without internet.
 // Change VERSION whenever a file changes, so tablets pick up the new version.
-const VERSION = 'toverschool-v26';
+const VERSION = 'toverschool-v27';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png', './css/app.css',
   './css/modern.css',
   './css/animatie.css',
   './css/duel.css',
+  './css/leerschool.css',
+  './js/leerschool.js', './js/trucs.js', './js/verbindingen.js',
+  './js/les-getallen.js', './js/les-keerdeel.js', './js/les-breuken.js', './js/les-meten.js', './js/les-spelling.js', './js/les-taal.js', './js/les-papiamentu.js', './js/les-jong-rekenen.js', './js/les-jong-taal.js',
   './fonts/fredoka-latin-wght-normal.woff2',
   './fonts/nunito-latin-wght-normal.woff2',
   './js/util.js', './js/i18n.js', './js/visuals.js', './js/art.js',

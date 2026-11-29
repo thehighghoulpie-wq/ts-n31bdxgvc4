@@ -34,6 +34,8 @@ App-taal: Nederlands, Papiamentu of English (de lessen en vragen zelf zijn Neder
 - `js/delight.js` – plezier: Pip-gezichtjes en praten, bliksem bij 5/10 goed, labeltjes, uitdagingsmodus, figuurtjes op de kaart, feestdagen, welkom, voorlezen, Toverspiegel 3.0
 - `js/collect.js` – dagopdrachtjes, Eilandalbum (stickers), karnavalskostuum, Toverboek en stempelkalender
 - `js/games2.js` – Koppelkoorts, Toverpiano, Eilandwandeling en Bellen met Wela
+- `js/leerschool.js` + `css/leerschool.css` – De Leerschool (v27): lessen in 6 stappen (warm-up, filmpje, samen, check, zelf, klaar), Vaste aanpak per onderwerp, uitlegfilmpjes als live SVG (14 modellen), Meesterproef, Trucjesboek, verbindingen, "Volgende stap", ouder-voortgang
+- `js/les-*.js` – de lessen per vakgebied als gegevens (`registerLes`), `js/verbindingen.js` (58 verbindingen), `js/trucs.js` (153 trucs). Controleren: `node tools/check-les.js`
 - `img/scene/` – de Handelskade en de Emmabrug in lagen: lucht, wolken, zee, huizen, brug, lichtjes
 - `sw.js` – offline werken (verhoog `VERSION` na elke wijziging)
 
