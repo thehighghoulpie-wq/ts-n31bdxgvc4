@@ -1,6 +1,6 @@
 // Keeps Toverschool Sterrenlicht working without internet.
 // Change VERSION whenever a file changes, so tablets pick up the new version.
-const VERSION = 'toverschool-v27';
+const VERSION = 'toverschool-v28';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png', './css/app.css',
   './css/modern.css',
   './css/animatie.css',

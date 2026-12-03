@@ -350,7 +350,7 @@ R("rekenen/klok", {
       warm: [N("Wat is 4 × 5?", 20, "Vier vijftallen.", "4 × 5 = 20."), N("Wat is 7 × 5?", 35, "Zeven vijftallen.", "7 × 5 = 35.")],
       film: [
         { say: "De korte wijzer wijst het uur. Hier is het 4 uur.", model: "klok", st: { h: 4, m: 0 } },
-        { say: "De lange wijzer telt minuten. Elk cijfer is 5 minuten.", model: "klok", st: { h: 4, m: 20, sector: { van: 0, tot: 20 } } },
+        { say: "De lange wijzer telt minuten. Elk cijfer is 5 minuten. Hier zijn het er 15.", model: "klok", st: { h: 4, m: 15, sector: { van: 0, tot: 15 } } },
         { say: "Lees de tijd: de lange wijzer staat op de 4. Dat is 20 minuten.", model: "klok", st: { h: 4, m: 20, sector: { van: 0, tot: 20 } },
           jouw: { vraag: "Hoe laat is het?", opties: ["4:20", "4:04", "5:20"], goed: 0 } },
         { say: "Een hele rondte is 360 graden. Elk cijfer is 30 graden.", model: "klok", st: { h: 3, m: 0, sector: { van: 0, tot: 15 } } },
@@ -425,9 +425,9 @@ R("rekenen/klok", {
       film: [
         { say: "De film begint om 14:50 en duurt 1 uur 45. Wanneer is hij uit?", model: "klok", st: { h: 2, m: 50 } },
         { say: "Spring naar een rond punt: 10 minuten naar 15:00.", model: "brug", st: { lo: 0, hi: 105, step: 5, labels: [0, 10, 70, 105], dots: [{ v: 0, label: "14:50", c: "a" }, { v: 10, label: "15:00", c: "b" }], hops: [{ from: 0, to: 10, label: "+ 10 min" }] } },
-        { say: "Tel de stukken op: 1 uur naar 16:00, dan nog 35 minuten.", model: "brug", st: { lo: 0, hi: 105, step: 5, labels: [0, 10, 70, 105], dots: [{ v: 0, label: "14:50", c: "a" }, { v: 10, label: "15:00", c: "b" }, { v: 70, label: "16:00", c: "b" }, { v: 105, label: "16:35", c: "ok" }], hops: [{ from: 0, to: 10, label: "+ 10 min" }, { from: 10, to: 70, label: "+ 1 u" }, { from: 70, to: 105, label: "+ 35 min" }] } },
-        { say: "Het is 16:35. Check: bijna 2 uur na 14:50, dus kort voor 16:50.", model: "klok", st: { h: 4, m: 35 },
-          jouw: { vraag: "Hoe laat is de film uit?", opties: ["16:35", "16:95", "15:95"], goed: 0 } }
+        { say: "Tel de stukken op: 1 uur naar 16:00, dan nog 35 minuten.", model: "brug", st: { lo: 0, hi: 105, step: 5, labels: [0, 10, 70, 105], dots: [{ v: 0, label: "14:50", c: "a" }, { v: 10, label: "15:00", c: "b" }, { v: 70, label: "16:00", c: "b" }, { v: 105, label: "16:35", c: "ok" }], hops: [{ from: 0, to: 10, label: "+ 10 min" }, { from: 10, to: 70, label: "+ 1 u" }, { from: 70, to: 105, label: "+ 35 min" }] } ,
+          jouw: { vraag: "Hoe laat is de film uit?", opties: ["16:35", "16:95", "15:95"], goed: 0 } },
+        { say: "Het is 16:35. Check: bijna 2 uur na 14:50, dus kort voor 16:50.", model: "klok", st: { h: 4, m: 35 } }
       ],
       samen: [
         { stap: "Spring naar een rond punt", q: N("Van 9:45 naar 10:00. Hoeveel minuten?", 15, "Spring naar een rond punt: 45 + 15 = 60.", "9:45 + 15 min = 10:00.", U("minuten")) },

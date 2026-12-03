@@ -639,7 +639,8 @@ wordTopic('letterspap', { naam: 'letters leggen', aanpakNaam: 'De Zeg-Zoek-Leg-C
   scn: (x, jouw) => {
     const [p, , , d, dl] = x, k = {}, lab = {}, ix = Math.max(0, dl.indexOf(d));
     k[ix] = 'klank'; lab[ix] = `klinkt als ${KL[d]}`;
-    return [{ say: `${MK.a}: ${p}. ${MK.b}: ${d}.`, model: 'woord', st: { delen: dl, kleur: k } },
+    return [jouw ? { say: `${MK.a}: ${p}. ${MK.b}.`, model: 'woord', st: { delen: dl } }   // vóór de vraag: de klank nog niet verklappen
+      : { say: `${MK.a}: ${p}. ${MK.b}: ${d}.`, model: 'woord', st: { delen: dl, kleur: k } },
       Object.assign({ say: `${MK.c}. ${MK.d}: ${d} klinkt als ${KL[d]}.`, model: 'woord', st: { delen: dl, kleur: k, label: lab } }, jouw ? { jouw } : {})];
   } });
 

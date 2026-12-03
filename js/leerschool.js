@@ -313,7 +313,7 @@ MODELS.klok = (st, ctx) => {
   }
   o += kg('hh', 0, 0, `<path class="ls-hand hour" d="M${cx} ${cy + 10} L${cx} ${cy - 66}"/>`, { rot: ang('hh', ha), org: `${cx}px ${cy}px` });
   o += kg('mh', 0, 0, `<path class="ls-hand min" d="M${cx} ${cy + 14} L${cx} ${cy - 104}"/>`, { rot: ang('mh', ma), org: `${cx}px ${cy}px` });
-  o += `<circle class="ls-hub" cx="${cx}" cy="${cy}" r="7"/>` + kg('dig', 530, 178, tx(0, 0, tstr(h, m), 'ls-valbig'));
+  o += `<circle class="ls-hub" cx="${cx}" cy="${cy}" r="7"/>` + (st._ask ? '' : kg('dig', 530, 178, tx(0, 0, tstr(h, m), 'ls-valbig')));
   return o;
 };
 MODELS.geld = st => {
@@ -330,7 +330,7 @@ MODELS.geld = st => {
       x += e.w;
     });
   });
-  if (st.totaal !== false) o += kg('tot', MW / 2, 318, tx(0, 0, tri(['Samen', null, 'Total']) + ': ' + euro(sum), 'ls-valbig'));
+  if (st.totaal !== false && !st._ask) o += kg('tot', MW / 2, 318, tx(0, 0, tri(['Samen', null, 'Total']) + ': ' + euro(sum), 'ls-valbig'));
   return o;
 };
 MODELS.grafiek = st => {
@@ -497,16 +497,21 @@ function lsFilmCtl() {
 function lsFilmToggle() {
   if (FP.playing) { FP.playing = false; FP.resume = false; FP.token++; clearTimeout(FP.timer); try { stopSpeech(); } catch (e) { } lsFilmCtl(); return; }
   FP.playing = true;
-  if (FP.i >= FP.scenes.length - 1 && !FP.scenes[FP.i].jouw) { lsFilmGo(0, true, true); return; }
+  if (FP.i >= FP.scenes.length - 1 && !lsJouwOpen(FP.scenes[FP.i])) { lsFilmGo(0, true, true); return; }
   lsFilmGo(FP.i, false, true);
 }
+function lsJouwOpen(sc) { return !!(sc && sc.jouw && sc.jouw.opties && !sc.jouw._done); }
+function lsCapHTML(t) { return `<span class="ls-capt">${esc(t || '')}</span>${FP.noVoice && !FP.stil ? `<small class="ls-novoice">${ls('noVoice')}</small>` : ''}`; }
 function lsFilmGo(i, anim, speak) {
   if (i < 0 || i >= FP.scenes.length) return;
   FP.token++; clearTimeout(FP.timer); try { stopSpeech(); } catch (e) { }
   FP.i = i; const sc = FP.scenes[i], stage = $('#lsstage'); if (!stage) return;
-  lsStage(stage, sc, anim && lsAnimOK());
+  if (sc.jouw) sc.jouw._done = false;
+  // Een "jouw beurt"-scene toont eerst de vorige stand (zonder het antwoord) en laat het antwoord pas zien nadat het kind gekozen heeft.
+  const asking = lsJouwOpen(sc), prev = asking && i > 0 ? FP.scenes[i - 1] : null, shown = prev || sc;
+  lsStage(stage, asking ? Object.assign({}, shown, { st: Object.assign({}, shown.st || {}, { _ask: true }) }) : shown, anim && lsAnimOK());   // _ask: modellen verbergen het antwoord (digitale tijd, totaal)
   stage.setAttribute('aria-hidden', sc.model === 'tekst' ? 'false' : 'true');   // het plaatje is sier; het onderschrift (aria-live) vertelt het
-  $('#lscap').innerHTML = `<span class="ls-capt">${esc(sc.say || '')}</span>${FP.noVoice && !FP.stil ? `<small class="ls-novoice">${ls('noVoice')}</small>` : ''}`;
+  $('#lscap').innerHTML = lsCapHTML(asking ? (prev ? prev.say : '') : sc.say);
   $('#lsfdots').innerHTML = FP.scenes.map((_, k) => `<span class="${k === i ? 'on' : k < i ? 'done' : ''}"></span>`).join('') + `<small>${i + 1} / ${FP.scenes.length}</small>`;
   lsFilmJouw(sc);
   lsFilmCtl();
@@ -514,16 +519,25 @@ function lsFilmGo(i, anim, speak) {
 }
 function lsFilmSpeak() {
   const sc = FP.scenes[FP.i], my = FP.token; if (!lsCanSpeak()) return;
-  const ok = lsSpeak((sc.say || '') + (sc.jouw && sc.jouw.vraag ? ' ' + sc.jouw.vraag : ''), () => {
+  const asking = lsJouwOpen(sc);
+  const ok = lsSpeak(asking ? (sc.jouw.vraag || '') : (sc.say || ''), () => {
     if (my !== FP.token) return;
     FP.timer = setTimeout(() => {
       if (my !== FP.token || !FP.playing) return;
-      if (sc.jouw) { FP.playing = false; FP.resume = true; lsFilmCtl(); return; }   // jouw beurt: even stil, maar niets blokkeert
+      if (asking) { FP.playing = false; FP.resume = true; lsFilmCtl(); return; }   // jouw beurt: even stil, maar niets blokkeert
       if (!lsAnimOK()) { FP.playing = false; lsFilmCtl(); return; }                 // Rustig: stap voor stap
       if (FP.i < FP.scenes.length - 1) lsFilmGo(FP.i + 1, true, true); else { FP.playing = false; lsFilmCtl(); }
     }, 700);
   }, () => { if (my !== FP.token) return; FP.noVoice = true; FP.playing = false; lsFilmGo(FP.i, false, false); });
   if (!ok) { FP.noVoice = true; FP.playing = false; lsFilmCtl(); }
+}
+function lsFilmReveal() {
+  const sc = FP.scenes[FP.i], stage = $('#lsstage'); if (!sc || !sc.jouw || !stage) return;
+  sc.jouw._done = true;
+  lsStage(stage, sc, lsAnimOK());
+  $('#lscap').innerHTML = lsCapHTML(sc.say);
+  if (FP.resume && lsCanSpeak()) { FP.resume = false; FP.playing = true; FP.token++; clearTimeout(FP.timer); try { stopSpeech(); } catch (e) { } lsFilmCtl(); lsFilmSpeak(); }
+  else lsFilmCtl();
 }
 function lsFilmJouw(sc) {
   const box = $('#lsjouw'); if (!box) return;
@@ -534,7 +548,7 @@ function lsFilmJouw(sc) {
     const k = +b.dataset.o, msg = $('#ljmsg');
     if (k === J._s.goed) {
       b.classList.add('right'); b.insertAdjacentHTML('beforeend', ' ✓'); $$('.ls-opt', box).forEach(x => x.disabled = true); msg.textContent = ls('jaHoor'); SND.ok();
-      if (FP.resume && lsAnimOK()) { FP.resume = false; FP.playing = true; const my = FP.token; setTimeout(() => { if (my === FP.token && FP.i < FP.scenes.length - 1) lsFilmGo(FP.i + 1, true, true); else lsFilmCtl(); }, 1000); }
+      const my = FP.token; setTimeout(() => { if (my === FP.token && FP.scenes[FP.i] === sc) lsFilmReveal(); }, 450);
     } else { b.classList.add('tried'); b.disabled = true; b.insertAdjacentHTML('beforeend', ' ↻'); msg.textContent = ls('jouwNee'); SND.click(); }
   });
 }

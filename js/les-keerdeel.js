@@ -156,8 +156,8 @@
         warm: [{ gen: 'rekenen/tafels', diff: 'medium' }, tm(6, 7, 'Bekend: 5 × 7 = 35. Bouw: plus 7.', '35 + 7 = <b>42</b>.')],
         film: [
           bs('Blok: zes rijen van zeven blokjes. 6 × 7 = 42.', B(6, 7)),
-          sc('Elk blokje wordt tien keer groter: 6 × 70. Dat is 420.', 'tabel', { rijen: [['rekensom', '6 × 7', '6 × 70', '6 × 700'], ['uitkomst', 42, 420, 4200]], pijlen: [{ van: 1, naar: 2, label: '×10' }, { van: 2, naar: 3, label: '×10' }] }),
-          sc('Bekend: 6 × 7 = 42. Tel de nullen: één nul erbij, dus 420.', 'tabel', { rijen: [['rekensom', '6 × 7', '6 × 70'], ['uitkomst', 42, 420]], pijlen: [{ van: 1, naar: 2, label: '+ 1 nul' }] }, jw('Wat is 6 × 70?', ['420', '42', '4200'], 0)),
+          sc('Elk blokje wordt tien keer groter: 6 × 70. Dat is 420.', 'tabel', { rijen: [['rekensom', '6 × 7', '6 × 70', '6 × 700'], ['uitkomst', 42, 420, 4200]], pijlen: [{ van: 1, naar: 2, label: '×10' }, { van: 2, naar: 3, label: '×10' }] }, jw('Wat is 6 × 70?', ['420', '42', '4200'], 0)),
+          sc('Bekend: 6 × 7 = 42. Tel de nullen: één nul erbij, dus 420.', 'tabel', { rijen: [['rekensom', '6 × 7', '6 × 70'], ['uitkomst', 42, 420]], pijlen: [{ van: 1, naar: 2, label: '+ 1 nul' }] }),
           sc('Bouw: bij 60 × 70 zijn het twee nullen. Dus 4200.', 'tabel', { rijen: [['rekensom', '6 × 7', '60 × 70'], ['uitkomst', 42, 4200]], pijlen: [{ van: 1, naar: 2, label: '+ 2 nullen' }] }),
           sc('Bekijk: 60 × 70 is ongeveer 6 tientallen keer 7 tientallen. 4200 past.', 'tekst', { html: '<b>6 × 7 = 42</b><br>600 × 7 = 4200<br>60 × 70 = 4200' })
         ],

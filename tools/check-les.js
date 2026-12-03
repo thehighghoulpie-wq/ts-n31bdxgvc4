@@ -81,6 +81,16 @@ function checkScene(where, sc, noSay) {
   if (!noSay) { if (!sc.say) E(where, 'scene without say'); else if (words(sc.say) > 14) W(where, `say ${words(sc.say)} words (max 14)`); }
   if (sc.jouw && !(sc.jouw.opties && sc.jouw.goed >= 0 && sc.jouw.goed < sc.jouw.opties.length)) E(where, 'jouw needs opties + goed index');
 }
+// A "jouw" question must not be answered by what the child sees BEFORE answering (the previous scene's picture/caption).
+function checkLeak(where, sc, prev) {
+  if (!sc.jouw || !sc.jouw.opties) return;
+  if (!prev) return W(where, 'jouw question on the first scene (nothing to show before the answer)');
+  const ans = String(sc.jouw.opties[sc.jouw.goed]).replace(/^[€\s]+/, '').replace(/\s*(cm|mm|dm|km|kg|ml|dl|g|m|l|uur|min|ct|cent|graden?|euro)\b.*$/i, '').trim();
+  if (ans.length < 2) return;
+  const seen = (prev.say || '') + ' ' + JSON.stringify(prev.st || {});
+  const esc = ans.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if (new RegExp('(^|[^0-9,.])' + esc + '([^0-9]|$)').test(seen)) W(where, `answer "${sc.jouw.opties[sc.jouw.goed]}" already visible in the previous scene` + (process.env.LEAKV ? ` | Q: ${sc.jouw.vraag} | prev: ${prev.say}` : ''));
+}
 const list = x => Array.isArray(x) ? x : x ? [x] : [];
 
 for (const [key, d] of Object.entries(LES)) {
@@ -98,7 +108,7 @@ for (const [key, d] of Object.entries(LES)) {
     if (!l.id || ids.has(l.id)) E(w, 'missing or duplicate id'); ids.add(l.id);
     if (!l.titel) E(w, 'no titel'); if (!l.doel) E(w, 'no doel'); else if (words(l.doel) > 12) W(w, `doel ${words(l.doel)} words`);
     list(l.warm).forEach((q, j) => checkQ(`${w}.warm${j}`, q, lezen));
-    if (!Array.isArray(l.film) || l.film.length < 2) E(w, 'film needs ≥2 scenes'); else { l.film.forEach((s, j) => checkScene(`${w}.film${j}`, s)); if (l.film.filter(s => s.jouw).length > 2) W(w, 'more than 2 jouw pauses'); }
+    if (!Array.isArray(l.film) || l.film.length < 2) E(w, 'film needs ≥2 scenes'); else { l.film.forEach((s, j) => { checkScene(`${w}.film${j}`, s); checkLeak(`${w}.film${j}`, s, l.film[j - 1]); }); if (l.film.filter(s => s.jouw).length > 2) W(w, 'more than 2 jouw pauses'); }
     const sm = list(l.samen); if (sm.length < 2) E(w, 'samen needs ≥2 items'); sm.forEach((s, j) => { if (s.stap && words(s.stap) > 12) W(`${w}.samen${j}`, 'stap too long'); checkQ(`${w}.samen${j}`, s.q || s, lezen); });
     const ck = list(l.check); if (ck.length < 3) E(w, 'check needs 3 items'); ck.forEach((q, j) => checkQ(`${w}.check${j}`, q, lezen));
     if (!l.extra) E(w, 'no extra uitleg'); else { list(l.extra.film).forEach((s, j) => checkScene(`${w}.extra.film${j}`, s)); list(l.extra.q).forEach((q, j) => checkQ(`${w}.extra${j}`, q, lezen)); }
