@@ -22,7 +22,7 @@ sandbox.addEventListener = () => {}; sandbox.removeEventListener = () => {}; san
 vm.createContext(sandbox);
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const order = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]).filter(s => !/sw-register|animatie|duel/.test(s));
+const order = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]).filter(s => !/sw-register|js\/start|animatie|duel|av-baas|ouder/.test(s));
 const extra = process.argv.slice(2);
 const content = extra.length ? extra : fs.readdirSync(path.join(ROOT, 'js')).filter(f => /^les-.*\.js$/.test(f) || f === 'verbindingen.js').map(f => 'js/' + f);
 // a minimal registerLes if the engine is not loaded yet
@@ -113,7 +113,7 @@ for (const [key, d] of Object.entries(LES)) {
     const ck = list(l.check); if (ck.length < 3) E(w, 'check needs 3 items'); ck.forEach((q, j) => checkQ(`${w}.check${j}`, q, lezen));
     if (!l.extra) E(w, 'no extra uitleg'); else { list(l.extra.film).forEach((s, j) => checkScene(`${w}.extra.film${j}`, s)); list(l.extra.q).forEach((q, j) => checkQ(`${w}.extra${j}`, q, lezen)); }
     if (!l.zelf) E(w, 'no zelf'); else if (Array.isArray(l.zelf)) l.zelf.forEach((q, j) => checkQ(`${w}.zelf${j}`, q, lezen)); else checkQ(`${w}.zelf`, l.zelf, lezen);
-    if (!l.pip || !l.pip.opties || !(l.pip.goed >= 0 && l.pip.goed < l.pip.opties.length)) E(w, 'pip needs vraag/opties/goed');
+    if (!l.mek || !l.mek.opties || !(l.mek.goed >= 0 && l.mek.goed < l.mek.opties.length)) E(w, 'mek needs vraag/opties/goed');
     list(l.trucs).forEach(t => TRUC[t] || E(w, `unknown trick ${t}`));
     if (l.verbinding && Object.keys(VB).length && !VB[l.verbinding]) W(w, `verbinding '${l.verbinding}' not (yet) in verbindingen.js`);
   });

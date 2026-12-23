@@ -15,7 +15,8 @@ function defaults() {
     grade: 6, niveau: { rekenen: 0, taal: 0, papiamentu: 0 }, daylog: {}, review: {}, potion: { streak: 0, last: '', best: 0, total: 0, got: {}, freezeWeek: '' },
     settings: { sound: true, anim: !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), big: false, jokes: true, lang: 'nl', dailyGoal: 10, theme: 'auto', vibrate: false, play: { on: false, from: '07:00', to: '19:30', max: 0 } },
     counters: { correct: 0, answered: 0, quizzes: 0, perfect: 0, bestStreak: 0, timed: 0, pap: 0, hard3: 0, purchases: 0, pets: 0, lessonRuns: 0, games: 0, garden: 0, walks: 0, calls: 0, challenge: 0, secret: 0, piano: 0, questAll: 0 },
-    stickers: [], lijn: { done: {}, proef: {}, pos: {}, links: {}, trucs: {}, op: '', proefOn: true, stempels: true, stil: false }, toured: 0, quests: { day: '', ids: [], base: {}, done: [], s5: 0, all: 0 },
+    av: { h: {}, terug: {}, mis: {}, uit: {}, baas: {}, woord: {}, stem: 0, glad: 0, laatst: '', sok: 0, geheim: [], fles: '' },
+    stickers: [], lijn: { done: {}, proef: {}, pos: {}, links: {}, trucs: {}, op: '', proefOn: true, stempels: true, stil: false }, toured: 0, ploeg: 0, maat: '', quests: { day: '', ids: [], base: {}, done: [], s5: 0, all: 0 },
     lastSetup: { mode: 'practice', diff: 'easy', count: 10, duration: 60 }, subjectsTried: {}, created: Date.now()
   };
 }
@@ -38,13 +39,13 @@ function cleanSave(d) {
   out.stars = num(d.stars); out.starsTotal = num(d.starsTotal); out.grade = num(d.grade || 6, 1, 8);
   { const I = obj(d.island), WID = ['strand', 'bos', 'stad', 'rif', 'ruimte'];
     const cleanBoard = bd => { bd = obj(bd); const cells = {}, floor = {};
-      for (const [k, v] of Object.entries(obj(bd.cells)).slice(0, 80)) { const m = /^(\d),(\d)$/.exec(k), it = obj(v); if (m && +m[1] < 8 && +m[2] < 6 && /^[a-z]{2,12}$/.test(String(it.id))) cells[k] = { id: it.id, st: num(it.st, 0, 3), c: num(it.c, 0, 7) }; }
+      for (const [k, v] of Object.entries(obj(bd.cells)).slice(0, 80)) { const m = /^(\d),(\d)$/.exec(k), it = obj(v); if (m && +m[1] < 8 && +m[2] < 6 && /^[a-z]{2,12}$/.test(String(it.id))) cells[k] = { id: OUD[it.id] || it.id, st: num(it.st, 0, 3), c: num(it.c, 0, 7) }; }
       for (const [k, v] of Object.entries(obj(bd.floor)).slice(0, 80)) if (/^\d,\d$/.test(k)) floor[k] = num(v, 0, 2);
       return { cells, floor }; };
     const act = cleanBoard(I), worlds = {}, world = pick(I.world, WID, 'strand');
     for (const [k, v] of Object.entries(obj(I.worlds)).slice(0, 6)) if (WID.includes(k)) worlds[k] = cleanBoard(v);
     worlds[world] = act;   // het open eiland en zijn bewaarde plek zijn hetzelfde
-    out.island = { cells: act.cells, floor: act.floor, world, worlds, tod: pick(I.tod, ['dag', 'avond', 'nacht'], 'dag'), owned: (Array.isArray(I.owned) ? I.owned : []).filter(x => typeof x === 'string' && /^[a-z]{2,12}$/.test(x)).slice(0, 20), got: num(I.got, 0, 9999) }; }
+    out.island = { cells: act.cells, floor: act.floor, world, worlds, tod: pick(I.tod, ['dag', 'avond', 'nacht'], 'dag'), owned: (Array.isArray(I.owned) ? I.owned : []).filter(x => typeof x === 'string' && /^[a-z]{2,12}$/.test(x)).map(x => OUD[x] || x).slice(0, 20), got: num(I.got, 0, 9999) }; }
   out.parentStars = (Array.isArray(d.parentStars) ? d.parentStars : []).slice(0, 30).map(x => { x = obj(x); return { d: isDay(x.d) ? x.d : '', n: num(x.n, 1, 3), who: str(x.who, 12), why: str(x.why, 80), seen: !!x.seen }; }).filter(x => x.d);
   out.niveau = { rekenen: num((+obj(d.niveau).rekenen) || 0, -3, 3), taal: num((+obj(d.niveau).taal) || 0, -3, 3), papiamentu: num((+obj(d.niveau).papiamentu) || 0, -3, 3) }; out.created = num(d.created, 0, 1e13) || Date.now();
   const cleanLook = lk => {
@@ -64,7 +65,7 @@ function cleanSave(d) {
   };
   if (d.profile && typeof d.profile === 'object') out.profile = { name: str(d.profile.name, 16), look: cleanLook(d.profile.look) };
   out.chars = (Array.isArray(d.chars) ? d.chars : []).slice(0, 8).map(c => { c = obj(c); return { name: str(c.name, 16), look: cleanLook(c.look) }; });
-  { const BG = ['dag', 'avond', 'nacht', 'strand', 'zee', 'klas', 'bos', 'feest', 'haven'], MD = FACES.map(f => f[0]), act = a => /^(me|pip|pet|nova|kiko|maanlicht|yuana|dax|c[0-7])$/.test(a) ? a : 'me';
+  { const BG = ['dag', 'avond', 'nacht', 'strand', 'zee', 'klas', 'bos', 'feest', 'haven'], MD = FACES.map(f => f[0]), act = a => { a = OUD[a] || a; return /^(me|pet|c[0-7])$/.test(a) || WIE[a] ? a : 'me'; };
     out.strips = (Array.isArray(d.strips) ? d.strips : []).slice(0, 6).map(sv => { sv = obj(sv); return { title: str(sv.title, 20), panels: (Array.isArray(sv.panels) ? sv.panels : []).slice(0, 4).map(p => { p = obj(p); const sd = x => { x = obj(x); return { a: act(x.a), m: pick(x.m, MD, 'blij') }; }; return { bg: pick(p.bg, BG, 'dag'), l: sd(p.l), r: sd(p.r), tl: str(p.tl, 40), tr: str(p.tr, 40) }; }) }; }).filter(sv => sv.panels.length); }
   out.colorPresets = (Array.isArray(d.colorPresets) ? d.colorPresets : []).filter(x => typeof x === 'string' && /^#[0-9a-fA-F]{6}$/.test(x)).slice(0, 12);
   for (const k of Object.keys(def.owned)) { const ids = ITEMS[k].map(i => i.id); out.owned[k] = [...new Set([...def.owned[k], ...(Array.isArray(obj(d.owned)[k]) ? d.owned[k] : []).filter(x => ids.includes(x))])]; }
@@ -88,7 +89,7 @@ function cleanSave(d) {
   const ls = obj(d.lastSetup);
   out.lastSetup = { mode: pick(ls.mode, ['practice', 'timed'], 'practice'), diff: pick(ls.diff, ['easy', 'medium', 'hard'], 'easy'), count: pick(+ls.count, [5, 10, 15, 20], 10), duration: pick(+ls.duration, [60, 120, 300], 60) };
   out.stickers = (Array.isArray(d.stickers) ? d.stickers : []).filter(x => typeof x === 'string').map(x => x.slice(0, 20)).slice(0, 60);
-  out.toured = d.toured ? 1 : 0;
+  out.toured = d.toured ? 1 : 0; out.ploeg = d.ploeg ? 1 : 0; out.maat = typeof d.maat === 'string' ? d.maat.slice(0, 12) : '';
   const qq = obj(d.quests), strs = (a, n) => (Array.isArray(a) ? a : []).filter(x => typeof x === 'string').slice(0, n).map(x => x.slice(0, 12));
   out.quests = { day: isDay(qq.day) ? qq.day : '', ids: strs(qq.ids, 5), base: map(qq.base, v => num(v)), done: strs(qq.done, 5), s5: qq.s5 ? 1 : 0, all: qq.all ? 1 : 0 };
   { const J = obj(d.lijn), idOk = x => typeof x === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(x), kOk = x => typeof x === 'string' && /^[a-z]{2,12}\/[a-z0-9-]{1,30}$/.test(x);
@@ -99,6 +100,14 @@ function cleanSave(d) {
       links: map(J.links, (v, k) => idOk(k) ? num(v, 0, 1e13) || 1 : undefined),
       trucs: map(J.trucs, (v, k) => /^[A-Z]\d{2}$/.test(k) ? 1 : undefined),
       op: kOk(J.op) ? J.op : '', proefOn: J.proefOn !== false, stempels: J.stempels !== false, stil: !!J.stil }; }
+  { const A = obj(d.av), idOk = k => /^[a-z0-9_-]{1,40}$/i.test(k), kOk = x => typeof x === 'string' && /^[a-z]{2,12}\/[a-z0-9-]{1,30}$/.test(x);   // de avonturen
+    out.av = {
+      h: map(A.h, (v, k) => { v = obj(v); return idOk(k) ? { s: num(v.s, 0, 6), klaar: v.klaar ? 1 : 0, ster: num(v.ster, 0, 3), n: num(v.n, 0, 9999), at: num(v.at, 0, 1e13), niv: num(v.niv, 0, 4) } : undefined; }),
+      terug: map(A.terug, (v, k) => { v = obj(v); return idOk(k) && isDay(v.due) ? { b: num(v.b, 0, 4), due: v.due } : undefined; }),
+      mis: map(A.mis, (v, k) => { v = obj(v); return idOk(k) ? { n: num(v.n, 0, 9999), d: isDay(v.d) ? v.d : '', k: kOk(v.k) ? v.k : '', w: num(v.w, 0, 9999) } : undefined; }),
+      uit: map(A.uit, (v, k) => idOk(k) ? num(v, 0, 99) : undefined), baas: map(A.baas, (v, k) => idOk(k) ? num(v, 0, 9999) : undefined),
+      woord: map(A.woord, (v, k) => { v = obj(v); return isDay(v.due) ? { b: num(v.b, 0, 6), due: v.due } : undefined; }),
+      stem: A.stem ? 1 : 0, glad: 0, laatst: kOk(A.laatst) ? A.laatst : '', sok: num(A.sok, 0, 9999), geheim: (Array.isArray(A.geheim) ? A.geheim : []).filter(x => typeof x === 'string' && idOk(x)).slice(0, 60), fles: isDay(A.fles) ? A.fles : '' }; }
   const p = obj(d.potion);
   out.potion = { streak: num(p.streak), best: num(p.best), total: num(p.total), last: isDay(p.last) ? p.last : '', freezeWeek: str(p.freezeWeek, 12), got: map(p.got, v => num(v)) };
   return out;
@@ -122,7 +131,7 @@ const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return 
 const topicFits = tp => { if (!tp.grades) return true; const g = typeof effGrade === 'function' ? effGrade(tp.subject) : D.grade; return g >= tp.grades[0] && g <= tp.grades[1]; };
 function logDay(sec, ok) {
   const d = D.daylog[today()] || (D.daylog[today()] = { sec: 0, q: 0, ok: 0 });
-  d.sec += sec; d.q++; if (ok) d.ok++;
+  d.sec += sec; d.q++; if (ok) d.ok++; if (!D.days.includes(today())) { D.days.push(today()); if (D.days.length > 400) D.days = D.days.slice(-400); }
   const keys = Object.keys(D.daylog); if (keys.length > 120) delete D.daylog[keys.sort()[0]];
 }
 function dayStreak() {
@@ -249,11 +258,13 @@ function goBack() {
   if (current === 'lesson') return lessonBack();
   if (current === 'leerles') return leerBack();
   if (current === 'game') return stopGame();
+  if (current === 'avontuur') return avStopVraag();
   if (current === 'intro' || current === 'map') return;
   navBack = true;
   if (current === 'results' && S.potion) return openMap();
   const p = PARENT[current] || 'map';
   if (p === 'class' && L.subject) return openClass(L.subject);
+  if (p === 'wereld' && typeof openWereld === 'function') return openWereld(L.subject);
   if (p === 'games') return openGames();
   if (p === 'progress') return openProgress();
   openMap();
@@ -280,7 +291,7 @@ function placeOpen(p) { return D.starsTotal >= p.need; }
 function topbar(title = '') {
   return `<div class="topbar"><button class="iconbtn" data-act="settings" aria-label="Instellingen">⚙️</button>
     <div class="tb-title">${title}</div>
-    <div class="tb-stats"><span class="pill star">⭐ <b class="starcount">${D.stars}</b></span>${dayStreak() ? `<span class="pill fire">🔥 ${dayStreak()}</span>` : ''}</div></div>`;
+    <div class="tb-stats"><span class="pill star">⭐ <b class="starcount">${D.stars}</b></span></div></div>`;
 }
 function bindCommon(root) {
   $$('[data-act="settings"]', root).forEach(b => b.onclick = openSettings);
@@ -295,17 +306,18 @@ function openMap() {
   if (!D.profile) return openIntro();
   checkUnlocks(true);
   const el = $('#map');
-  const pipLine = kies(tList(PIP_HELLO, PIPHELLO_I18N));
-  // je eigen tovenaar, je huisdier en Pip staan op de Emmabrug in Willemstad
-  const actors = `<div class="actors">${look().pet !== 'geen' ? petSVG(look().pet, 'actor-pet') : ''}<button class="actor me" id="meact" aria-label="${esc(playerName())}">${avatarSVG(look())}</button>
-    <button class="actor pip-actor" id="pipjoke" aria-label="${t('pipJokeBtn')}">${pipSVG('blij')}</button></div>`;
+  const mekLine = kies(tList(MEK_HELLO, MEKHELLO_I18N)), wvThuis = typeof wereldKaart === 'function';
+  const maat = wvThuis && wvMaat() !== 'mek' ? `<button class="actor maat-actor" id="maatact" aria-label="${esc(AVWIE[wvMaat()].n)}">${figuur(wvMaat(), 'blij')}</button>` : '';
+  // je eigen tovenaar, je huisdier en Mek staan op de Emmabrug in Willemstad
+  const actors = `<div class="actors">${look().pet !== 'geen' ? petSVG(look().pet, 'actor-pet') : ''}<button class="actor me" id="meact" aria-label="${esc(playerName())}">${avatarSVG(look())}</button>${maat}
+    <button class="actor mek-actor" id="mekjoke" aria-label="${t('mekJokeBtn')}">${mekSVG('blij')}</button></div>`;
   el.innerHTML = topbar(t('appName')) + `<div class="wrap">
     ${sceneHTML(actors)}
     <div class="hero-row"><div class="hello-box"><div class="hello">${t('hi')} <b>${esc(playerName())}</b>!</div><div class="sub">${t('student')}</div></div>
-      <div class="bubble pipsay" id="pipsay" aria-live="polite">${pipLine}</div></div>
-    ${potionCard()}${typeof leerNextHTML === 'function' ? leerNextHTML() : ''}
+      <div class="bubble meksay" id="meksay" aria-live="polite">${mekLine}</div></div>
+    ${wvThuis ? verderHTML() + wereldKaart() : ''}<div class="wv-onder" id="wvonder">${potionCard()}</div>${wvThuis ? '' : typeof leerNextHTML === 'function' ? leerNextHTML() : ''}${typeof ploegStrip === 'function' ? ploegStrip() : ''}
     <h2 class="sect">${t('chooseWhere')}</h2>
-    <div class="map">${PLACES.map(p => {
+    <div class="map dok">${PLACES.filter(p => !p.subject).map(p => {
       const s = p.subject ? SUBJECT[p.subject] : null, open = placeOpen(p);
       return `<button class="place ${open ? '' : 'locked'} ${s ? 'cls' : ''}" data-p="${p.id}" style="${s ? `--pc:${s.color};--pl:${s.light}` : ''}">
         <span class="p-art">${placeArt(p.id)}</span><span class="p-name">${p.name}</span><span class="p-sub">${open ? p.sub : `🔒 ${t('needStars', { n: p.need - D.starsTotal })}`}</span></button>`;
@@ -318,14 +330,15 @@ function openMap() {
     SND.click(); p.subject ? openClass(p.subject) : p.open();
   });
   $('#potgo').onclick = () => { SND.click(); startPotion(); };
-  if (typeof leerNextBind === 'function') leerNextBind(el);
+  if (wvThuis) wereldBind(el); else if (typeof leerNextBind === 'function') leerNextBind(el);
+  const ma = $('#maatact'); if (ma) ma.onclick = () => { const w = WIE[wvMaat()]; tone([w.toon, w.toon * 1.35], .07, 'triangle', .04); move(ma, 'hop'); sparkleBurst(ma, 8, ['💜', '✨']); figEven($('.fig', ma), kies(['feral', 'lach', 'hart', 'dans']), 1800, 'blij'); $('#meksay').innerHTML = `<b>${esc(w.name)}:</b> ${tri(kies([w.line, [w.grap], [w.gewoonte]].filter(Boolean)))}`; move($('#meksay'), 'pop'); };
   let jk = -1;
-  $('#pipjoke').onclick = () => {
+  $('#mekjoke').onclick = () => {
     SND.pop(); const pool = JOKES; jk = (jk + 1 + rnd(0, pool.length - 2)) % pool.length; const j = pool[jk];
-    $('#pipsay').innerHTML = `<b>${j[0]}</b><br><span class="punch">${j[1]}</span>`;
-    pipReact($('#pipjoke'), 'lach');
-    sparkleBurst($('#pipjoke'), 8);   // Pip niest glitter
-    move($('#pipsay'), 'pop');
+    $('#meksay').innerHTML = `<b>${j[0]}</b><br><span class="punch">${j[1]}</span>`;
+    mekReact($('#mekjoke'), 'lach');
+    sparkleBurst($('#mekjoke'), 8);   // glitters van het lachen
+    move($('#meksay'), 'pop');
   };
   $('#meact').onclick = () => { SND.pop(); move($('#meact .avatar'), 'hop'); sparkleBurst($('#meact'), 10, glitterSyms()); };
   show('map');
@@ -463,7 +476,7 @@ function startQuiz() {
       <div class="qcard card" id="qcard"><div class="qtopic" id="qtopic"></div><div class="qtext" id="qtext"></div><div class="qvis" id="qvis"></div>
         <div class="qhelp"><button class="btn small ghost" id="qhint">${t('how')}</button><button class="btn small ghost" id="qskip">${t('dunno')}</button></div>
         <div class="hintbox" id="hintbox"></div></div>
-      <div class="qside"><div class="qme" id="qme">${avatarSVG(look(), 'blij', 'small')}</div><div class="qpip" id="qpip">${pipSVG('blij')}</div>${look().pet !== 'geen' ? petSVG(look().pet, 'qpet') : ''}${S.potion ? `<div class="potbottle" id="potb">${potionSVG(0, nextPotion()[1])}</div>` : ''}</div>
+      <div class="qside"><div class="qme" id="qme">${avatarSVG(look(), 'blij', 'small')}</div><div class="qmek" id="qmek">${mekSVG('blij')}</div><div class="bubble qroep" id="qroep" aria-live="polite"></div>${look().pet !== 'geen' ? petSVG(look().pet, 'qpet') : ''}${S.potion ? `<div class="potbottle" id="potb">${potionSVG(0, nextPotion()[1])}</div>` : ''}</div>
     </div>
     <div class="qinput" id="qinput"></div>
     <div class="fb" id="fb"></div>
@@ -508,7 +521,7 @@ function renderQuestion() {
   $('#qme').innerHTML = avatarSVG(look(), 'blij', 'small');
   S.qStart = Date.now();
   renderInput(); updateBar();
-  if (S.pipMood !== 'blij') { $('#qpip').innerHTML = pipSVG('blij'); S.pipMood = 'blij'; }
+  if (S.mekMood !== 'blij') { $('#qmek').innerHTML = mekSVG('blij'); S.mekMood = 'blij'; }
   move($('#qcard'), 'inUp', { duration: 480 });
   stagger($$('.choice, .tw, .orderpool .ow', $('#qinput')), 'pop', 35, 120, 10);
   quizLabel(q);
@@ -696,12 +709,12 @@ function record(q, ok, g) {
 function feedback(ok, g, choiceIdx) {
   const q = S.q, timed = S.mode === 'timed';
   if (q.kind === 'choice') $$('.choice').forEach((b, i) => { b.disabled = true; if (i === q.answer) b.classList.add('right'); else if (i === choiceIdx) b.classList.add('wrong'); });
-  if (KINDS[q.kind] && KINDS[q.kind].mark) KINDS[q.kind].mark(q, g);
+  if (KINDS[q.kind] && KINDS[q.kind].mark) try { KINDS[q.kind].mark(q, g.skip && KINDS[q.kind].guess ? KINDS[q.kind].guess() || g : g); } catch (e) { /* overslaan zonder antwoord: niets om te kleuren */ }
   if (q.kind === 'tap') $$('.tw').forEach(b => { const i = +b.dataset.t; b.disabled = true; if (q.answer.includes(i)) b.classList.add('right'); else if (S.sel.has(i)) b.classList.add('wrong'); });
   updateBar();
   const chosen = choiceIdx != null ? $$('.choice')[choiceIdx] : null;
   if (ok) {
-    S.pipMood = pipJoyMood(); pipReact($('#qpip'), S.pipMood);
+    S.mekMood = mekJoyMood(); mekReact($('#qmek'), S.mekMood);
     move(chosen || $('#ansrow') || $('.tapzin') || $('.orderbuilt') || $('.xk'), 'jelly');
     move($('#qbarfill'), 'jelly', { duration: 420 });
     $('#qme').innerHTML = avatarSVG(look(), 'lach', 'small casting');
@@ -719,7 +732,7 @@ function feedback(ok, g, choiceIdx) {
   }
   SND.boing(); delightWrong();
   $('#qme').innerHTML = avatarSVG(look(), 'oeps', 'small');
-  S.pipMood = 'oeps'; pipReact($('#qpip'), 'oeps');
+  S.mekMood = 'oeps'; mekReact($('#qmek'), 'oeps');
   if (chosen) { move(chosen, 'nope'); move($$('.choice')[q.answer], 'jelly', { delay: 260 }); }
   const fb = $('#fb'), [fe, ft] = kies(FAILS);
   $('#quiz').classList.add('showfb');
@@ -733,7 +746,7 @@ function feedback(ok, g, choiceIdx) {
   const tk = q.topic.key;
   if (S.wrongByTopic[tk] >= 3 && !S.suggested[tk] && q.topic.lesson) {
     S.suggested[tk] = 1;
-    sugg = `<div class="suggest">${pipSVG('blij', 'tiny')}<div><b>Pip:</b> ${t('suggestQ', { t: tTopic(q.topic) })}<div class="sbtns"><button class="btn small" id="fblesson">${t('toLesson')}</button></div></div></div>`;
+    sugg = `<div class="suggest">${mekSVG('blij', 'tiny')}<div><b>Mek:</b> ${t('suggestQ', { t: tTopic(q.topic) })}<div class="sbtns"><button class="btn small" id="fblesson">${t('toLesson')}</button></div></div></div>`;
   }
   fb.innerHTML = `<div class="fb-in"><div class="fb-fun">${D.settings.jokes ? `<span class="fb-emo">${fe}</span><span>${ft}</span>` : `<span class="fb-emo">💫</span><span>${t('almost')}</span>`}</div>
     <div class="fb-comfort">${kies(tList(COMFORT, COMFORT_I18N))}</div>
@@ -750,7 +763,7 @@ function feedback(ok, g, choiceIdx) {
 function returnToQuiz() { show('quiz'); resume(); }
 function askStop() {
   pause();
-  modal(`<div class="m-ico">${pipSVG('oeps')}</div><h2>${t('stopQ')}</h2><p>${t('stopSub')}</p>`,
+  modal(`<div class="m-ico">${mekSVG('oeps')}</div><h2>${t('stopQ')}</h2><p>${t('stopSub')}</p>`,
     [{ label: t('goOn'), cls: 'primary', fn: resume }, { label: t('stop'), cls: 'ghost', fn: () => { stopTimer(); clearTimeout(S.autoT); S.answered ? finish(true) : S.potion ? openMap() : openClass(S.subject); } }]);
 }
 
@@ -786,7 +799,7 @@ function finish(stopped = false) {
 function renderResults(r) {
   const s = subjOf(), el = $('#results'), acc = S.answered ? Math.round(S.correct / S.answered * 100) : 0, P = r.potion;
   const title = t('r' + r.stars);
-  const pipsay = t(r.stars === 3 ? 'pip3' : r.stars >= 1 ? 'pip1' : 'pip0');
+  const meksay = t(r.stars === 3 ? 'mek3' : r.stars >= 1 ? 'mek1' : 'mek0');
   const weakTopic = Object.entries(S.wrongByTopic).sort((a, b) => b[1] - a[1])[0];
   const suggestLesson = (acc < 60 || (weakTopic && weakTopic[1] >= 3)) && weakTopic && TOPIC[weakTopic[0]].lesson;
   el.innerHTML = backbar(t('results')) + `<div class="wrap narrow" style="--sc:${s.color};--sl:${s.light};--sd:${s.dark}">
@@ -795,10 +808,10 @@ function renderResults(r) {
       <h2>${title}</h2>
       <div class="bigstars">${[1, 2, 3].map(i => `<span class="${i <= r.stars ? 'on' : ''}" style="--d:${i * 220}ms">${STARICO(i <= r.stars)}</span>`).join('')}</div>
       <div class="res-grid"><div><b data-n="${S.correct}">${S.correct}</b><span>${t('ofRight', { n: S.answered })}</span></div><div><b data-n="${S.score}">${S.score}</b><span>${t('points')}</span></div><div><b data-n="${S.bestStreak}">${S.bestStreak}</b><span>${t('bestStreak')}</span></div><div class="gold"><b data-n="${r.earned}" data-pre="+">+${r.earned}</b><span>${t('magicStars')}</span></div></div>
-      ${P && !P.again ? `<div class="potdone">${potionSVG(1, POTIONS[P.potion][1], 'big')}<div><b>${t('potReady', { p: potionName(P.potion) })}</b><br>🔥 ${streakTxt(P.streak)}${P.warm ? `<br><small>${t('potWarm')}</small>` : ''}</div></div>` : ''}
+      ${P && !P.again ? `<div class="potdone">${potionSVG(1, POTIONS[P.potion][1], 'big')}<div><b>${t('potReady', { p: potionName(P.potion) })}</b>${P.warm ? `<br><small>${t('potWarm')}</small>` : ''}</div></div>` : ''}
       ${P && P.again ? `<div class="potdone"><div>${t('potExtra')}</div></div>` : ''}
       ${r.isRecord && !S.potion ? `<div class="banner">${t('newRecord')} ${r.prev ? `(${t('was')} ${r.prev})` : ''}</div>` : ''}
-      <div class="pipline">${pipSVG(r.stars >= 2 ? 'lach' : 'blij', 'tiny')}<span>${pipsay}</span></div>
+      <div class="mekline">${mekSVG(r.stars >= 2 ? 'lach' : 'blij', 'tiny')}<span>${meksay}</span></div>
       ${r.newJoke ? `<div class="newjoke"><b>${t('newJoke')}</b><br>${r.newJoke[0]}<br><i>${r.newJoke[1]}</i></div>` : ''}
       ${r.newBadges.length ? `<div class="newbadges">${r.newBadges.map(b => `<div class="badge on"><span>${b[1]}</span><b>${b[2]}</b><small>${b[3]}</small></div>`).join('')}</div>` : ''}
       ${suggestLesson ? `<div class="suggest">${teacherSVG(s.teacher, 'tiny')}<div><b>${s.teacherName}:</b> ${t('weakLesson', { t: tTopic(TOPIC[weakTopic[0]]) })}<div class="sbtns"><button class="btn small" id="reslesson">${t('toLesson')}</button></div></div></div>` : ''}
@@ -817,7 +830,7 @@ function renderResults(r) {
     const at = 320 + i * 300; move(sp, 'starIn', { delay: at });
     setTimeout(() => { if (!sp.isConnected) return; sparkleBurst(sp, 6); tone([660 + i * 200], .12, 'triangle', .05); }, at + 330);
   });
-  if (r.stars >= 2) move($('.pipline .pip', el), 'dance', { delay: 1300 });
+  if (r.stars >= 2) move($('.mekline .mek', el), 'dance', { delay: 1300 });
   $$('.res-grid b[data-n]', el).forEach((b, i) => setTimeout(() => countUp(b, +b.dataset.n), 150 + i * 120));
   if (r.stars >= 2) { setTimeout(() => { confetti(r.stars === 3 ? 180 : 90); SND.fanfare(); }, 300); }
   resultsExtras(el, r);
@@ -838,10 +851,10 @@ const BADGES = [
   ['perfect5', '💠', 'Diamanten brein', '5 foutloze quizzen', d => d.counters.perfect >= 5],
   ['drie', '🧭', 'Ontdekkingsreiziger', 'Oefen in alle drie de klassen', d => Object.keys(d.subjectsTried).length >= 3],
   ['les1', '📖', 'Leergierig', 'Maak je eerste les af', d => Object.keys(d.lessons).length >= 1],
-  ['les10', '🦉', 'Wijze uil', 'Maak 10 lessen af', d => Object.keys(d.lessons).length >= 10],
+  ['les10', '🎓', 'Slimmerik', 'Maak 10 lessen af', d => Object.keys(d.lessons).length >= 10],
   ['tijd', '⏱️', 'Bliksemspreuk', 'Speel een quiz op tijd', d => d.counters.timed >= 1],
-  ['dagen3', '📅', 'Drie dagen', '3 dagen achter elkaar geoefend', () => dayStreak() >= 3],
-  ['dagen7', '🗓️', 'Weekheld', '7 dagen achter elkaar geoefend', () => dayStreak() >= 7],
+  ['dagen3', '📅', 'Drie dagen', 'Oefen op 3 dagen', d => d.days.length >= 3],
+  ['dagen7', '🗓️', 'Weekheld', 'Oefen op 7 dagen', d => d.days.length >= 7],
   ['huisdier', '🐾', 'Dierenvriend', 'Neem een magisch huisdier', d => d.owned.pet.length > 1],
   ['mode', '👗', 'Modetovenaar', 'Koop 5 spullen', d => d.counters.purchases >= 5],
   ['match', '🧩', 'Matchmaker', 'Maak het woordjes-matchspel af', d => (d.games.match || {}).wins >= 1],

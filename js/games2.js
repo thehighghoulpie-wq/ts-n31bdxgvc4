@@ -50,15 +50,15 @@ function startKoppel(kind) {
   }, 250);
 }
 
-/* --- Toverpiano: vrij spelen, of een melodietje van Pip naspelen --- */
+/* --- Toverpiano: vrij spelen, of een melodietje van Mek naspelen --- */
 const NOTES = [['do', 262], ['re', 294], ['mi', 330], ['fa', 349], ['sol', 392], ['la', 440], ['si', 494], ['do', 523]];
 function startPiano() {
   G.over = false; G.again = startPiano;
-  gameShell('🎹 ' + t('g_piano'), `<div class="pianotop"><div id="ppip">${pipSVG('blij')}</div><div class="bubble" id="psay">${t('pianoHi')}</div></div>
+  gameShell('🎹 ' + t('g_piano'), `<div class="pianotop"><div id="pmek">${mekSVG('blij')}</div><div class="bubble" id="psay">${t('pianoHi')}</div></div>
     <div class="piano">${NOTES.map(([n], i) => `<button class="pkey k${i}" data-i="${i}"><span>${n}</span></button>`).join('')}</div>
     <div class="center"><button class="btn primary" id="pplay">🎵 ${t('pianoListen')}</button></div>`);
   let mel = [], pos = 0, len = 3, busy = false, repeat = false;
-  const say = s => { $('#psay').textContent = s; pipTalk($('#ppip')); };
+  const say = s => { if (!$('#psay')) return; $('#psay').textContent = s; mekTalk($('#pmek')); };
   const play = i => { tone([NOTES[i][1]], .34, 'triangle', .08); const k = $(`.pkey[data-i="${i}"]`); if (k) { k.classList.add('on'); setTimeout(() => k.classList.remove('on'), 260); } };
   const newMel = () => { mel = Array.from({ length: len }, () => rnd(0, 7)); };
   $('#gstat').textContent = `🎵 ${len}`;
@@ -70,9 +70,9 @@ function startPiano() {
   $$('.pkey').forEach(k => k.onclick = () => {
     if (busy || G.over) return; const i = +k.dataset.i; play(i); buzz(6);
     if (!repeat) return;
-    if (i !== mel[pos]) { repeat = false; pipReact($('#ppip'), 'oeps'); say(t('pianoAgain')); return; }
+    if (i !== mel[pos]) { repeat = false; mekReact($('#pmek'), 'oeps'); say(t('pianoAgain')); return; }
     if (++pos < mel.length) return;
-    repeat = false; sparkleBurst(k, 8); pipReact($('#ppip'), 'dans');
+    repeat = false; sparkleBurst(k, 8); mekReact($('#pmek'), 'dans');
     if (len >= 6) { D.counters.piano++; G.result = len; gameWin('piano', `🎵 ${len} ${t('pianoNotes')}`, best => len > (best || 0)); return; }
     len++; newMel(); $('#gstat').textContent = `🎵 ${len}`; say(t('pianoNext', { n: len }));
   });
@@ -93,7 +93,7 @@ function startWalk() {
   G.over = false; G.again = startWalk;
   gameShell('🚶 ' + t('g_walk'), `<div class="walkq card"><b>${w.ico} ${tri(w.title)}</b> <span class="pill" id="wfound">0/${targets.length}</span></div>
     <div class="walkscene">${sceneHTML('')}${items.map((x, i) => `<button class="witem" data-i="${i}" style="left:${spots[i][0]}%;top:${spots[i][1]}%" aria-label="${esc(x[1])}">${x[2]}</button>`).join('')}</div>
-    <div class="walkcard card" id="wcard" aria-live="polite">${pipSVG('zwaai', 'tiny')}<span>${t('walkTap')}</span></div>`);
+    <div class="walkcard card" id="wcard" aria-live="polite">${mekSVG('zwaai', 'tiny')}<span>${t('walkTap')}</span></div>`);
   let found = 0;
   $$('.witem').forEach(b => b.onclick = () => {
     const x = items[+b.dataset.i]; SND.pop(); move(b, 'hop');
@@ -113,12 +113,11 @@ const WELA_CALLS = [
   [['Bon tardi', ['Bon tardi', 'Bon dia']], ['Kon ta bai?', ['Mi tin hamber.', 'Di nada']], ['Bon probechu', ['Danki', 'Bon nochi']], ['Te aworo', ['Ayó', 'Por fabor']]],
   [['Bon bini', ['Danki', 'Mi no sa.']], ['Ban hunga!', ['Ban hunga!', 'Bon probechu']], ['Masha danki', ['Di nada', 'Bon dia']], ['Ayó', ['Ayó', 'Kon bo yama?']]]
 ];
-const WELA_LOOK = { skin: 3, hair: 'knot', hairColor: 9, eyes: 0, outfit: 'curacao', hat: 'geen', wand: 'ster', pet: 'geen', bril: 'rond', oorbel: 'knopje', brows: 'zacht' };
 const papMeaning = p => (ALLPAP.find(x => x[0] === p) || [p, ''])[1];
 function startWela() {
   const call = WELA_CALLS[D.counters.calls % WELA_CALLS.length];
   G.over = false; G.again = startWela;
-  gameShell('📞 ' + t('g_wela'), `<div class="phone card"><div class="ph-top">${avatarSVG(WELA_LOOK, 'blij', 'small wela-av')}<div><b>Wela</b><div class="muted" id="phstate">${t('welaRing')}</div></div></div>
+  gameShell('📞 ' + t('g_wela'), `<div class="phone card"><div class="ph-top"><span class="wela-av">${castImg('wela', '', 'blij')}</span><div><b>Wela</b><div class="muted" id="phstate">${t('welaRing')}</div></div></div>
     <div class="chat" id="chat"></div><div class="replies" id="replies"><button class="btn primary huge" id="pickup">📞 ${t('welaPickup')}</button></div></div>`);
   const av = $('.wela-av'); av.classList.add('ringing');
   const ring = setInterval(() => { if (G.over || !$('#pickup')) return clearInterval(ring); tone([880, 988], .08, 'sine', .04); }, 1200);
@@ -126,16 +125,17 @@ function startWela() {
   const chat = $('#chat'), rep = $('#replies');
   const bubble = (who, p) => { chat.insertAdjacentHTML('beforeend', `<div class="msg ${who}"><b class="pap">${p}</b> ${voiceBtn(p)}<small>${papMeaning(p)}</small></div>`); move(chat.lastElementChild, 'inUp'); chat.scrollTop = chat.scrollHeight; };
   const welaSays = () => {
+    if (!$('#phstate')) return;      // al weg uit het gesprek
     if (turn >= call.length) {
       D.counters.calls++; $('#phstate').textContent = t('welaBye'); rep.innerHTML = '';
       return setTimeout(() => gameWin('wela', `📞 ${t('welaDone')}`, () => true), 900);
     }
     const [line, opts] = call[turn];
-    $('#phstate').textContent = t('welaTalking'); bubble('wela', line); tone([392, 523], .08, 'sine', .04);
+    $('#phstate').textContent = t('welaTalking'); bubble('wela', line); tone([392, 523], .08, 'sine', .04); { const f = $('.wela-av .fig'); f.classList.add('talk'); setTimeout(() => $$('.wela-av .fig').forEach(x => x.classList.remove('talk')), 1500); }
     rep.innerHTML = shuffle(opts.map((o, i) => [o, i === 0])).map(([o, good]) => `<button class="btn reply" data-good="${good ? 1 : 0}"><span class="pap">${o}</span></button>`).join('');
     $$('.reply', rep).forEach(b => b.onclick = () => {
       const p = b.textContent.trim();
-      if (b.dataset.good === '1') { okTone(turn + 1); buzz(10); bubble('me', p); rep.innerHTML = ''; turn++; setTimeout(welaSays, 900); }
+      if (b.dataset.good === '1') { okTone(turn + 1); figEven($('.wela-av .fig'), kies(['lach', 'hart', 'trots']), 1300); buzz(10); bubble('me', p); rep.innerHTML = ''; turn++; setTimeout(welaSays, 900); }
       else { SND.boing(); shake(b); b.disabled = true; toast(`💡 ${t('welaHint', { w: line, m: papMeaning(line) })}`, 3600); }
     });
   };

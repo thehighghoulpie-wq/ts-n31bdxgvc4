@@ -38,7 +38,7 @@ function buyOrWear(kind, id, rerender) {
   const it = ITEM[kind + ':' + id], L = Object.assign({}, look());
   if (D.owned[kind].includes(id)) { L[kind] = id; D.profile.look = L; save(); SND.click(); rerender(); return; }
   if (it.price == null) { SND.boing(); toast(costumeHint(kind, id) || t('costumePiece'), 3200); return; }
-  if (D.stars < it.price) { SND.boing(); modal(`<div class="m-ico">${pipSVG('oeps')}</div><p>${t('needMore', { n: it.price - D.stars })}</p>`); return; }
+  if (D.stars < it.price) { SND.boing(); modal(`<div class="m-ico">${mekSVG('oeps')}</div><p>${t('needMore', { n: it.price - D.stars })}</p>`); return; }
   modal(`<div class="m-ico">${kind === 'pet' ? petSVG(id) : avatarSVG(Object.assign({}, L, { [kind]: id }), 'wow', 'mini')}</div><p>${t('buyQ', { i: it.name, p: it.price })}</p>`,
     [{ label: `${t('buy')} ⭐ ${it.price}`, cls: 'primary', fn: () => {
       D.stars -= it.price; D.owned[kind].push(id); L[kind] = id; D.profile.look = L; D.counters.purchases++; save(); updateStarCount();
@@ -49,12 +49,21 @@ function buyOrWear(kind, id, rerender) {
 /* =====================================================================
    DIERENWEIDE
    ===================================================================== */
-const PETLINES = { kat: ['Miauw! Nog een keer aaien!', 'Ik spin als een sterrenmotor!'], flamingo: ['Ik sta op één been van blijdschap!', 'Roze is de mooiste kleur!'], leguaan: ['Mmm, lekker warm in de zon.', 'Dushi! Nog een keer!'], uil: ['Hoe-hoe, wat fijn!', 'Ik weet alles van sommen!'], wolk: ['Ik regen een klein beetje van geluk!', 'Zachtjes, ik ben van watten!'], schildpad: ['Langzaam maar heel blij!', 'Turbo zegt: dankjewel!'], eenhoorn: ['Glitterglitter!', 'Mijn hoorn gaat ervan glimmen!'], draak: ['Ik nies… een vonkje! Oeps!', 'Grrr… dat betekent: ik vind je lief!'] };
+const PETLINES = {
+  kat: ['Miauw-ie-auw! Nog een keer, ik ben nog niet helemaal uitgerekt!', 'Mijn staart zit nog buiten. Die wil ook!', 'Trek zachtjes. Dan speel ik een liedje.'],
+  flamingo: ['Pas op mijn strik! Die is gratis, maar wel van nek.', 'Wie heeft mij eigenlijk geknoopt?', 'Ik ben chic. Au. Chic.'],
+  leguaan: ['Zzz… ja… zo… zzz.', 'Ik was al bijna wakker. Bijna.', 'Aaien mag. Praten kost energie.'],
+  uil: ['Hihi! Jij aait op zijn kop!', 'Hang gezellig naast mij. Dan zie je alles goed.', 'Mijn thee ligt op het plafond. Of op de vloer.'],
+  wolk: ['Blub! Dat kietelt!', 'Ik tril niet van schrik. Ik ben gewoon van pudding.', 'Blub blub. Dat is Kwals voor: nog een keer.'],
+  schildpad: ['Voorzichtig met de palmboom!', 'Er komt vandaag een heel klein krabje logeren.', 'Vakantie is waar ik ben.'],
+  eenhoorn: ['Snel aaien, ik drup!', 'Mijn hoorn is aardbei. Niet likken. Eén likje dan.', 'Is het hier warm of smelt ik van geluk?'],
+  draak: ['Ik word gevaarlijk! GRRR… hik. Bel.', 'Kijk uit, heet! …O. Het is weer sop.', 'Ik ben de schoonste draak van de wereld.']
+};
 function openPets() { renderPets(); show('pets'); }
 function renderPets() {
   const el = $('#pets'), cur = look().pet;
   el.innerHTML = backbar(t('pl_weide')) + `<div class="wrap">
-    <div class="petstage card">${cur !== 'geen' ? `${petSVG(cur, 'bigpet')}<div class="petname">${ITEM['pet:' + cur].name}</div><div class="bubble" id="petsay">…</div><button class="btn primary" id="cuddle">${t('cuddle')}</button>` : `<p>${t('noPet')}</p>`}</div>
+    <div class="petstage card">${cur !== 'geen' ? `${petSVG(cur, 'bigpet')}<div class="petname">${ITEM['pet:' + cur].name}</div><div class="bubble" id="petsay">${tri(['Aai mij eens?', null, 'Pet me?'])}</div><button class="btn primary" id="cuddle">${t('cuddle')}</button>` : `<p>${t('noPet')}</p>`}</div>
     <div class="items pets">${ITEMS.pet.filter(p => p.id !== 'geen').map(p => {
       const own = D.owned.pet.includes(p.id), on = cur === p.id;
       return `<button class="item ${own ? 'own' : ''} ${on ? 'on' : ''}" data-id="${p.id}">${petSVG(p.id)}<span class="i-name">${p.name}</span><span class="i-price">${on ? '✅' : own ? t('choose') : `⭐ ${p.price}`}</span></button>`;
@@ -65,7 +74,7 @@ function renderPets() {
   if (c) c.onclick = () => {
     D.counters.pets++; save(); SND.pop();
     $('#petsay').textContent = kies(PETLINES[cur] || ['💖']);
-    const big = $('.bigpet'); big.classList.remove('hop'); void big.offsetWidth; big.classList.add('hop');
+    const big = figEven($('.bigpet'), kies(['hart', 'feral', 'gek', 'lach']), 1900); move(big, 'hop');
     for (let i = 0; i < 5; i++) { const h = document.createElement('span'); h.className = 'heart'; h.textContent = kies(['💖', '💕', '✨']); h.style.left = (40 + Math.random() * 20) + '%'; h.style.animationDelay = i * 80 + 'ms'; $('.petstage').appendChild(h); setTimeout(() => h.remove(), 1400); }
   };
 }
@@ -104,7 +113,7 @@ function gameWin(game, scoreLine, better) {
   const gs = D.games[game] || (D.games[game] = { wins: 0, best: 0 });
   gs.wins = (gs.wins || 0) + 1; if (better(gs.best)) gs.best = G.result; save();
   addStars(5); SND.fanfare(); confetti(120); checkBadges();
-  modal(`<div class="m-ico">${pipSVG('lach')}</div><h2>${t('done')}</h2><p>${scoreLine}<br><b>+5 ⭐</b></p>`, [{ label: t('playAgain'), cls: 'primary', fn: G.again }, { label: t('back'), cls: 'ghost', fn: openGames }]);
+  modal(`<div class="m-ico">${mekSVG('lach')}</div><h2>${t('done')}</h2><p>${scoreLine}<br><b>+5 ⭐</b></p>`, [{ label: t('playAgain'), cls: 'primary', fn: G.again }, { label: t('back'), cls: 'ghost', fn: openGames }]);
 }
 
 /* --- woordjes-match --- */
@@ -182,7 +191,7 @@ function startBellen() {
 function openProgress() {
   const el = $('#progress'), c = D.counters;
   el.innerHTML = backbar(t('pl_sterren')) + `<div class="wrap"><h2 class="sect">${t('progress')}</h2>
-    <div class="stats">${[['⭐', D.starsTotal, t('totalStars')], ['📝', c.quizzes, t('quizzes')], ['✅', c.correct, t('correctAns')], ['🔥', c.bestStreak, t('bestStreak')], ['📅', dayStreak(), t('days')]].map(([i, n, l]) => `<div class="stat card"><span>${i}</span><b>${n}</b><small>${l}</small></div>`).join('')}</div>
+    <div class="stats">${[['⭐', D.starsTotal, t('totalStars')], ['📝', c.quizzes, t('quizzes')], ['✅', c.correct, t('correctAns')], ['🎯', c.bestStreak, t('bestStreak')], ['📅', D.days.length, t('days')]].map(([i, n, l]) => `<div class="stat card"><span>${i}</span><b>${n}</b><small>${l}</small></div>`).join('')}</div>
     ${SUBJECTS.map(s => `<div class="psub card" style="--sc:${s.color};--sl:${s.light}"><h3>${s.ico} ${t('subj_' + s.id)}</h3>${s.topics.filter(tp => topicFits(tp) || D.topics[tp.key]).map(tp => {
       const st = topicStatus(tp.key), a = topicAcc(tp.key), ts = D.topics[tp.key];
       return `<div class="prow"><span class="p-ico">${tp.ico}</span><span class="p-n">${tTopic(tp)}${st === 'super' && ikKan(tp) ? `<small class="ikkan">✅ ${ikKan(tp)}</small>` : ''}</span><span class="pbar"><i style="width:${a == null ? 0 : Math.round(a * 100)}%"></i></span>
@@ -203,7 +212,7 @@ function openProgress() {
 function openJokes() {
   const el = $('#jokes');
   el.innerHTML = backbar(t('pl_zolder')) + `<div class="wrap narrow"><h2 class="sect">${t('jokesTitle')} <span class="muted">${D.jokes.length} / ${JOKES.length}</span></h2>
-    ${D.jokes.length ? `<div class="jokelist">${D.jokes.map(i => `<button class="joke card"><b>${JOKES[i][0]}</b><span class="punch">${JOKES[i][1]}</span><small>${t('tapAnswer')}</small></button>`).join('')}</div>` : `<div class="card center">${pipSVG('blij')}<p>${t('jokesNone')}</p></div>`}</div>`;
+    ${D.jokes.length ? `<div class="jokelist">${D.jokes.map(i => `<button class="joke card"><b>${JOKES[i][0]}</b><span class="punch">${JOKES[i][1]}</span><small>${t('tapAnswer')}</small></button>`).join('')}</div>` : `<div class="card center leegzolder">${mekSVG('lach')}<p>${t('jokesNone')}</p></div>`}</div>`;
   bindCommon(el);
   $$('.joke', el).forEach(j => j.onclick = () => { j.classList.toggle('open'); SND.pop(); });
   show('jokes');
@@ -211,7 +220,7 @@ function openJokes() {
 function openParty() {
   const el = $('#party'), pets = D.owned.pet.filter(p => p !== 'geen');
   const d = new Date();
-  el.innerHTML = backbar(t('pl_feest')) + `<div class="wrap narrow"><div class="party card"><div class="dance">${avatarSVG(look(), 'lach', 'dancer')}${pets.map((p, i) => petSVG(p, 'dancer d' + (i % 3))).join('')}${pipSVG('dans', 'dancer')}</div>
+  el.innerHTML = backbar(t('pl_feest')) + `<div class="wrap narrow"><div class="party card"><div class="dance">${avatarSVG(look(), 'lach', 'dancer')}${pets.map((p, i) => petSVG(p, 'dancer d' + (i % 3))).join('')}${mekSVG('dans', 'dancer')}</div>
     <h2>${t('partyTitle')}</h2>
     <div class="diploma"><div class="dp-t">🎓 ${t('certificate')} ${(TEKENS.find(x => x[0] === look().teken) || TEKENS[0])[1]}</div><div class="dp-n">${esc(playerName())}</div><div class="dp-s">⭐ ${D.starsTotal} · ✅ ${D.counters.correct} · 🏅 ${Object.keys(D.badges).length}</div><div class="dp-d">${d.getDate()}-${d.getMonth() + 1}-${d.getFullYear()} · Toverschool Sterrenlicht</div></div></div></div>`;
   bindCommon(el); show('party'); SND.fanfare(); confetti(200);
@@ -231,7 +240,7 @@ function openSettings() {
   const tg = (k, label) => `<div class="setrow"><span>${label}</span><button class="toggle ${D.settings[k] ? 'on' : ''}" data-set="${k}">${D.settings[k] ? t('on') : t('off')}</button></div>`;
   modal(`<h2>⚙️ ${t('settings')}</h2>
     <div class="setrow col"><span>${t('language')}</span><div class="langs">${LANGS.map(([c, f, n]) => `<button class="chip ${lang() === c ? 'on' : ''}" data-lang="${c}">${f} ${n}</button>`).join('')}</div></div>
-    ${tg('sound', '🔊 ' + t('sound'))}${tg('anim', '✨ ' + t('anim'))}${tg('big', '🔠 ' + t('bigText'))}${tg('jokes', '😂 ' + t('pipJokes'))}
+    ${tg('sound', '🔊 ' + t('sound'))}${tg('anim', '✨ ' + t('anim'))}${tg('big', '🔠 ' + t('bigText'))}${tg('jokes', '😂 ' + t('mekJokes'))}
     <button class="btn ghost wide" id="editme">${t('editMe')}</button>
     <button class="btn ghost wide" id="toparents">👪 ${t('forParents')}</button>`,
     [{ label: t('close'), cls: 'primary' }]);
@@ -295,12 +304,12 @@ function renderParents() {
     const dn = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
     const all = SUBJECTS.flatMap(s => s.topics);
     const good = all.filter(tp => topicStatus(tp.key) === 'super'), weak = all.filter(tp => topicStatus(tp.key) === 'oefenen');
-    body = `<div class="res-grid"><div><b>${logs.filter(l => l.q).length}</b><span>${t('parDays')}</span></div><div><b>${Math.round(tot.sec / 60)}</b><span>${t('parMin')}</span></div><div><b>${tot.q}</b><span>${t('parQ')}</span></div><div><b>${tot.q ? Math.round(tot.ok / tot.q * 100) : 0}%</b><span>${t('parOk')}</span></div></div>
+    body = `${ouderKort()}<details class="card pad ou-meer"><summary><b>📊 ${tri(['Meer cijfers', null, 'More numbers'])}</b></summary><div class="res-grid"><div><b>${logs.filter(l => l.q).length}</b><span>${t('parDays')}</span></div><div><b>${Math.round(tot.sec / 60)}</b><span>${t('parMin')}</span></div><div><b>${tot.q}</b><span>${t('parQ')}</span></div><div><b>${tot.q ? Math.round(tot.ok / tot.q * 100) : 0}%</b><span>${t('parOk')}</span></div></div>
       <div class="card pad">${barChart(days.map(d => dn[new Date(d + 'T12:00').getDay()]), logs.map(l => l.q), { step: Math.max(5, Math.ceil(Math.max(...logs.map(l => l.q), 1) / 25) * 5) })}</div>
       <h3>💪 ${t('parStrong')}</h3><p>${good.map(tp => `<span class="spill super">${tp.ico} ${tTopic(tp)}</span>`).join(' ') || `<span class="muted">${t('parNone')}</span>`}</p>
       <h3>🌱 ${t('parWeak')}</h3><p>${weak.map(tp => `<span class="spill oefenen">${tp.ico} ${tTopic(tp)}</span>`).join(' ') || `<span class="muted">${t('parNone')}</span>`}</p>
-      <h3>🔁 ${t('parReview')}</h3><p>${t('parReviewN', { n: Object.keys(D.review).length, d: srDue().length })} · 🧪 ${streakTxt(potionStreakNow())}</p>
-      ${(D.recentWrong || []).length ? `<h3>❌ ${t('parMistakes')}</h3><div class="card pad"><table class="dtable">${D.recentWrong.map(w => `<tr><td>${esc(w.q)}</td><td><b>${esc(w.a)}</b></td></tr>`).join('')}</table></div>` : ''}`;
+      <h3>🔁 ${t('parReview')}</h3><p>${t('parReviewN', { n: Object.keys(D.review).length, d: srDue().length })} · 🧪 ${D.potion.total || 0}</p>
+      ${(D.recentWrong || []).length ? `<h3>❌ ${t('parMistakes')}</h3><div class="card pad"><table class="dtable">${D.recentWrong.map(w => `<tr><td>${esc(w.q)}</td><td><b>${esc(w.a)}</b></td></tr>`).join('')}</table></div>` : ''}</details>`;
   }
   if (parTab === 'voice') {
     body = voiceCanRecord() ? `<p>${t('voiceInfo')}</p>
@@ -347,7 +356,7 @@ function renderParents() {
   if ($('#portrait')) $('#portrait').onclick = savePortrait;
   if ($('#maker')) $('#maker').onclick = () => modal(`<div class="m-ico">🛠️</div><h2>${t('makerQ')}</h2><p>${t('makerSub')}</p>`,
     [{ label: t('cancel'), cls: 'primary' }, { label: t('makerYes'), cls: 'ghost', fn: () => { makerUnlockAll(); toast(t('makerDone')); renderParents(); } }]);
-  if ($('#reset')) $('#reset').onclick = () => modal(`<div class="m-ico">${pipSVG('oeps')}</div><h2>${t('resetQ')}</h2><p>${t('resetSub')}</p>`,
+  if ($('#reset')) $('#reset').onclick = () => modal(`<div class="m-ico">${mekSVG('oeps')}</div><h2>${t('resetQ')}</h2><p>${t('resetSub')}</p>`,
     [{ label: t('cancel'), cls: 'primary' }, { label: t('resetYes'), cls: 'ghost danger', fn: () => { const l = D.settings.lang; D = defaults(); D.settings.lang = l; save(); applySettings(); openIntro(); } }]);
 }
 /* Maker-modus: alles meteen open, om de app te testen. Alleen via de ouderhoek, met waarschuwing.
@@ -417,10 +426,10 @@ function renderIntro() {
   let body = '', btn = t('continue');
   if (introStep === 0) body = `${eggHTML()}
     <h3>${t('introLang')}</h3><div class="langs big">${LANGS.map(([c, f, n]) => `<button class="chip ${lang() === c ? 'on' : ''}" data-lang="${c}">${f} ${n}</button>`).join('')}</div>`;
-  if (introStep === 1) body = `<div class="intro-pip">${pipSVG('blij')}</div><div class="bubble big">${t('introName')}</div><input id="introname" class="nameinp big" maxlength="16" placeholder="${t('namePh')}" value="${esc(D.profile.name || '')}" autocomplete="off">
+  if (introStep === 1) body = `<div class="intro-mek">${mekSVG('blij')}</div><div class="bubble big">${t('introName')}</div><input id="introname" class="nameinp big" maxlength="16" placeholder="${t('namePh')}" value="${esc(D.profile.name || '')}" autocomplete="off">
     <h3>${t('introGrade')}</h3><div class="chips igrades">${[1, 2, 3, 4, 5, 6, 7, 8].map(g => `<button class="chip ${D.grade === g ? 'on' : ''}" data-igrade="${g}">${g}</button>`).join('')}</div><p class="muted">${t('introGradeInfo')}</p>`;
   if (introStep === 2) body = `<h2>🪞 ${t('introLook')}</h2><div class="ward"><div class="ward-prev card mirror bg-${introLook.bg || 'geen'}">${avatarSVG(introLook, lookHop ? 'lach' : spiegelMood, lookHop ? 'hopnow' : '')}</div><div class="ward-side">${lookPanel(introLook, null, false)}</div></div>`;
-  if (introStep === 3) { body = `<div class="intro-done">${avatarSVG(introLook, 'lach')}${pipSVG('lach')}</div><div class="bubble big">${t('introDone', { n: esc(D.profile.name) })}</div>`; btn = t('letsGo'); }
+  if (introStep === 3) { body = `<div class="intro-done">${avatarSVG(introLook, 'lach')}${mekSVG('lach')}</div><div class="bubble big">${t('introDone', { n: esc(D.profile.name) })}</div>`; btn = t('letsGo'); }
   el.innerHTML = `<div class="wrap narrow intro"><div class="intro-title">✨ ${t('appName')} ✨</div>${body}<button class="btn primary huge" id="introgo">${btn}</button></div>`;
   $$('[data-lang]', el).forEach(b => b.onclick = () => { D.settings.lang = b.dataset.lang; save(); applySettings(); SND.click(); renderIntro(); });
   $$('[data-igrade]', el).forEach(b => b.onclick = () => { D.grade = +b.dataset.igrade; save(); SND.click(); $$('[data-igrade]', el).forEach(x => x.classList.toggle('on', x === b)); });
@@ -442,5 +451,5 @@ function renderIntro() {
 applySettings();
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal' && $('#modal').dataset.closable !== '0') closeModal(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && current === 'quiz') pause(); else if (!document.hidden && current === 'quiz' && !$('#modal').classList.contains('show')) resume(); });
-openMap();
+// het beginscherm opent pas in start.js, als alle bestanden er zijn (anders mist de toverwereld)
 window.Toverschool = { SUBJECTS, TOPIC, checkAnswer, answerText, D: () => D };

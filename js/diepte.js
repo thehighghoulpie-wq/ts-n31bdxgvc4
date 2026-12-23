@@ -9,7 +9,7 @@
    Alles uit bij "minder beweging" en bij Animaties uit.
    ===================================================================== */
 
-const D3_TILT = '.scene .actor, .ward-prev, .qpip, .res-art, .friend, .intro-done, .gcard';
+const D3_TILT = '.scene .actor, .ward-prev, .qmek, .res-art, .friend, .intro-done, .gcard';
 const D3_PAR = '.scene, .ei-board';
 let d3Tilted = null, d3Par = null, d3Gyro = 0;
 

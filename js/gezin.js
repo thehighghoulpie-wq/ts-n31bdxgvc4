@@ -5,7 +5,7 @@
    - Brievenbus: familie spreekt berichtjes in, zij vindt ze op haar eiland
    - sterren van mama/papa/wela met een reden (alleen positief)
    - gastspeler (voortgang wordt niet bewaard) en meerdere spelers (broertjes en zusjes)
-   - speeltijden: Pip slaapt buiten de uren; een vriendelijke dagtimer
+   - speeltijden: Mek slaapt buiten de uren; een vriendelijke dagtimer
    - "wie mag wat" en huiswerkgidsen in de Ouderhoek
    Alles blijft op het apparaat. Geen account, geen server.
    ===================================================================== */
@@ -15,11 +15,11 @@ const EGG = { taps: 0, done: false };
 function eggSVG(n) {
   const cr = [`<path d="M70 70 L82 84 L72 92 L86 108" fill="none" stroke="#3C2A6E" stroke-width="3" stroke-linecap="round"/>`, `<path d="M118 62 L108 78 L120 88 L110 104" fill="none" stroke="#3C2A6E" stroke-width="3" stroke-linecap="round"/>`, `<path d="M62 120 L84 112 L98 124 L120 114 L140 124" fill="none" stroke="#3C2A6E" stroke-width="3.4" stroke-linecap="round"/>`];
   return `<svg viewBox="0 0 200 220" class="eggsvg" aria-hidden="true"><ellipse cx="100" cy="196" rx="56" ry="9" fill="rgba(0,0,0,.18)"/><path d="M100 14 C150 14 176 96 176 140 C176 186 140 206 100 206 C60 206 24 186 24 140 C24 96 50 14 100 14Z" fill="#9C84F2"/>
-    <path d="M100 14 C150 14 176 96 176 140 C176 186 140 206 100 206 C60 206 24 186 24 140 C24 96 50 14 100 14Z" fill="none" stroke="#6C54C9" stroke-width="4"/>
-    ${[[70, 60], [128, 84], [90, 150], [140, 160], [58, 120]].map(([x, y]) => `<path d="${starPath(x, y, 9)}" fill="#FFE27A"/>`).join('')}${cr.slice(0, n).join('')}</svg>`;
+    <path d="M100 14 C150 14 176 96 176 140 C176 186 140 206 100 206 C60 206 24 186 24 140 C24 96 50 14 100 14Z" fill="none" stroke="${PL}" stroke-width="5"/>
+    ${[[78, 62], [120, 52], [66, 170], [138, 176], [100, 88]].map(([x, y]) => `<path d="${starPath(x, y, 9)}" fill="#FFE27A"/>`).join('')}${cr.slice(0, n).join('')}${oog(74, 118, 1.25, '#3E9BE0', ['slaap', 'open', 'groot'][Math.min(2, n)], -1)}${oog(126, 118, 1.25, '#3E9BE0', ['slaap', 'open', 'groot'][Math.min(2, n)], 1)}${mond(100, 142, 1, ['klein', 'o', 'groot'][Math.min(2, n)])}</svg>`;
 }
 function eggHTML() {
-  if (EGG.done) return `<div class="intro-pip">${pipSVG('zwaai')}</div><div class="bubble big">${t('introHi')}</div>`;
+  if (EGG.done) return `<div class="intro-mek">${mekSVG('zwaai')}</div><div class="bubble big">${t('introHi')}</div>`;
   return `<button class="egg" id="egg" aria-label="${tri(['Ei', 'Webo', 'Egg'])}">${eggSVG(EGG.taps)}</button><div class="bubble big" id="eggsay">${eggSay()}</div>`;
 }
 const eggSay = () => [
@@ -32,7 +32,7 @@ function eggBind(el) {
     EGG.taps++; SND.pop(); tone([380 + EGG.taps * 90, 520 + EGG.taps * 90], .08, 'triangle', .05);
     if (EGG.taps < 3) { e.innerHTML = eggSVG(EGG.taps); $('#eggsay', el).textContent = eggSay(); move(e, 'jelly'); return; }
     EGG.done = true; e.classList.add('hatch'); SND.fanfare();
-    setTimeout(() => { const box = e.parentNode; const tmp = document.createElement('div'); tmp.innerHTML = eggHTML(); e.remove(); const old = $('#eggsay', box); if (old) old.remove(); [...tmp.children].forEach(c => box.insertBefore(c, $('h3', box))); sparkleBurst($('.intro-pip', box), 14); move($('.intro-pip', box), 'pop'); confetti(60); }, motionOK() ? 500 : 0);
+    setTimeout(() => { const box = e.parentNode; const tmp = document.createElement('div'); tmp.innerHTML = eggHTML(); e.remove(); const old = $('#eggsay', box); if (old) old.remove(); [...tmp.children].forEach(c => box.insertBefore(c, $('h3', box))); sparkleBurst($('.intro-mek', box), 14); move($('.intro-mek', box), 'pop'); confetti(60); }, motionOK() ? 500 : 0);
   };
 }
 
@@ -95,10 +95,10 @@ function gezinOutside() {
 const gezinMin = () => { const l = D.daylog[today()]; return l ? l.sec / 60 : 0; };
 const gezinTimeUp = () => { const p = D.settings.play; return !!(p && p.on && p.max && gezinMin() >= p.max); };
 function gezinSleepModal(out) {
-  modal(`<div class="m-ico">${castImg('maanlicht', 'mcast')}</div><h2>${out ? tri(['Pip slaapt 😴', 'Pip ta drumi 😴', 'Pip is asleep 😴']) : tri(['Genoeg getoverd voor vandaag!', 'Basta magia pa awe!', 'Enough magic for today!'])}</h2><p>${tri(['Tot morgen! Je kunt nog wel spelen op je eiland.', 'Te mañan! Bo por hunga ketu riba bo isla.', 'See you tomorrow! You can still play on your island.'])}</p>`, [{ label: tri(['Naar mijn eiland', 'Bai mi isla', 'To my island']), cls: 'primary', fn: () => openIsland() }, { label: t('ok'), cls: 'ghost' }]);
+  modal(`<div class="m-ico">${castImg('mek', 'mcast', 'slaap')}</div><h2>${out ? tri(['Mek slaapt 😴', 'Mek ta drumi 😴', 'Mek is asleep 😴']) : tri(['Genoeg getoverd voor vandaag!', 'Basta magia pa awe!', 'Enough magic for today!'])}</h2><p>${tri(['Tot morgen! Je kunt nog wel spelen op je eiland.', 'Te mañan! Bo por hunga ketu riba bo isla.', 'See you tomorrow! You can still play on your island.'])}</p>`, [{ label: tri(['Naar mijn eiland', 'Bai mi isla', 'To my island']), cls: 'primary', fn: () => openIsland() }, { label: t('ok'), cls: 'ghost' }]);
 }
 { const _sq = startQuiz; startQuiz = () => { if (gezinOutside()) return gezinSleepModal(true); if (gezinTimeUp()) return gezinSleepModal(false); _sq(); }; }
-{ const _nx = next; next = first => { if (!first && gezinTimeUp() && current === 'quiz' && !S.potion) { toast(tri(['Pip wordt moe. Tot morgen!', 'Pip ta kansa. Te mañan!', 'Pip is getting tired. See you tomorrow!']), 3000); return finish(); } _nx(first); }; }
+{ const _nx = next; next = first => { if (!first && gezinTimeUp() && current === 'quiz' && !S.potion) { toast(tri(['Mek wordt moe. Tot morgen!', 'Mek ta kansa. Te mañan!', 'Mek is getting tired. See you tomorrow!']), 3000); return finish(); } _nx(first); }; }
 
 /* ---------- op de kaart ---------- */
 { const _o = onMapShown; onMapShown = el => { _o(el); gezinMap(el); }; }
@@ -106,10 +106,10 @@ function gezinMap(el) {
   const anchor = $('.hero-row', el); if (!anchor) return;
   const out = [];
   if (GUEST.on) out.push(`<div class="gcard guest">👤 ${tri(['Gast speelt mee: er wordt niets bewaard.', 'Bishita ta hunga: nada no ta wardá.', 'Guest is playing: nothing is saved.'])} <button class="btn small" id="guestoff">${tri(['Gast klaar', 'Bishita kaba', 'Guest done'])}</button></div>`);
-  if (gezinOutside()) out.push(`<div class="gcard sleep">${castImg('maanlicht', 'tiny')}<span>${tri(['Pip slaapt. Tot morgen!', 'Pip ta drumi. Te mañan!', 'Pip is asleep. See you tomorrow!'])}</span></div>`);
+  if (gezinOutside()) out.push(`<div class="gcard sleep">${castImg('mek', 'tiny', 'slaap')}<span>${tri(['Mek slaapt. Tot morgen!', 'Mek ta drumi. Te mañan!', 'Mek is asleep. See you tomorrow!'])}</span></div>`);
   const ps = (D.parentStars || []).find(x => !x.seen);
   if (ps) out.push(`<div class="gcard pstar">⭐ <span><b>${esc(ps.who || tri(['Thuis', 'Kas', 'Home']))}</b> ${tri(['gaf je', 'a duna bo', 'gave you'])} <b>${ps.n}</b> ${tri(['sterren', 'strea', 'stars'])}: ${tri(STAR_WHY.find(w => w[0] === ps.why) || [esc(ps.why), esc(ps.why), esc(ps.why)])}</span> <button class="btn small" id="pstarok">💜</button></div>`);
-  if (eiPending() > 0) out.push(`<div class="gcard gift">🎁 <span>${tri(['Pip de postbode heeft iets voor je eiland!', 'Pip e kartero tin algu pa bo isla!', 'Pip the postman has something for your island!'])}</span> <button class="btn small" id="giftgo">${tri(['Kijken', 'Wak', 'Look'])}</button></div>`);
+  if (eiPending() > 0) out.push(`<div class="gcard gift">🎁 <span>${tri(['Zap de koerier heeft iets voor je eiland!', 'Zap e kartero tin algu pa bo isla!', 'Zap the courier has something for your island!'])}</span> <button class="btn small" id="giftgo">${tri(['Kijken', 'Wak', 'Look'])}</button></div>`);
   if (!out.length) return;
   anchor.insertAdjacentHTML('afterend', `<div class="gcards">${out.join('')}</div>`);
   const g = $('#guestoff', el); if (g) g.onclick = guestStop;
@@ -144,10 +144,10 @@ function gezinParentHTML() {
     ${briefs.map(k => `<div class="vrow"><span class="vw">💌 ${esc(k.slice(6, 16))}</span><span class="vbtns"><button class="btn small ghost" data-play="${esc(k)}">▶</button><button class="btn small ghost" data-del="${esc(k)}">🗑</button></span></div>`).join('')}
     <h3>⏰ ${tri(['Speeltijden', 'Ora di hunga', 'Play times'])}</h3>
     <div class="chips"><button class="chip ${!I.on ? 'on' : ''}" data-play-on="0">${t('off')}</button><button class="chip ${I.on ? 'on' : ''}" data-play-on="1">${t('on')}</button></div>
-    ${I.on ? `<p class="muted">${tri(['Buiten deze uren slaapt Pip en start er geen quiz. Het eiland blijft open.', 'Foramente di e ora aki Pip ta drumi. E isla ta keda habrí.', 'Outside these hours Pip sleeps and no quiz starts. The island stays open.'])}</p>
+    ${I.on ? `<p class="muted">${tri(['Buiten deze uren slaapt Mek en start er geen quiz. Het eiland blijft open.', 'Foramente di e ora aki Mek ta drumi. E isla ta keda habrí.', 'Outside these hours Mek sleeps and no quiz starts. The island stays open.'])}</p>
       <div class="nivrow"><span>${tri(['Van', 'Di', 'From'])}</span><input type="time" id="pfrom" value="${I.from}"><span>${tri(['tot', 'te', 'to'])}</span><input type="time" id="pto" value="${I.to}"></div>
       <label class="lbl">${tri(['Vriendelijke dagtimer (minuten)', 'Timer amigable (minüt)', 'Friendly daily timer (minutes)'])}</label><div class="chips">${[0, 15, 20, 30, 45, 60].map(m => `<button class="chip ${I.max === m ? 'on' : ''}" data-pmax="${m}">${m ? m : t('off')}</button>`).join('')}</div>
-      <p class="muted">${tri(['Ze maakt de vraag af; daarna zegt Pip “tot morgen”. Alles blijft bewaard.', 'E ta kaba e pregunta; despues Pip ta bisa “te mañan”. Tur ta keda wardá.', 'She finishes the question; then Pip says “see you tomorrow”. Everything is kept.'])}</p>` : ''}
+      <p class="muted">${tri(['Ze maakt de vraag af; daarna zegt Mek “tot morgen”. Alles blijft bewaard.', 'E ta kaba e pregunta; despues Mek ta bisa “te mañan”. Tur ta keda wardá.', 'She finishes the question; then Mek says “see you tomorrow”. Everything is kept.'])}</p>` : ''}
     <h3>👥 ${tri(['Spelers', 'Hogadónan', 'Players'])}</h3><p class="muted">${tri(['Broertjes, zusjes of een neefje: ieder krijgt een eigen eiland en eigen voortgang op deze tablet. Een gast speelt mee zonder dat er iets verandert.', 'Ruman òf primo: kada un tin su mes isla i progreso riba e tablet aki. Un bishita ta hunga sin ku nada kambia.', 'Siblings or a cousin: each gets their own island and progress on this tablet. A guest plays without changing anything.'])}</p>
     <div class="chips"><button class="chip on" disabled>${esc(playerName() || '?')}</button>${profs.map(p => `<button class="chip" data-pswitch="${p.id}">${esc(p.name || p.id)}</button><button class="chip" data-pdel="${p.id}" aria-label="delete">🗑</button>`).join('')}<button class="chip" id="pnew">➕ ${tri(['Nieuwe speler', 'Hogadó nobo', 'New player'])}</button></div>
     <button class="btn ghost wide" id="guest">👤 ${tri(['Gast speelt mee', 'Bishita ta hunga', 'Guest plays'])}</button>

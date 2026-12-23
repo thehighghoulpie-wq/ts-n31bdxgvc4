@@ -852,8 +852,8 @@ const emojiRows = (rows, n, e) => `<div class="emorows">${Array.from({ length: r
 
 registerSubject({
   id: 'rekenen', name: 'Getallenmagie', school: 'Rekenen', ico: '🔢', place: 'toren', placeName: 'De Getallentoren',
-  teacher: 'kiko', teacherName: 'Professor Kiko', color: '#8B6CF0', light: '#F1ECFF', dark: '#5B47C9',
-  hello: 'Klik-klak! Welkom in de Getallentoren. Hier toveren we met getallen. Kies een spreukenboek!'
+  teacher: 'knal', teacherName: 'Professor Knal', color: '#8B6CF0', light: '#F1ECFF', dark: '#5B47C9',
+  hello: 'KNAL! Welkom in mijn Getallentoren! Dit is Harrie, mijn snor. Zeg maar hoi. Welk boek laten we knallen?'
 });
 
 registerTopic('rekenen', { id: 'tafels', name: 'Tafels', sub: '1 t/m 10', ico: '✖️', gen: genTafels, pace: { easy: 15, medium: 12, hard: 9 }, comma: false, lesson: [
@@ -946,6 +946,6 @@ registerTopic('rekenen', { id: 'klok', name: 'Klokkijken', sub: 'en rekenen met 
 registerTopic('rekenen', { id: 'verhaal', name: 'Verhaaltjessommen', sub: 'lezen en rekenen', ico: '📖', gen: genVerhaal, pace: { easy: 4, medium: 3, hard: 2.5 }, lesson: [
   { t: 'Het toverstappenplan', h: '<ol class="tips"><li><b>Lees</b> het verhaal rustig.</li><li>Wat wordt er <b>gevraagd</b>?</li><li>Welke <b>getallen</b> heb je nodig?</li><li>Welke <b>som</b> hoort erbij?</li><li><b>Reken</b> uit.</li><li><b>Klopt</b> het antwoord? Kan het echt?</li></ol>' },
   { t: 'Signaalwoorden', h: '<ul class="tips"><li><b>samen, erbij, in totaal</b> → plus +</li><li><b>over, weg, minder, verschil</b> → min −</li><li><b>keer, elk, per, rijen van</b> → keer ×</li><li><b>verdelen, eerlijk, hoeveel keer past</b> → delen :</li></ul>' },
-  { t: 'Voorbeeld', h: 'Pip koopt 3 zakjes snoep van €2. Hij betaalt met €10. Hoeveel krijgt hij terug? Soms heb je <b>twee</b> sommen nodig.', w: 'stappen', o: { lines: ['Wat wordt er gevraagd? Het <b>wisselgeld</b>.', 'Som 1: 3 × €2 = <b>€6</b> (kosten)', 'Som 2: €10 − €6 = <b>€4</b>', 'Antwoord: Pip krijgt <b>€4</b> terug.'] } },
+  { t: 'Voorbeeld', h: 'Mek koopt 3 zakjes snoep van €2. Hij betaalt met €10. Hoeveel krijgt hij terug? Soms heb je <b>twee</b> sommen nodig.', w: 'stappen', o: { lines: ['Wat wordt er gevraagd? Het <b>wisselgeld</b>.', 'Som 1: 3 × €2 = <b>€6</b> (kosten)', 'Som 2: €10 − €6 = <b>€4</b>', 'Antwoord: Mek krijgt <b>€4</b> terug.'] } },
   { t: 'Let op met rest!', h: '23 kinderen, in een auto passen 4 kinderen. Hoeveel auto\'s?<br>23 : 4 = 5 rest 3. Die 3 kinderen moeten ook mee! Dus <b>6</b> auto\'s.' }
 ] });

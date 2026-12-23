@@ -63,13 +63,13 @@ function genDeHet(diff) {
 }
 /* leesboekjes: korte eigen verhaaltjes, woord voor woord */
 const BOEKJES = [
-  { id: 'vis', title: 'Pip en de vis', ico: '🐟', pages: ['Pip loopt naar het strand.', 'Hij ziet een vis in het water.', 'De vis is rood.', 'Pip zwaait naar de vis.'], qs: [
-    ['Waar loopt Pip naartoe?', 'naar het strand', ['naar school', 'naar het bos']], ['Wat ziet Pip in het water?', 'een vis', ['een boot', 'een kat']],
-    ['Welke kleur heeft de vis?', 'rood', ['blauw', 'geel']], ['Wat doet Pip?', 'Hij zwaait.', ['Hij zingt.', 'Hij slaapt.']]] },
+  { id: 'vis', title: 'Mek en de vis', ico: '🐟', pages: ['Mek loopt naar het strand.', 'Hij ziet een vis in het water.', 'De vis is rood.', 'Mek zwaait naar de vis.'], qs: [
+    ['Waar loopt Mek naartoe?', 'naar het strand', ['naar school', 'naar het bos']], ['Wat ziet Mek in het water?', 'een vis', ['een boot', 'een kat']],
+    ['Welke kleur heeft de vis?', 'rood', ['blauw', 'geel']], ['Wat doet Mek?', 'Hij zwaait.', ['Hij zingt.', 'Hij slaapt.']]] },
   { id: 'kat', title: 'De kat op de brug', ico: '🐱', pages: ['Kiki de kat zit op de brug.', 'De zon is warm.', 'Een boot vaart onder de brug door.', 'Kiki kijkt naar de boot.'], qs: [
-    ['Wie zit op de brug?', 'Kiki de kat', ['Pip', 'een hond']], ['Hoe is de zon?', 'warm', ['koud', 'weg']], ['Wat vaart onder de brug door?', 'een boot', ['een auto', 'een vis']], ['Waar kijkt Kiki naar?', 'naar de boot', ['naar de zon', 'naar Pip']]] },
+    ['Wie zit op de brug?', 'Kiki de kat', ['Mek', 'een hond']], ['Hoe is de zon?', 'warm', ['koud', 'weg']], ['Wat vaart onder de brug door?', 'een boot', ['een auto', 'een vis']], ['Waar kijkt Kiki naar?', 'naar de boot', ['naar de zon', 'naar Mek']]] },
   { id: 'mango', title: 'Een mand vol mango’s', ico: '🥭', pages: ['Mila heeft een mand.', 'In de mand liggen vijf mango’s.', 'Ze geeft twee mango’s aan Wela.', 'Nu zijn er nog drie.'], qs: [
-    ['Hoeveel mango’s liggen er in de mand?', 'vijf', ['drie', 'twee']], ['Aan wie geeft Mila twee mango’s?', 'aan Wela', ['aan Pip', 'aan de kat']], ['Hoeveel mango’s blijven er over?', 'drie', ['vijf', 'twee']]] }
+    ['Hoeveel mango’s liggen er in de mand?', 'vijf', ['drie', 'twee']], ['Aan wie geeft Mila twee mango’s?', 'aan Wela', ['aan Mek', 'aan de kat']], ['Hoeveel mango’s blijven er over?', 'drie', ['vijf', 'twee']]] }
 ];
 function genBoekje(diff) {
   const b = kies(BOEKJES), [q, good, bad] = kies(b.qs);
@@ -142,7 +142,7 @@ regB('rekenen', { id: 'patroon', name: 'Patronen', sub: 'wat komt er daarna?', i
   { t: 'Zoek het stukje dat terugkomt', h: 'Kijk waar het patroon opnieuw begint. Dat stukje blijft zich herhalen.', v: '<div class="patrow"><span>⭐</span><span>⭐</span><span>🌙</span><span>⭐</span><span>⭐</span><span>🌙</span><span class="patq">?</span></div>' }] });
 regB('rekenen', { id: 'cijfers', name: 'Cijfers en getallen', sub: 'vijf is 5', ico: '5️⃣', grades: [1, 3], gen: genCijfers, lesson: [
   { t: 'Getal en woord', h: 'Elk getal heeft een naam: <b>1</b> is één, <b>2</b> is twee, <b>3</b> is drie…', v: `<div class="shaperow">${[1, 2, 3, 4, 5].map(n => `<span><b style="font-size:1.8rem">${n}</b><small>${NUMW[n]}</small></span>`).join('')}</div>` },
-  { t: 'Zing mee', h: 'Tel mee met Pip.', w: 'liedje', o: { song: 'tellen' } }] });
+  { t: 'Zing mee', h: 'Tel mee met Mek.', w: 'liedje', o: { song: 'tellen' } }] });
 regB('rekenen', { id: 'groterkleiner', name: 'Groter of kleiner', sub: '7 of 9?', ico: '↔️', grades: [1, 3], gen: genGroterKleiner, lesson: [
   { t: 'Groter of kleiner?', h: 'Op de getallenrij staat het grootste getal het verst naar rechts.', v: numberLine(0, 10, 1, [{ v: 7, label: '7' }, { v: 9, label: '9' }], { labelEvery: 1 }) }] });
 regB('rekenen', { id: 'erna', name: 'Wat komt erna?', sub: 'na en voor', ico: '➡️', grades: [1, 3], gen: genErna, lesson: [
@@ -169,9 +169,9 @@ regB('rekenen', { id: 'eindtoets', name: 'Eindtoets-training', sub: 'van alles w
 
 /* ========================= De Route ========================= */
 const CREATURE = {
-  tafels: '🐲', delen: '🍕', plusmin: '⚖️', groot: '🏰', breuken: '🍰', geld: '🪙', meten: '📏', opp: '🔲', grafiek: '📊', klok: '🕰️', verhaal: '📖', lab: '🔭',
+  tafels: '✖️', delen: '🍕', plusmin: '⚖️', groot: '🏰', breuken: '🍰', geld: '🪙', meten: '📏', opp: '🔲', grafiek: '📊', klok: '🕰️', verhaal: '📖', lab: '🔭',
   tellen: '🐢', meerminder: '🦆', vormen: '🔷', tot20: '🧮', splitsen: '✂️', verhouding: '🥤', procenten: '💯', patroon: '🦋', cijfers: '5️⃣', groterkleiner: '🦒', erna: '🐜', volgorde: '🚂', gemiddelde: '🏊', snelheid: '🚴', schaal: '🗺️', kans: '🎲', onder0: '🐧', eindtoets: '🎯',
-  eiij: '🐣', auou: '🦉', gch: '🐸', dubbel: '🎈', dt: '🐕', woorden: '🐙', lezen: '📜', zinsdelen: '🧩', woordsoort: '🏷️', meervoud: '🐑', spreuk: '🦉', klank: '🔤', rijmen: '🎶', woordlezen: '📗', kofschip: '⛵', dehet: '🅰️', boekjes: '📚',
+  eiij: '🐣', auou: '🦚', gch: '🐸', dubbel: '🎈', dt: '🐕', woorden: '🐙', lezen: '📜', zinsdelen: '🧩', woordsoort: '🏷️', meervoud: '🐑', spreuk: '🥄', klank: '🔤', rijmen: '🎶', woordlezen: '📗', kofschip: '⛵', dehet: '🅰️', boekjes: '📚',
   groeten: '👋', getallen: '🔢', kleuren: '🎨', familie: '👨‍👩‍👧', eten: '🥟', dieren: '🦎', dagen: '📅', zinnen: '💬', grammatika: '🧩', weetjes: '🌴'
 };
 function routeHTML(sid, list) {

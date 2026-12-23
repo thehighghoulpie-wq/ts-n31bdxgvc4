@@ -27,9 +27,9 @@ const groepBand = g => (GROEP_BANDS.find(b => g >= b[0] && g <= b[1]) || GROEP_B
    Elke regel: tekst en noten [toon, tellen]. */
 const NOTE_HZ = { C4: 262, D4: 294, E4: 330, F4: 349, G4: 392, A4: 440, B4: 494, C5: 523, D5: 587, E5: 659 };
 const SONGS = {
-  tellen: { title: 'Tel mee met Pip', ico: '🔢', bpm: 104, lines: [
+  tellen: { title: 'Tel mee met Mek', ico: '🔢', bpm: 104, lines: [
     ['Eén, twee, drie, vier,', [['C4', 1], ['D4', 1], ['E4', 1], ['F4', 1]]],
-    ['Pip is hier!', [['G4', 1], ['G4', 1], ['E4', 2]]],
+    ['Mek is hier!', [['G4', 1], ['G4', 1], ['E4', 2]]],
     ['Vijf, zes, ze-ven,', [['A4', 1], ['A4', 1], ['G4', 1], ['F4', 1]]],
     ['ster-ren zwe-ven,', [['F4', 1], ['E4', 1], ['D4', 1], ['C4', 1]]],
     ['acht, ne-gen, tien:', [['C4', 1], ['E4', 1], ['G4', 1], ['C5', 2]]],
@@ -44,7 +44,7 @@ const SONGS = {
     ['Een cir-kel is rond,', [['C4', 1], ['E4', 1], ['G4', 1], ['G4', 1], ['E4', 2]]],
     ['een vier-kant heeft vier kan-ten,', [['F4', 1], ['A4', 1], ['A4', 1], ['G4', 1], ['F4', 1], ['E4', 1], ['D4', 2]]],
     ['een drie-hoek heeft drie punt-jes,', [['E4', 1], ['G4', 1], ['G4', 1], ['F4', 1], ['E4', 1], ['D4', 1], ['C4', 2]]],
-    ['en Pip vindt ze al-le-maal mooi!', [['C4', 1], ['E4', 1], ['G4', 1], ['C5', 1], ['B4', 1], ['A4', 1], ['G4', 1], ['C5', 2]]]] },
+    ['en Mek vindt ze al-le-maal mooi!', [['C4', 1], ['E4', 1], ['G4', 1], ['C5', 1], ['B4', 1], ['A4', 1], ['G4', 1], ['C5', 2]]]] },
   tafel: { title: 'De tafel-rap van 2', ico: '✖️', bpm: 120, lines: [
     ['Twee, vier, zes, acht,', [['G4', 1], ['G4', 1], ['A4', 1], ['G4', 1]]],
     ['tien, en dan heel zacht:', [['E4', 1], ['G4', 1], ['G4', 1], ['E4', 1], ['C4', 1]]],
@@ -211,7 +211,7 @@ function genWoordLezen(diff) {
     hint: 'Lees elk woord letter voor letter. Plak de klanken aan elkaar.', explain: `Bij het plaatje hoort <b>${w}</b>.` });
 }
 // groep 6-8: verleden tijd met 't kofschip (alleen regelmatige werkwoorden)
-const KOF = [['werken', 'werk', 'hard'], ['fietsen', 'fiets', 'naar school'], ['praten', 'praat', 'met Pip'], ['maken', 'maak', 'een tekening'], ['hopen', 'hoop', 'op zon'],
+const KOF = [['werken', 'werk', 'hard'], ['fietsen', 'fiets', 'naar school'], ['praten', 'praat', 'met Mek'], ['maken', 'maak', 'een tekening'], ['hopen', 'hoop', 'op zon'],
   ['lachen', 'lach', 'om de grap'], ['koken', 'kook', 'rijst'], ['dansen', 'dans', 'op het feest'], ['stoppen', 'stop', 'bij het stoplicht'], ['knippen', 'knip', 'een ster'],
   ['poetsen', 'poets', 'de ramen'], ['plakken', 'plak', 'een sticker'],
   ['spelen', 'speel', 'buiten'], ['wonen', 'woon', 'op Curaçao', 'vroeger'], ['horen', 'hoor', 'een vogel'], ['leren', 'leer', 'de tafels'], ['bouwen', 'bouw', 'een zandkasteel'],
@@ -221,7 +221,7 @@ const kofEnd = stam => KOF_LETTERS.find(x => stam.endsWith(x));
 function genKofschip(diff) {
   const [inf, stam, rest, when = 'gisteren'] = kies(KOF), end = kofEnd(stam), uit = end ? 'te' : 'de', plural = diff !== 'easy' && Math.random() < .5;
   const goed = stam + uit + (plural ? 'n' : ''), fout = stam + (end ? 'de' : 'te') + (plural ? 'n' : '');
-  const wie = plural ? kies(['Wij', 'Jullie', 'Zij']) : kies(['Ik', 'Jij', 'Hij', 'Zij', 'Pip']);
+  const wie = plural ? kies(['Wij', 'Jullie', 'Zij']) : kies(['Ik', 'Jij', 'Hij', 'Zij', 'Mek']);
   const wrongs = diff === 'hard' ? [fout, stam + 'd' + (plural ? 'en' : '')] : [fout];
   return Object.assign(mkChoice(goed, wrongs, wrongs.length + 1), {
     text: `${wie} <span class="gap">…</span> ${when} ${rest}. <small>(${inf})</small>`, key: 'kof' + inf + plural,
@@ -232,16 +232,16 @@ function genKofschip(diff) {
 /* ========================= AANMELDEN ========================= */
 const regGroep = (subj, tp) => registerTopic(subj, Object.assign({ comma: false, pace: { easy: 6, medium: 5, hard: 4 } }, tp));
 regGroep('rekenen', { id: 'tellen', name: 'Tellen', sub: 'tot 10 en verder', ico: '🔢', grades: [1, 3], gen: genTellen, lesson: [
-  { t: 'Tellen met Pip', h: 'Wijs elk ding één keer aan en zeg het getal hardop: één, twee, drie…', v: emojiGrid(7, '🍎') },
+  { t: 'Tellen met Mek', h: 'Wijs elk ding één keer aan en zeg het getal hardop: één, twee, drie…', v: emojiGrid(7, '🍎') },
   { t: 'Rijtjes van vijf', h: 'Een volle rij is <b>5</b>. Twee volle rijen is <b>10</b>. Zo tel je sneller!', v: emojiGrid(10, '⭐') },
-  { t: 'Zing mee', h: 'Tel mee in het liedje van Pip.', w: 'liedje', o: { song: 'tellen' } }] });
+  { t: 'Zing mee', h: 'Tel mee in het liedje van Mek.', w: 'liedje', o: { song: 'tellen' } }] });
 regGroep('rekenen', { id: 'meerminder', name: 'Meer of minder', sub: 'waar zijn er meer?', ico: '⚖️', grades: [1, 2], gen: genMeerMinder, lesson: [
   { t: 'Meer of minder?', h: 'Waar de meeste dingen zijn, daar is het <b>meer</b>. Zijn het er aan allebei de kanten even veel? Dan is het <b>evenveel</b>.',
     v: `<div class="twobox"><div class="box2">${emojiGrid(3, '🐟')}</div><div class="box2">${emojiGrid(5, '🐟')}</div></div>` }] });
 regGroep('rekenen', { id: 'vormen', name: 'Vormen & kleuren', sub: 'cirkel, vierkant, driehoek', ico: '🔷', grades: [1, 3], gen: genVormen, lesson: [
   { t: 'De vormen', h: 'Een <b>cirkel</b> is rond. Een <b>vierkant</b> heeft 4 even lange kanten. Een <b>driehoek</b> heeft 3 punten.',
     v: `<div class="shaperow">${['cirkel', 'vierkant', 'driehoek', 'rechthoek', 'ster', 'hart'].map((s, i) => `<span>${shapeSVG(s, Object.values(KLEUREN_NL)[i], 'shapesm')}<small>${s}</small></span>`).join('')}</div>` },
-  { t: 'Zing mee', h: 'Het vormenlied van Pip.', w: 'liedje', o: { song: 'vormen' } }] });
+  { t: 'Zing mee', h: 'Het vormenlied van Mek.', w: 'liedje', o: { song: 'vormen' } }] });
 regGroep('rekenen', { id: 'tot20', name: 'Rekenen tot 20', sub: 'plus en min', ico: '🧮', grades: [2, 4], gen: genTot20, lesson: [
   { t: 'Plus', h: '<b>3 + 2</b>: je hebt er 3 en er komen 2 bij. Tel verder vanaf 3: vier, vijf. Dus <b>5</b>.', v: `<div class="sumvis">${emojiGrid(3, '🔵')}<b class="opplus">+</b>${emojiGrid(2, '🟡')}</div>` },
   { t: 'Over de 10', h: 'Spring eerst naar de 10.', w: 'stappen', o: { lines: ['<b>8 + 5</b> = ?', '8 + 2 = 10', 'Nog 3 erbij: 10 + 3 = <b>13</b>'] } },

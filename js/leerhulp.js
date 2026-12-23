@@ -2,12 +2,12 @@
 /* =====================================================================
    Toverschool 2.0, stap A: de lesmotor
    1. Foute vragen komen later in dezelfde les nog één keer terug.
-   2. Hulp die vanzelf opklimt (nooit straf): hulpknop wiebelt, Pip biedt de
-      uitleg aan, bij een keuzevraag haalt Pip één fout antwoord weg.
+   2. Hulp die vanzelf opklimt (nooit straf): hulpknop wiebelt, Mek biedt de
+      uitleg aan, bij een keuzevraag haalt Mek één fout antwoord weg.
    3. "Bijna!": een korte opmerking bij een fout getal (1 ernaast, cijfers
       omgedraaid, tientallen/honderdtallen).
    4. Niveau per vak: rekenen, taal en Papiamentu kunnen elk een stapje
-      makkelijker of moeilijker staan dan de groep. Pip stelt het voor; ouders
+      makkelijker of moeilijker staan dan de groep. Mek stelt het voor; ouders
       kunnen het ook zelf zetten.
    5. "Ik kan…" per onderwerp.
    ===================================================================== */
@@ -40,7 +40,7 @@ function helpStart() {
     setTimeout(() => {
       if (!live() || !q.hint) return;
       const hb = $('#hintbox'); if (hb.classList.contains('show')) return;
-      hb.innerHTML = `<div class="helpoffer">${pipSVG('blij', 'tiny')}<span>${tri(['Zal ik helpen? Tik op “Hoe doe je dit?”', 'Mi yuda bo? Primi riba “Kon bo ta hasi esaki?”', 'Shall I help? Tap “How do I do this?”'])}</span></div>`;
+      hb.innerHTML = `<div class="helpoffer">${mekSVG('blij', 'tiny')}<span>${tri(['Zal ik helpen? Tik op “Hoe doe je dit?”', 'Mi yuda bo? Primi riba “Kon bo ta hasi esaki?”', 'Shall I help? Tap “How do I do this?”'])}</span></div>`;
       hb.classList.add('show');
     }, HELP_AT[1]),
     setTimeout(() => {
@@ -48,7 +48,7 @@ function helpStart() {
       const btns = $$('#qinput .choice'), wrong = btns.filter((b, i) => i !== q.answer && !b.disabled && !b.classList.contains('gone'));
       if (wrong.length < 2) return;
       const b = kies(wrong); b.classList.add('gone'); b.disabled = true; S.helped = true;
-      toast(tri(['Pip haalt een fout antwoord weg 🪄', 'Pip a kita un kontesta robes 🪄', 'Pip removed a wrong answer 🪄']), 2200);
+      toast(tri(['Mek haalt een fout antwoord weg 🪄', 'Mek a kita un kontesta robes 🪄', 'Mek removed a wrong answer 🪄']), 2200);
     }, HELP_AT[2])];
 }
 
@@ -76,20 +76,20 @@ const effGrade = sid => Math.min(8, Math.max(1, D.grade + niveauOf(sid)));
 function setNiveau(sid, v) {
   D.niveau = D.niveau || {}; D.niveau[sid] = Math.max(-3, Math.min(3, v)); save();
 }
-// na een les: Pip biedt een stapje aan (alleen bij een duidelijk resultaat, altijd vrijblijvend)
+// na een les: Mek biedt een stapje aan (alleen bij een duidelijk resultaat, altijd vrijblijvend)
 function levelOffer(el, r) {
   if (S.potion || r.stopped || S.answered < (S.placement ? 3 : 8) || !S.subject) return;
   const sid = S.subject, acc = S.correct / S.answered, now = niveauOf(sid);
   let dir = 0;
   if (acc >= .9 && (S.placement || S.diff !== 'easy') && now < 3 && effGrade(sid) < 8) dir = 1;
   else if (acc <= (S.placement ? .34 : .4) && now > -3 && effGrade(sid) > 1) dir = -1;
-  if (!dir) { if (S.placement) { const bx = document.createElement('div'); bx.className = 'suggest leveloffer'; bx.innerHTML = `${pipSVG('lach', 'tiny')}<div><b>Pip:</b> ${tri(['Dit past goed bij jou! Je begint precies op de goede plek.', 'Esaki ta bon pa bo! Bo ta kuminsá presis unda mester.', 'This fits you well! You start in exactly the right place.'])}</div>`; const an = $('.pipline', el); if (an) an.after(bx); } return; }
+  if (!dir) { if (S.placement) { const bx = document.createElement('div'); bx.className = 'suggest leveloffer'; bx.innerHTML = `${mekSVG('lach', 'tiny')}<div><b>Mek:</b> ${tri(['Dit past goed bij jou! Je begint precies op de goede plek.', 'Esaki ta bon pa bo! Bo ta kuminsá presis unda mester.', 'This fits you well! You start in exactly the right place.'])}</div>`; const an = $('.mekline', el); if (an) an.after(bx); } return; }
   const msg = dir > 0
     ? ['Dit ging heel goed! Zullen we iets moeilijkers proberen?', 'Esaki a bai masha bon! Nos purba algu mas difísil?', 'That went really well! Shall we try something harder?']
     : ['Dit was best lastig. Zullen we een stapje makkelijker beginnen? Dat mag altijd terug.', 'Esaki tabata difísil. Nos kuminsá un pida mas fásil? Bo por bolbe.', 'That was tricky. Shall we start a step easier? You can always switch back.'];
   const box = document.createElement('div'); box.className = 'suggest leveloffer';
-  box.innerHTML = `${pipSVG('blij', 'tiny')}<div><b>Pip:</b> ${tri(msg)}<div class="sbtns"><button class="btn small" id="lvyes">${dir > 0 ? tri(['Ja, moeilijker!', 'Si, mas difísil!', 'Yes, harder!']) : tri(['Ja, makkelijker', 'Si, mas fásil', 'Yes, easier'])}</button><button class="btn small ghost" id="lvno">${tri(['Nee, zo laten', 'No, laga e asina', 'No, keep it'])}</button></div></div>`;
-  const anchor = $('.pipline', el); if (anchor) anchor.after(box); else $('.res', el).appendChild(box);
+  box.innerHTML = `${mekSVG('blij', 'tiny')}<div><b>Mek:</b> ${tri(msg)}<div class="sbtns"><button class="btn small" id="lvyes">${dir > 0 ? tri(['Ja, moeilijker!', 'Si, mas difísil!', 'Yes, harder!']) : tri(['Ja, makkelijker', 'Si, mas fásil', 'Yes, easier'])}</button><button class="btn small ghost" id="lvno">${tri(['Nee, zo laten', 'No, laga e asina', 'No, keep it'])}</button></div></div>`;
+  const anchor = $('.mekline', el); if (anchor) anchor.after(box); else $('.res', el).appendChild(box);
   $('#lvyes', box).onclick = () => { setNiveau(sid, now + dir); box.innerHTML = `<div>${tri(['Gedaan! In de klas zie je nu andere onderwerpen.', 'Hasí! Den klas bo ta wak otro tema awor.', 'Done! You will now see other topics in class.'])}</div>`; };
   $('#lvno', box).onclick = () => box.remove();
 }

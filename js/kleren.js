@@ -227,15 +227,15 @@ EYESHAPES.push('glans', 'vermoeid', 'strak', 'cyber', 'spiraal', 'spleet', 'maan
 EYECOLORS.push('#58C9B9', '#E8402A', '#2B2147', '#F2F2F7', '#FF8FB8', '#FFD36E');
 HAIRCOLORS.push('#37E3B0', '#FF3EA5', '#3EC1FF', '#FFE23E');
 {
-  const _eye = animeEye, EYE2 = new Set(['glans', 'vermoeid', 'strak', 'cyber', 'spiraal', 'spleet', 'maan', 'vlam', 'regenboog', 'hartpupil']), SPECIAL = ['lach', 'sterogen', 'hartogen', 'slaap', 'oeps'];
-  animeEye = (x, y, col, s = 1, mood = 'blij', o = {}) => {
-    if (!EYE2.has(o.shape) || SPECIAL.includes(mood)) return _eye(x, y, col, s, mood, o);
-    const base = _eye(x, y, col, s, mood, Object.assign({}, o, { shape: o.shape === 'strak' ? 'slaperig' : 'rond' })), side = x > 100 ? 1 : -1, iy = y + 3 * s, K = '#1E1630';
+  const _eye = avatarOog, EYE2 = new Set(['glans', 'vermoeid', 'strak', 'cyber', 'spiraal', 'spleet', 'maan', 'vlam', 'regenboog', 'hartpupil']), SPECIAL = ['lach', 'sterogen', 'hartogen', 'slaap', 'oeps'];
+  avatarOog = (x, y, col, mood = 'blij', o = {}) => {
+    if (!EYE2.has(o.shape) || SPECIAL.includes(mood)) return _eye(x, y, col, mood, o);
+    const base = _eye(x, y, col, mood, Object.assign({}, o, { shape: o.shape === 'strak' || o.shape === 'vermoeid' ? 'slaperig' : 'rond' })), side = x > 100 ? 1 : -1, iy = y + 1.5, s = 1.32, K = PL;
     let ov = '';
     switch (o.shape) {
       case 'glans': ov = `<circle cx="${x - 5 * s}" cy="${y - 2 * s}" r="${2.6 * s}" fill="#fff"/>${sparkle(x + 5 * s, y + 6 * s, 3.6 * s, '#fff')}${sparkle(x - 6 * s, y + 8 * s, 2.2 * s, '#fff')}`; break;
-      case 'vermoeid': ov = `<path d="M${x - 11 * s} ${y - 3 * s} Q${x} ${y - 9 * s} ${x + 11 * s} ${y - 3 * s}" stroke="#2B2140" stroke-width="${4.2 * s}" fill="none" stroke-linecap="round"/><path d="M${x - 9 * s} ${y + 16 * s} q${9 * s} ${5 * s} ${18 * s} 0" stroke="#7A4E8A" stroke-width="${1.8 * s}" fill="none" opacity=".45" stroke-linecap="round"/>`; break;
-      case 'strak': ov = `<path d="M${x - 13 * s} ${y - 6 * s} L${x + 13 * s} ${y - 10 * s * side * -1 - 2 * s}" stroke="#2B2140" stroke-width="${4.4 * s}" stroke-linecap="round"/><path d="M${x + side * 12 * s} ${y - 8 * s} L${x + side * 20 * s} ${y - 14 * s}" stroke="#2B2140" stroke-width="${3 * s}" stroke-linecap="round"/>`; break;
+      case 'vermoeid': ov = `<path d="M${x - 9 * s} ${y + 17 * s} q${9 * s} ${5 * s} ${18 * s} 0" stroke="#7A4E8A" stroke-width="${1.8 * s}" fill="none" opacity=".45" stroke-linecap="round"/>`; break;
+      case 'strak': ov = `<path d="M${x + side * 11 * s} ${y - 2 * s} L${x + side * 18 * s} ${y - 9 * s}" stroke="${PL}" stroke-width="${3 * s}" stroke-linecap="round"/>`; break;
       case 'cyber': ov = `<circle cx="${x}" cy="${iy}" r="${7 * s}" fill="none" stroke="#7FF3FF" stroke-width="${1.6 * s}"/><path d="M${x - 9 * s} ${iy} L${x - 4 * s} ${iy} M${x + 4 * s} ${iy} L${x + 9 * s} ${iy} M${x} ${iy - 9 * s} L${x} ${iy - 4 * s}" stroke="#7FF3FF" stroke-width="${1.4 * s}" stroke-linecap="round"/><circle cx="${x}" cy="${iy}" r="${2 * s}" fill="#7FF3FF"/>`; break;
       case 'spiraal': ov = `<path d="M${x} ${iy} m${-1 * s} 0 a${2 * s} ${2 * s} 0 1 1 ${3 * s} 0 a${4 * s} ${4 * s} 0 1 1 ${-6 * s} 0 a${6 * s} ${6 * s} 0 1 1 ${9 * s} 0" stroke="#fff" stroke-width="${1.5 * s}" fill="none" stroke-linecap="round" opacity=".9"/>`; break;
       case 'spleet': ov = `<ellipse cx="${x}" cy="${iy}" rx="${5.4 * s}" ry="${7.2 * s}" fill="${col}"/><ellipse cx="${x}" cy="${iy}" rx="${1.7 * s}" ry="${7 * s}" fill="${K}"/><circle cx="${x + 4 * s}" cy="${y - 4 * s}" r="${2.4 * s}" fill="#fff"/>`; break;

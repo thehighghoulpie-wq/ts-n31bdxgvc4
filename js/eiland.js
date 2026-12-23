@@ -5,7 +5,7 @@
    - Bouwen / Spelen met één knop; tik een voorwerp in de lade, tik een plek
    - voorwerpen weten waar ze horen (land, water, lucht) en vallen netjes in het vak
    - Willemstad-huisjes verven; een verdieping erbij per 100 goede antwoorden
-   - plekken ontgrendelen door lessen af te maken; cadeautjes van Pip de postbode (nooit verlopen)
+   - plekken ontgrendelen door lessen af te maken; cadeautjes van Zap de koerier (nooit verlopen)
    - tikken in Spelen: lampje aan, fontein spuit, geit springt, plantje groeit met je lessen
    - dag, avond en nacht; ongedaan maken; prullenbak
    ===================================================================== */
@@ -36,14 +36,14 @@ const EI_ITEMS = [
   { id: 'ballon', cat: 'lucht', zone: 'lucht', name: 'Ballon', e: '🎈', act: 'hop' },
   { id: 'vogel', cat: 'lucht', zone: 'lucht', name: 'Vogeltje', e: '🐦', act: 'hop' },
   { id: 'ik', cat: 'vrienden', zone: 'land', name: 'Ik', me: true, act: 'hop' },
-  { id: 'pip', cat: 'vrienden', zone: 'land', name: 'Pip', pip: true, act: 'dance' },
+  { id: 'mek', cat: 'vrienden', zone: 'land', name: 'Mek', mek: true, act: 'dance' },
   { id: 'huisdier', cat: 'vrienden', zone: 'land', name: 'Mijn huisdier', pet: true, act: 'hop' },
   // werelden: eigen voorwerpen per eiland (ws = in welke werelden het te vinden is)
   { id: 'den', cat: 'land', zone: 'land', name: 'Dennenboom', e: '🌲', act: 'dance', ws: ['bos'] }, { id: 'eik', cat: 'land', zone: 'land', name: 'Eikenboom', e: '🌳', act: 'dance', ws: ['bos'] },
   { id: 'paddo', cat: 'land', zone: 'land', name: 'Paddenstoel', e: '🍄', act: 'pop', ws: ['bos'] }, { id: 'vosje', cat: 'land', zone: 'land', name: 'Vosje', e: '🦊', act: 'hop', ws: ['bos'] },
   { id: 'hert', cat: 'land', zone: 'land', name: 'Hert', e: '🦌', act: 'dance', ws: ['bos'] }, { id: 'eekhoorn', cat: 'land', zone: 'land', name: 'Eekhoorn', e: '🐿️', act: 'hop', ws: ['bos'] },
   { id: 'tent', cat: 'land', zone: 'land', name: 'Tent', e: '⛺', act: 'pop', ws: ['bos'] }, { id: 'stam', cat: 'land', zone: 'land', name: 'Boomstam', e: '🪵', act: 'pop', ws: ['bos'] },
-  { id: 'uil', cat: 'lucht', zone: 'lucht', name: 'Uil', e: '🦉', act: 'hop', ws: ['bos'] }, { id: 'vlinder', cat: 'lucht', zone: 'lucht', name: 'Vlinder', e: '🦋', act: 'dance', ws: ['bos', 'strand'] },
+  { id: 'uil', cat: 'lucht', zone: 'lucht', name: 'Vleermuis', e: '🦇', act: 'hop', ws: ['bos'] }, { id: 'vlinder', cat: 'lucht', zone: 'lucht', name: 'Vlinder', e: '🦋', act: 'dance', ws: ['bos', 'strand'] },
   { id: 'kikker', cat: 'water', zone: 'water', name: 'Kikker', e: '🐸', act: 'hop', ws: ['bos'] },
   { id: 'fiets', cat: 'land', zone: 'land', name: 'Fiets', e: '🚲', act: 'dance', ws: ['stad'] }, { id: 'bus', cat: 'land', zone: 'land', name: 'Bus', e: '🚌', act: 'jelly', ws: ['stad'] },
   { id: 'stoplicht', cat: 'land', zone: 'land', name: 'Stoplicht', states: ['🚦', '🚦'], act: 'pop', ws: ['stad'] }, { id: 'museum', cat: 'land', zone: 'land', name: 'Museum', e: '🏛️', act: 'pop', ws: ['stad'] },
@@ -61,7 +61,7 @@ const EI_ITEMS = [
   // tover-regels: tik erop en er gebeurt iets op het hele eiland
   { id: 'lichtknop', cat: 'regels', zone: 'land', name: 'Lichtknop', e: '🔘', act: 'pop', rule: 'licht' }, { id: 'feestknop', cat: 'regels', zone: 'land', name: 'Feestknop', e: '🥁', act: 'pop', rule: 'feest' },
   { id: 'regenknop', cat: 'regels', zone: 'lucht', name: 'Regenwolk', e: '🌦️', act: 'jelly', rule: 'regen' },
-  // cadeautjes van Pip de postbode
+  // cadeautjes van Zap de koerier
   { id: 'draak', cat: 'cadeaus', zone: 'land', name: 'Drakentje', e: '🐉', act: 'dance', gift: true },
   { id: 'regenboog', cat: 'cadeaus', zone: 'lucht', name: 'Regenboog', e: '🌈', act: 'jelly', gift: true },
   { id: 'kasteel', cat: 'cadeaus', zone: 'land', name: 'Kasteel', e: '🏰', act: 'pop', gift: true },
@@ -126,7 +126,7 @@ function eiHouse(col, n) {
 function eiArt(it, cell) {
   if (it.svg) return eiHouse(cell.c || 0, eiFloors());
   if (it.me) return `<span class="ei-av">${avatarSVG(look(), 'blij', 'mini')}</span>`;
-  if (it.pip) return `<span class="ei-av">${pipSVG('blij')}</span>`;
+  if (it.mek) return `<span class="ei-av">${mekSVG('blij')}</span>`;
   if (it.pet) { const pt = look().pet; return pt && pt !== 'geen' ? `<span class="ei-av">${petSVG(pt, 'ei-pet')}</span>` : '<span class="ei-e">🐾</span>'; }
   if (it.grow) return `<span class="ei-e">${it.grow[eiGrow()]}</span>`;
   if (it.states) return `<span class="ei-e ${(cell.st || 0) === 1 ? 'on' : ''}">${it.states[(cell.st || 0) % it.states.length]}</span>`;
@@ -153,7 +153,7 @@ function renderIsland() {
   for (let y = 0; y < EI_ROWS; y++) for (let x = 0; x < EI_COLS; x++) {
     const k = x + ',' + y, cell = I.cells[k] && EI_BY[I.cells[k].id] ? I.cells[k] : null, z = zoneOfRow(y), locked = x >= cols, fl = I.floor[k];
     const ok = EI.sel && !locked && !cell && EI_BY[EI.sel].zone === z;
-    grid += `<button class="eic z-${z} ${locked ? 'locked' : ''} ${ok ? 'ok' : ''} ${fl != null && z === 'land' ? 'fl-' + EI_FLOOR[fl][0] : ''}" data-x="${x}" data-y="${y}" aria-label="${locked ? tri(['Nog dicht', 'Ainda sera', 'Still closed']) : z}">${locked ? '🔒' : cell ? `<span class="ei-it" data-id="${cell.id}">${eiArt(EI_BY[cell.id], cell)}</span>` : ''}</button>`;
+    grid += `<button class="eic z-${z} ${locked ? 'locked' : ''} ${ok ? 'ok' : ''} ${fl != null && z === 'land' ? 'fl-' + EI_FLOOR[fl][0] : ''}" data-x="${x}" data-y="${y}" aria-label="${locked ? tri(['Nog dicht', 'Ainda sera', 'Still closed']) : z}">${locked ? (x === cols && y === 2 ? '🔒' : (x * 3 + y * 5) % 7 === 0 ? '☁️' : '') : cell ? `<span class="ei-it" data-id="${cell.id}">${eiArt(EI_BY[cell.id], cell)}</span>` : ''}</button>`;
   }
   const items = EI_ITEMS.filter(i => i.cat === EI.tab && (!i.gift || eiOwns(i.id)) && i.ws.includes(I.world || 'strand'));
   el.innerHTML = backbar('🏝️ ' + t('pl_eiland')) + `<div class="wrap island-wrap">
@@ -162,7 +162,7 @@ function renderIsland() {
       <div class="chips"><button class="chip" data-undo aria-label="undo">↶</button>${EI_TOD.map(([id, e]) => `<button class="chip ${I.tod === id ? 'on' : ''}" data-tod="${id}" aria-label="${id}">${e}</button>`).join('')}</div></div>
     <div class="ei-board tod-${I.tod} ${EI.mode} w-${I.world || 'strand'}">${grid}${I.tod === 'nacht' ? '<i class="ei-stars"></i>' : ''}</div>
     ${cols < EI_COLS ? `<p class="muted center">🔒 ${tri(['Maak lessen af om meer eiland open te maken.', 'Kaba lès pa habri mas isla.', 'Finish lessons to open more island.'])}</p>` : ''}
-    ${pending > 0 ? `<button class="btn primary wide" id="eigift">🎁 ${tri(['Pip de postbode heeft een cadeautje voor je!', 'Pip e kartero tin un regalo pa bo!', 'Pip the postman has a gift for you!'])}</button>` : ''}
+    ${pending > 0 ? `<button class="btn primary wide" id="eigift">🎁 ${tri(['Zap de koerier heeft een cadeautje voor je!', 'Zap e kartero tin un regalo pa bo!', 'Zap the courier has a gift for you!'])}</button>` : ''}
     ${EI.mode === 'bouw' ? `<div class="ei-drawer card">
       <div class="chips ei-cats">${EI_CATS.map(([c, e]) => `<button class="chip ${EI.tab === c ? 'on' : ''}" data-tab="${c}">${e}</button>`).join('')}<span class="ei-sp"></span>
         <button class="chip ${EI.tool === 'verf' ? 'on' : ''}" data-tool="verf" aria-label="paint">🎨</button><button class="chip ${EI.tool === 'bin' ? 'on' : ''}" data-tool="bin" aria-label="bin">🗑️</button></div>
@@ -189,7 +189,7 @@ function eiGift() {
   const I = D.island, id = EI_GIFTS.find(x => !(I.owned || []).includes(x)) || EI_GIFTS[(I.got || 0) % EI_GIFTS.length];
   I.owned = I.owned || []; if (!I.owned.includes(id)) I.owned.push(id); I.got = (I.got || 0) + 1; save();
   SND.fanfare(); confetti(70);
-  modal(`<div class="m-ico">${castImg('nova', 'mcast')}</div><h2>🎁 ${EI_BY[id].name}!</h2><p>${tri(['Pip de postbode bracht een cadeautje voor je eiland. Je vindt het in de lade onder 🎁.', 'Pip e kartero a trese un regalo pa bo isla. Bo ta haña esaki den e laman bou 🎁.', 'Pip the postman brought a gift for your island. Find it in the drawer under 🎁.'])}</p>`, [{ label: t('ok'), cls: 'primary', fn: () => { EI.tab = 'cadeaus'; EI.mode = 'bouw'; renderIsland(); } }]);
+  modal(`<div class="m-ico">${castImg('zap', 'mcast', 'zwaai')}</div><h2>🎁 ${EI_BY[id].name}!</h2><p>${tri(['Zap de koerier bracht een cadeautje voor je eiland. Je vindt het in de lade onder 🎁.', 'Zap e kartero a trese un regalo pa bo isla. Bo ta haña esaki den e laman bou 🎁.', 'Zap the courier brought a gift for your island. Find it in the drawer under 🎁.'])}</p>`, [{ label: t('ok'), cls: 'primary', fn: () => { EI.tab = 'cadeaus'; EI.mode = 'bouw'; renderIsland(); } }]);
 }
 function eiCell(c) {
   const x = +c.dataset.x, y = +c.dataset.y, k = x + ',' + y, I = D.island, cell = I.cells[k], z = zoneOfRow(y);
@@ -220,7 +220,7 @@ function eiPlay(c, cell, k) {
   if (it.rule) { if (n) move(n, 'pop'); return eiRule(it.rule); }
   if (it.states) { cell.st = ((cell.st || 0) + 1) % it.states.length; save(); renderIsland(); const nn = $(`.eic[data-x="${c.dataset.x}"][data-y="${c.dataset.y}"] .ei-it`); if (nn) move(nn, it.act); return; }
   if (it.splash) sparkleBurst(n, 10, ['💧', '💦']);
-  else if (it.me || it.pip || it.pet) sparkleBurst(n, 8, glitterSyms());
+  else if (it.me || it.mek || it.pet) sparkleBurst(n, 8, glitterSyms());
   else if (it.id === 'bloem') sparkleBurst(n, 6, ['✨']);
   else sparkleBurst(n, 5, ['✨']);
   if (n) move(n, it.act);

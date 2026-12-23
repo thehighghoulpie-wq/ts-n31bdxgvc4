@@ -40,7 +40,7 @@ R("rekenen/meten", {
         { say: "Nog een stap omlaag: 20 dm is 200 cm.", model: "tabel", st: { rijen: [["m", 1, 2], ["dm", 10, 20], ["cm", 100, 200]], pijlen: [{ van: 1, naar: 2, label: "× 2" }] } }],
         q: [N("Hoeveel dm is 2 m?", 20, "1 m is 10 dm.", "2 × 10 = 20.", U("dm")), N("Hoeveel cm is 1 m?", 100, "1 m is 10 dm en 1 dm is 10 cm.", "10 × 10 = 100.", U("cm")), N("Hoeveel cm is 1 dm?", 10, "Eén stap omlaag: keer 10.", "1 dm = 10 cm.", U("cm"))] },
       zelf: Z("meten", "easy", 6),
-      pip: { vraag: "Hoeveel cm is 1 meter?", opties: ["10", "100", "1000"], goed: 1 },
+      mek: { vraag: "Hoeveel cm is 1 meter?", opties: ["10", "100", "1000"], goed: 1 },
       trucs: ["M01"] },
 
     { id: "meten-2", titel: "Komma bij lengte", doel: "Ik lees 2,37 m als m, dm en cm.",
@@ -66,7 +66,7 @@ R("rekenen/meten", {
         { say: "Dus 1,5 m is 1 m en 50 cm. Dat is 150 cm.", model: "brug", st: { lo: 0, hi: 2, step: 0.5, labels: [0, 1, 2], dots: [{ v: 1.5, label: "1,5 m = 150 cm", c: "b" }] } }],
         q: [N("Hoeveel cm is 0,5 m?", 50, "Een halve meter.", "0,5 m = 50 cm.", U("cm")), N("Hoeveel cm is 1,5 m?", 150, "1 m en een halve meter.", "100 + 50 = 150 cm.", U("cm")), N("Hoeveel cm is 2,1 m?", 210, "2 m en 1 dm.", "200 + 10 = 210 cm.", U("cm"))] },
       zelf: Z("meten", "medium", 6),
-      pip: { vraag: "Wat betekent 2,37 m?", opties: ["2 m, 3 dm en 7 cm", "2 m en 37 dm", "237 m"], goed: 0 },
+      mek: { vraag: "Wat betekent 2,37 m?", opties: ["2 m, 3 dm en 7 cm", "2 m en 37 dm", "237 m"], goed: 0 },
       trucs: ["M02"], verbinding: "komma-meten" },
 
     { id: "meten-3", titel: "Gewicht: gram en kilo", doel: "Ik vergelijk gram en kilogram eerlijk.",
@@ -90,7 +90,7 @@ R("rekenen/meten", {
         { say: "Dus 1,5 kg is 1 kilo en 500 gram: 1500 gram.", model: "tekst", st: { html: "1,5 kg = 1000 g + 500 g = <b>1500 g</b>" } }],
         q: [N("Hoeveel gram is 1 kg?", 1000, "1 kg = 1000 g.", "1 kg is 1000 g.", U("g")), N("Hoeveel gram is 1,5 kg?", 1500, "Een kilo en een halve kilo.", "1000 + 500 = 1500 g.", U("g")), N("Hoeveel gram is 2 kg?", 2000, "2 × 1000.", "2 × 1000 = 2000 g.", U("g"))] },
       zelf: Z("meten", "medium", 6),
-      pip: { vraag: "Wat is zwaarder: 1750 g of 1,7 kg?", opties: ["1750 g", "1,7 kg", "Even zwaar"], goed: 0 },
+      mek: { vraag: "Wat is zwaarder: 1750 g of 1,7 kg?", opties: ["1750 g", "1,7 kg", "Even zwaar"], goed: 0 },
       trucs: ["M03"], verbinding: "gewicht-komma" },
 
     { id: "meten-4", titel: "Inhoud: liter, dl, cl, ml", doel: "Ik reken met liters en deciliters.",
@@ -113,7 +113,7 @@ R("rekenen/meten", {
         { say: "0,1 l is 1 dl. Dus 0,4 l is 4 dl.", model: "thermo", st: { lo: 0, hi: 10, val: 4, labels: [0, 5, 10] } }],
         q: [N("Hoeveel dl is 1 l?", 10, "1 l = 10 dl.", "1 l = 10 dl.", U("dl")), N("Hoeveel cl is 1 dl?", 10, "Eén stap omlaag.", "1 dl = 10 cl.", U("cl")), N("Hoeveel dl is 0,4 l?", 4, "0,1 l is 1 dl.", "0,4 l = 4 dl.", U("dl"))] },
       zelf: Z("meten", "medium", 6),
-      pip: { vraag: "Hoeveel dl is 0,2 liter?", opties: ["2 dl", "20 dl", "0,2 dl"], goed: 0 },
+      mek: { vraag: "Hoeveel dl is 0,2 liter?", opties: ["2 dl", "20 dl", "0,2 dl"], goed: 0 },
       trucs: ["M04"] },
 
     { id: "meten-5", titel: "Schatten en de goede eenheid", doel: "Ik kies de goede eenheid en schat slim.",
@@ -136,7 +136,7 @@ R("rekenen/meten", {
         { say: "Een appel weegt ongeveer 150 gram. Een zak rijst 2 kilo.", model: "tekst", st: { html: "appel ≈ 150 g<br>zak rijst ≈ 2 kg" } }],
         q: [N("Een grote stap is ongeveer 1 m. Hoeveel cm is dat?", 100, "1 m = 100 cm.", "1 m is 100 cm.", U("cm")), C("Een glas bevat ongeveer 2 …", ["dl", "l", "km"], "Een glas is klein.", "Een glas bevat ongeveer 2 dl."), C("Een appel weegt ongeveer 150 …", ["g", "kg", "l"], "Een appel is licht.", "Een appel weegt ongeveer 150 g.")] },
       zelf: Z("meten", "medium", 6),
-      pip: { vraag: "Welke eenheid past bij een eiland?", opties: ["km", "cm", "ml"], goed: 0 },
+      mek: { vraag: "Welke eenheid past bij een eiland?", opties: ["km", "cm", "ml"], goed: 0 },
       trucs: ["M05"] },
 
     { id: "meten-6", titel: "De thermometer in tienden", doel: "Ik lees een thermometer af in tienden.",
@@ -160,7 +160,7 @@ R("rekenen/meten", {
         { say: "Drie streepjes boven 30 is 30,3 graden.", model: "thermo", st: { lo: 29, hi: 32, val: 30.3, labels: [29, 30, 31, 32] } }],
         q: [N("20 graden en 5 streepjes. Hoeveel graden?", 20.5, "5 streepjes is 0,5.", "20 + 0,5 = 20,5.", U("graden")), N("Hoeveel streepjes is 0,7 graad?", 7, "Eén streepje is 0,1.", "0,7 is 7 tienden: 7 streepjes.", U("streepjes")), N("25 graden en 9 streepjes. Hoeveel graden?", 25.9, "9 streepjes is 0,9.", "25 + 0,9 = 25,9.", U("graden"))] },
       zelf: Z("meter", "medium", 6),
-      pip: { vraag: "Hoeveel is één streepje als er 10 streepjes in 1 graad zitten?", opties: ["0,1 graad", "1 graad", "10 graden"], goed: 0 },
+      mek: { vraag: "Hoeveel is één streepje als er 10 streepjes in 1 graad zitten?", opties: ["0,1 graad", "1 graad", "10 graden"], goed: 0 },
       trucs: ["M22"], verbinding: "thermometer-komma" },
 
     { id: "meten-7", titel: "Meten in verhalen", doel: "Ik reken met prijs per meter of kilo.",
@@ -182,7 +182,7 @@ R("rekenen/meten", {
         { say: "Een halve kilo kost de helft: 2 euro.", model: "tabel", st: { rijen: [["g", 1000, 500], ["€", 4, 2]], pijlen: [{ van: 1, naar: 2, label: ": 2" }] } }],
         q: [E("1 kg ui kost € 2. Wat kost 3 kg?", 6, "3 × 2.", "3 × 2 = € 6."), E("1 m stof kost € 10. Wat kost een halve meter?", 5, "De helft.", "10 : 2 = € 5."), E("1 l sap kost € 3. Wat kost 2 l?", 6, "2 × 3.", "2 × 3 = € 6.")] },
       zelf: Z("meten", "hard", 6),
-      pip: { vraag: "Wat doe je eerst bij 75 cm stof van € 18 per meter?", opties: ["Zelfde eenheid eerst", "Meteen vermenigvuldigen", "Alles optellen"], goed: 0 },
+      mek: { vraag: "Wat doe je eerst bij 75 cm stof van € 18 per meter?", opties: ["Zelfde eenheid eerst", "Meteen vermenigvuldigen", "Alles optellen"], goed: 0 },
       trucs: ["M05"] }
   ],
   proef: { n: 10, gen: ["rekenen/meten"], mix: ["rekenen/geld", "rekenen/opp"], items: [
@@ -229,7 +229,7 @@ R("rekenen/geld", {
         { say: "Vijf munten van 20 cent zijn ook samen 1 euro.", model: "geld", st: { centen: [20, 20, 20, 20, 20] } }],
         q: [N("Hoeveel cent is € 1?", 100, "1 euro is 100 cent.", "1 euro = 100 cent.", U("cent")), N("Hoeveel cent zijn 2 munten van 50 cent?", 100, "50 + 50.", "50 + 50 = 100 cent.", U("cent")), E("Tel: € 1 + 50 cent + 50 cent", 2, "50 + 50 cent is 1 euro.", "1 + 1 = € 2,00.")] },
       zelf: Z("geld", "easy", 6),
-      pip: { vraag: "Hoeveel cent is 1 euro?", opties: ["100", "10", "1000"], goed: 0 },
+      mek: { vraag: "Hoeveel cent is 1 euro?", opties: ["100", "10", "1000"], goed: 0 },
       trucs: ["M19"], verbinding: "komma-geld" },
 
     { id: "geld-2", titel: "Zo min mogelijk munten", doel: "Ik betaal met zo min mogelijk munten.",
@@ -252,7 +252,7 @@ R("rekenen/geld", {
         { say: "€ 3,50 is € 2, € 1 en 50 cent. Drie stukken.", model: "geld", st: { centen: [200, 100, 50] } }],
         q: [N("Hoeveel stukken minstens voor € 3,50?", 3, "2 + 1 + 50 cent.", "€ 2 + € 1 + 50 ct. Dat zijn 3 stukken.", U("stukken")), N("Hoeveel stukken minstens voor 30 cent?", 2, "20 + 10.", "20 + 10 = 30. Dat zijn 2 stukken.", U("stukken")), N("Hoeveel stukken minstens voor € 12?", 2, "10 + 2.", "€ 10 + € 2 = € 12. Dat zijn 2 stukken.", U("stukken"))] },
       zelf: Z("geld", "medium", 6),
-      pip: { vraag: "Wat pak je eerst voor zo min mogelijk stukken?", opties: ["Het grootste stuk dat past", "Het kleinste stuk", "Alleen munten van 1 cent"], goed: 0 },
+      mek: { vraag: "Wat pak je eerst voor zo min mogelijk stukken?", opties: ["Het grootste stuk dat past", "Het kleinste stuk", "Alleen munten van 1 cent"], goed: 0 },
       trucs: ["M19"] },
 
     { id: "geld-3", titel: "Wisselgeld aanvullen", doel: "Ik reken wisselgeld uit door op te tellen.",
@@ -276,7 +276,7 @@ R("rekenen/geld", {
         { say: "Prijs € 1,50, betaald € 2: tel op 50 cent.", model: "brug", st: { lo: 1, hi: 2, step: 0.5, labels: [1, 1.5, 2], dots: [{ v: 1.5, label: "prijs 1,50", c: "a" }], hops: [{ from: 1.5, to: 2, label: "+ 50 ct" }] } }],
         q: [N("Prijs 90 cent, betaald € 1. Hoeveel cent terug?", 10, "Tel op naar € 1.", "90 + 10 = 100 cent.", U("cent")), E("Prijs € 1,50, betaald € 2. Wisselgeld?", 0.5, "Tel op naar 2.", "€ 1,50 + 50 ct = € 2."), E("Prijs € 3,80, betaald € 5. Wisselgeld?", 1.2, "Tel op: 3,80 → 4 → 5.", "20 ct + 1 euro = € 1,20.")] },
       zelf: Z("kassa", "medium", 6),
-      pip: { vraag: "Prijs € 3,45, betaald € 5. Wat tel je eerst?", opties: ["5 cent naar 3,50", "5 euro eraf", "3,45 + 5"], goed: 0 },
+      mek: { vraag: "Prijs € 3,45, betaald € 5. Wat tel je eerst?", opties: ["5 cent naar 3,50", "5 euro eraf", "3,45 + 5"], goed: 0 },
       trucs: ["M18"], verbinding: "wisselgeld-aanvullen" },
 
     { id: "geld-4", titel: "Kassabon en schatten", doel: "Ik tel een kassabon op en schat het totaal.",
@@ -299,7 +299,7 @@ R("rekenen/geld", {
         { say: "Dus € 1,95 + € 2,05 is ongeveer 4.", model: "tekst", st: { html: "≈ 2 + 2 = <b>4</b>" } }],
         q: [N("Rond af op hele euro's: € 4,95", 5, "Dichtbij 5.", "€ 4,95 ≈ 5 euro.", U("euro")), N("Rond af op hele euro's: € 2,05", 2, "Dichtbij 2.", "€ 2,05 ≈ 2 euro.", U("euro")), N("Schat: € 1,95 + € 2,05. Hoeveel euro ongeveer?", 4, "Rond af: 2 + 2.", "2 + 2 = 4.", U("euro"))] },
       zelf: Z("geld", "medium", 6),
-      pip: { vraag: "Waarom schat je eerst?", opties: ["Dan zie je of je antwoord kan kloppen", "Het hoeft niet", "Om sneller te typen"], goed: 0 },
+      mek: { vraag: "Waarom schat je eerst?", opties: ["Dan zie je of je antwoord kan kloppen", "Het hoeft niet", "Om sneller te typen"], goed: 0 },
       trucs: ["M18"] },
 
     { id: "geld-5", titel: "Keer met geld", doel: "Ik reken 3 × € 2,25 met een tabel.",
@@ -322,7 +322,7 @@ R("rekenen/geld", {
         { say: "Dus 3 × 25 cent is 75 cent.", model: "tabel", st: { rijen: [["munten", 1, 3], ["cent", 25, 75]], pijlen: [{ van: 1, naar: 2, label: "× 3" }] } }],
         q: [N("Wat is 3 × 25 cent? Typ de cent.", 75, "25 + 25 + 25.", "3 × 25 = 75 cent.", U("cent")), E("2 × € 1,50", 3, "2 × 1 en 2 × 50 cent.", "2 + 1 = € 3,00."), E("3 × € 1,10", 3.3, "3 × 1 en 3 × 10 cent.", "3 + 0,30 = € 3,30.")] },
       zelf: Z("geld", "hard", 6),
-      pip: { vraag: "Wat is 3 × € 2,25?", opties: ["€ 6,75", "€ 6,25", "€ 5,75"], goed: 0 },
+      mek: { vraag: "Wat is 3 × € 2,25?", opties: ["€ 6,75", "€ 6,25", "€ 5,75"], goed: 0 },
       trucs: ["M18"], verbinding: "komma-geld" }
   ],
   proef: { n: 10, gen: ["rekenen/geld"], mix: ["rekenen/kassa", "rekenen/meten"], items: [
@@ -369,7 +369,7 @@ R("rekenen/klok", {
         { say: "Lange wijzer op de 6: dat is 30 minuten.", model: "klok", st: { h: 3, m: 30, sector: { van: 0, tot: 30 } } }],
         q: [N("Lange wijzer op de 6. Hoeveel minuten?", 30, "6 × 5.", "6 × 5 = 30 minuten.", U("minuten")), N("Lange wijzer op de 3. Hoeveel minuten?", 15, "3 × 5.", "3 × 5 = 15 minuten.", U("minuten")), N("Lange wijzer op de 9. Hoeveel minuten?", 45, "9 × 5.", "9 × 5 = 45 minuten.", U("minuten"))] },
       zelf: Z("klok", "easy", 6),
-      pip: { vraag: "Welke wijzer vertelt het uur?", opties: ["De korte", "De lange", "Allebei"], goed: 0 },
+      mek: { vraag: "Welke wijzer vertelt het uur?", opties: ["De korte", "De lange", "Allebei"], goed: 0 },
       trucs: ["M13"], verbinding: "klok-graden" },
 
     { id: "klok-2", titel: "Half, kwart over, kwart voor", doel: "Ik zeg de tijd met half en kwart.",
@@ -393,7 +393,7 @@ R("rekenen/klok", {
         { say: "Twee kwartier is 30 minuten: een half uur.", model: "klok", st: { h: 2, m: 30, sector: { van: 0, tot: 30 } } }],
         q: [N("Een half uur is hoeveel minuten?", 30, "De helft van 60.", "60 : 2 = 30.", U("minuten")), N("Twee kwartier is hoeveel minuten?", 30, "2 × 15.", "2 × 15 = 30.", U("minuten")), C("Half acht is…", ["7:30", "8:30", "8:00"], "Half acht is een half uur vóór acht.", "Half acht = 7:30.")] },
       zelf: Z("klok", "easy", 6),
-      pip: { vraag: "Hoe laat is half vier?", opties: ["3:30", "4:30", "4:00"], goed: 0 },
+      mek: { vraag: "Hoe laat is half vier?", opties: ["3:30", "4:30", "4:00"], goed: 0 },
       trucs: ["M11", "M13"], verbinding: "klok-breuk" },
 
     { id: "klok-3", titel: "Uren en minuten", doel: "Ik reken uren om naar minuten.",
@@ -417,7 +417,7 @@ R("rekenen/klok", {
         { say: "Anderhalf uur is 60 en 30. Samen 90 minuten.", model: "tekst", st: { html: "60 + 30 = <b>90 min</b>" } }],
         q: [N("Hoeveel minuten is 1 uur?", 60, "Een uur heeft 60 minuten.", "1 uur = 60 minuten.", U("minuten")), N("Hoeveel minuten is een half uur?", 30, "De helft van 60.", "60 : 2 = 30.", U("minuten")), N("Hoeveel minuten is 2 uur?", 120, "2 × 60.", "2 × 60 = 120.", U("minuten"))] },
       zelf: Z("klok", "medium", 6),
-      pip: { vraag: "Hoeveel minuten is 1,5 uur?", opties: ["90", "150", "105"], goed: 0 },
+      mek: { vraag: "Hoeveel minuten is 1,5 uur?", opties: ["90", "150", "105"], goed: 0 },
       trucs: ["M12", "M11"] },
 
     { id: "klok-4", titel: "Hoe lang duurt het?", doel: "Ik reken tijdsduur uit met een tijdbalk.",
@@ -440,7 +440,7 @@ R("rekenen/klok", {
         { say: "Nog een uur erbij: 9:00. Samen 70 minuten.", model: "brug", st: { lo: 0, hi: 70, step: 5, labels: [0, 10, 70], dots: [{ v: 0, label: "7:50", c: "a" }, { v: 10, label: "8:00", c: "b" }, { v: 70, label: "9:00", c: "ok" }], hops: [{ from: 0, to: 10, label: "+ 10 min" }, { from: 10, to: 70, label: "+ 1 u" }] } }],
         q: [N("Van 7:50 naar 8:00. Hoeveel minuten?", 10, "50 + 10 = 60.", "10 minuten.", U("minuten")), N("Van 7:50 tot 8:30. Hoeveel minuten?", 40, "10 + 30.", "7:50 → 8:00 is 10, dan 30. Samen 40.", U("minuten")), N("Van 7:50 tot 9:00. Hoeveel minuten?", 70, "10 + 60.", "7:50 → 8:00 is 10, dan 60. Samen 70.", U("minuten"))] },
       zelf: Z("klok", "hard", 6),
-      pip: { vraag: "Wat doe je eerst bij een tijdsduur?", opties: ["Spring naar een rond punt", "Alles aftrekken", "Minuten bij uren tellen"], goed: 0 },
+      mek: { vraag: "Wat doe je eerst bij een tijdsduur?", opties: ["Spring naar een rond punt", "Alles aftrekken", "Minuten bij uren tellen"], goed: 0 },
       trucs: ["M14"], verbinding: "klok-lijn" },
 
     { id: "klok-5", titel: "De kalender", doel: "Ik lees de kalender en ken het schrikkeljaar.",
@@ -463,7 +463,7 @@ R("rekenen/klok", {
         { say: "Een gewone februari heeft 28 dagen. Vier weken precies.", model: "tekst", st: { html: "4 × 7 = <b>28</b>" } }],
         q: [N("Hoeveel dagen heeft februari in een gewoon jaar?", 28, "Vier weken.", "4 × 7 = 28 dagen.", U("dagen")), N("Hoeveel dagen zijn 2 weken?", 14, "2 × 7.", "2 × 7 = 14 dagen.", U("dagen")), C("Welke maand heeft 31 dagen?", ["oktober", "november", "juni"], "Oktober is een knokkel.", "Oktober heeft 31 dagen.")] },
       zelf: [C("Welke maand heeft 31 dagen?", ["maart", "april", "juni"], "Zoek de knokkel.", "Maart is een knokkelmaand: 31 dagen."), C("Welk jaar is een schrikkeljaar?", ["2024", "2025", "2023"], "Elk vierde jaar.", "2024 : 4 = 506. Dat gaat op."), N("Hoeveel dagen zijn 5 weken?", 35, "5 × 7.", "5 × 7 = 35 dagen.", U("dagen")), G("klok", "medium"), G("klok", "medium"), G("klok", "medium")],
-      pip: { vraag: "Wanneer is het een schrikkeljaar?", opties: ["Elk vierde jaar", "Elk jaar", "Elk tiende jaar"], goed: 0 },
+      mek: { vraag: "Wanneer is het een schrikkeljaar?", opties: ["Elk vierde jaar", "Elk jaar", "Elk tiende jaar"], goed: 0 },
       trucs: ["M15", "M16"] },
 
     { id: "klok-6", titel: "Kwartaal, decennium, eeuw", doel: "Ik ken kwartaal, decennium en eeuw.",
@@ -486,7 +486,7 @@ R("rekenen/klok", {
         { say: "Een kwartaal is 3 maanden. Vier kwartalen is een jaar.", model: "strook", st: { stroken: [{ n: 4, kleur: [0], label: "3 maanden" }], onder: ["4 kwartalen = 1 jaar"] } }],
         q: [N("Een decennium is hoeveel jaar?", 10, "Decennium betekent tien jaar.", "Een decennium is 10 jaar.", U("jaar")), N("Een kwartaal is hoeveel maanden?", 3, "12 : 4.", "12 : 4 = 3 maanden.", U("maanden")), N("Een eeuw is hoeveel jaar?", 100, "Eeuw betekent honderd jaar.", "Een eeuw is 100 jaar.", U("jaar"))] },
       zelf: [N("Hoeveel maanden zijn 2 kwartalen?", 6, "2 × 3.", "2 × 3 = 6 maanden.", U("maanden")), N("Hoeveel jaar zijn 5 decennia?", 50, "5 × 10.", "5 × 10 = 50 jaar.", U("jaar")), N("Hoeveel jaar zijn 2 eeuwen?", 200, "2 × 100.", "2 × 100 = 200 jaar.", U("jaar")), G("klok", "hard"), G("klok", "hard"), G("klok", "hard")],
-      pip: { vraag: "Hoeveel jaar is een eeuw?", opties: ["100", "10", "1000"], goed: 0 },
+      mek: { vraag: "Hoeveel jaar is een eeuw?", opties: ["100", "10", "1000"], goed: 0 },
       trucs: ["M17"] }
   ],
   proef: { n: 10, gen: ["rekenen/klok"], mix: ["rekenen/meten", "rekenen/geld"], items: [
@@ -531,7 +531,7 @@ R("rekenen/opp", {
         Object.assign({ say: "Samen 10. Of kort: 2 × (3 + 2).", }, BL(2, 3))],
         q: [N("Omtrek van 3 bij 2?", 10, "2 × (3 + 2).", "2 × 5 = 10.", U("cm")), N("Omtrek van 4 bij 4?", 16, "2 × (4 + 4).", "2 × 8 = 16.", U("cm")), N("Omtrek van 5 bij 1?", 12, "2 × (5 + 1).", "2 × 6 = 12.", U("cm"))] },
       zelf: Z("opp", "easy", 6),
-      pip: { vraag: "Hoeveel zijden heeft de omtrek van een rechthoek?", opties: ["4", "2", "6"], goed: 0 },
+      mek: { vraag: "Hoeveel zijden heeft de omtrek van een rechthoek?", opties: ["4", "2", "6"], goed: 0 },
       trucs: ["M07"] },
 
     { id: "opp-2", titel: "Oppervlakte zijn de hokjes", doel: "Ik reken de oppervlakte met rijen en kolommen.",
@@ -554,7 +554,7 @@ R("rekenen/opp", {
         Object.assign({ say: "Twee keer drie is zes hokjes." }, BL(2, 3, 1))],
         q: [N("Oppervlakte van 2 bij 3?", 6, "2 × 3.", "2 × 3 = 6.", U("cm²")), N("Oppervlakte van 4 bij 5?", 20, "4 × 5.", "4 × 5 = 20.", U("cm²")), N("Oppervlakte van 3 bij 3?", 9, "3 × 3.", "3 × 3 = 9.", U("cm²"))] },
       zelf: Z("opp", "easy", 6),
-      pip: { vraag: "Waarom is oppervlakte lengte × breedte?", opties: ["Elke rij is even lang, dus keer", "Zo hoort het gewoon", "Omdat je moet optellen"], goed: 0 },
+      mek: { vraag: "Waarom is oppervlakte lengte × breedte?", opties: ["Elke rij is even lang, dus keer", "Zo hoort het gewoon", "Omdat je moet optellen"], goed: 0 },
       trucs: ["M08"], verbinding: "tafel-rechthoek" },
 
     { id: "opp-3", titel: "Omtrek of oppervlakte?", doel: "Ik houd omtrek en oppervlakte uit elkaar.",
@@ -577,7 +577,7 @@ R("rekenen/opp", {
         Object.assign({ say: "Reken altijd allebei apart uit." }, BL(3, 4))],
         q: [N("Omtrek van 1 bij 12?", 26, "2 × (1 + 12).", "2 × 13 = 26.", U("cm")), N("Omtrek van 3 bij 4?", 14, "2 × (3 + 4).", "2 × 7 = 14.", U("cm")), N("Oppervlakte van 2 bij 6?", 12, "2 × 6.", "2 × 6 = 12.", U("cm²"))] },
       zelf: Z("opp", "medium", 6),
-      pip: { vraag: "Hebben rechthoeken met dezelfde omtrek altijd dezelfde oppervlakte?", opties: ["Nee, niet altijd", "Ja, altijd"], goed: 0 },
+      mek: { vraag: "Hebben rechthoeken met dezelfde omtrek altijd dezelfde oppervlakte?", opties: ["Nee, niet altijd", "Ja, altijd"], goed: 0 },
       trucs: ["M09"], verbinding: "omtrek-opp" },
 
     { id: "opp-4", titel: "m², dm² en cm²", doel: "Ik reken vierkante maten om.",
@@ -600,7 +600,7 @@ R("rekenen/opp", {
         Object.assign({ say: "Dus 2 dm bij 2 dm is 4 dm²." }, BL(2, 2, 1))],
         q: [N("Een vierkant van 2 dm bij 2 dm. Hoeveel dm²?", 4, "2 × 2.", "2 × 2 = 4 dm².", U("dm²")), N("Hoeveel dm² is 4 m²?", 400, "4 × 100.", "4 × 100 = 400 dm².", U("dm²")), N("Hoeveel cm is 1 m?", 100, "10 dm van 10 cm.", "1 m = 100 cm.", U("cm"))] },
       zelf: [N("Hoeveel dm² is 2 m²?", 200, "2 × 100.", "2 × 100 = 200 dm².", U("dm²")), N("Hoeveel cm² is 3 dm²?", 300, "3 × 100.", "3 × 100 = 300 cm².", U("cm²")), N("Een kamer is 4 m bij 3 m. Hoeveel m²?", 12, "l × b.", "4 × 3 = 12 m².", U("m²")), N("Een kaart is 20 cm bij 10 cm. Hoeveel cm²?", 200, "l × b.", "20 × 10 = 200 cm².", U("cm²")), G("opp", "medium"), G("opp", "medium")],
-      pip: { vraag: "Hoeveel dm² is 1 m²?", opties: ["100", "10", "1000"], goed: 0 },
+      mek: { vraag: "Hoeveel dm² is 1 m²?", opties: ["100", "10", "1000"], goed: 0 },
       trucs: ["M10"], verbinding: "m2-keer" },
 
     { id: "opp-5", titel: "Figuren omvormen", doel: "Ik reken met een L-vorm door te omvormen.",
@@ -623,7 +623,7 @@ R("rekenen/opp", {
         Object.assign({ say: "Haal één hokje weg: 11 hokjes over." }, BL(3, 4))],
         q: [N("Rechthoek 4 bij 3 min 1 hokje. Oppervlakte?", 11, "12 − 1.", "12 − 1 = 11.", U("cm²")), N("Rechthoek 5 bij 5 min hoek van 2 bij 2?", 21, "25 − 4.", "25 − 4 = 21.", U("cm²")), N("Rechthoek 6 bij 4 min hoek van 2 bij 1?", 22, "24 − 2.", "24 − 2 = 22.", U("cm²"))] },
       zelf: Z("opp", "hard", 6),
-      pip: { vraag: "Wat doe je bij een L-vorm?", opties: ["Rechthoek maken en het lege stuk eraf", "Alleen de rand tellen", "Alle zijden optellen en verdubbelen"], goed: 0 },
+      mek: { vraag: "Wat doe je bij een L-vorm?", opties: ["Rechthoek maken en het lege stuk eraf", "Alleen de rand tellen", "Alle zijden optellen en verdubbelen"], goed: 0 },
       trucs: ["M07", "M08"] },
 
     { id: "opp-6", titel: "Tuin, hek en tegels", doel: "Ik kies omtrek of oppervlakte in een verhaal.",
@@ -645,7 +645,7 @@ R("rekenen/opp", {
         Object.assign({ say: "Meter voor de rand, vierkante meter voor het vlak." }, BL(3, 4))],
         q: [N("Een tuin 4 m bij 3 m. Meter hek?", 14, "2 × (4 + 3).", "2 × 7 = 14.", U("m")), N("Een tuin 4 m bij 3 m. Hoeveel m² gras?", 12, "4 × 3.", "4 × 3 = 12.", U("m²")), C("Een bord is 2 m bij 1 m. Welke eenheid hoort bij de verf?", ["m²", "m"], "Verf bedekt een vlak.", "Een vlak meet je in m².")] },
       zelf: Z("opp", "medium", 6),
-      pip: { vraag: "Welke eenheid hoort bij oppervlakte?", opties: ["m²", "m", "l"], goed: 0 },
+      mek: { vraag: "Welke eenheid hoort bij oppervlakte?", opties: ["m²", "m", "l"], goed: 0 },
       trucs: ["M07", "M08"] }
   ],
   proef: { n: 10, gen: ["rekenen/opp"], mix: ["rekenen/meten", "rekenen/geld"], items: [
@@ -687,7 +687,7 @@ R("rekenen/schaal", {
       extra: { film: [Object.assign({ say: "Schaal 1 : 10: 1 cm op papier is 10 cm echt." }, TBS([1, 2], [10, 20])), Object.assign({ say: "Twee cm op papier is dan 20 cm echt." }, TBS([1, 2], [10, 20]))],
         q: [N("Schaal 1 : 100. Tekening 2 cm. Echt?", 200, "2 × 100.", "2 × 100 = 200 cm.", U("cm")), N("Schaal 1 : 10. Tekening 3 cm. Echt?", 30, "3 × 10.", "3 × 10 = 30 cm.", U("cm")), N("Schaal 1 : 50. Tekening 2 cm. Echt?", 100, "2 × 50.", "2 × 50 = 100 cm.", U("cm"))] },
       zelf: Z("schaal", "easy", 6),
-      pip: { vraag: "Schaal 1 : 100. Wat is 1 cm op de tekening echt?", opties: ["100 cm", "10 cm", "1000 cm"], goed: 0 },
+      mek: { vraag: "Schaal 1 : 100. Wat is 1 cm op de tekening echt?", opties: ["100 cm", "10 cm", "1000 cm"], goed: 0 },
       trucs: ["M21"] },
 
     { id: "schaal-2", titel: "Schaal met een tabel", doel: "Ik gebruik een tabel en reken om naar meters.",
@@ -707,7 +707,7 @@ R("rekenen/schaal", {
       extra: { film: [Object.assign({ say: "Schaal 1 : 100: 4 cm op papier is 400 cm echt." }, TBS([1, 4], [100, 400])), { say: "Zet om: 400 cm is 4 meter.", model: "tekst", st: { html: "400 cm = <b>4 m</b>" } }],
         q: [N("Schaal 1 : 100. Tekening 4 cm. Hoeveel meter echt?", 4, "4 × 100 = 400 cm.", "400 cm = 4 m.", U("m")), N("Schaal 1 : 100. Tekening 7 cm. Hoeveel meter echt?", 7, "7 × 100 = 700 cm.", "700 cm = 7 m.", U("m")), N("Schaal 1 : 50. Tekening 6 cm. Hoeveel meter echt?", 3, "6 × 50 = 300 cm.", "300 cm = 3 m.", U("m"))] },
       zelf: Z("schaal", "medium", 6),
-      pip: { vraag: "Wat doe je na de keersom met cm?", opties: ["Zet om naar meter als dat handig is", "Niets", "Tel de schaal erbij op"], goed: 0 },
+      mek: { vraag: "Wat doe je na de keersom met cm?", opties: ["Zet om naar meter als dat handig is", "Niets", "Tel de schaal erbij op"], goed: 0 },
       trucs: ["M21"], verbinding: "tabel-schaal" },
 
     { id: "schaal-3", titel: "Van echt naar tekening", doel: "Ik reken terug van echt naar de tekening.",
@@ -728,7 +728,7 @@ R("rekenen/schaal", {
       extra: { film: [{ say: "Echt 3 meter is 300 cm. Schaal 1 : 100.", model: "tabel", st: { rijen: [["tekening", 1, 3], ["echt", 100, 300]], pijlen: [{ van: 2, naar: 1, label: ": 100" }] } }, { say: "Op papier is dat 3 cm.", model: "tekst", st: { html: "300 : 100 = <b>3 cm</b>" } }],
         q: [N("Echt 2 m, schaal 1 : 100. Op papier?", 2, "200 : 100.", "200 : 100 = 2 cm.", U("cm")), N("Echt 5 m, schaal 1 : 50. Op papier?", 10, "500 : 50.", "500 : 50 = 10 cm.", U("cm")), N("Echt 1 m, schaal 1 : 10. Op papier?", 10, "100 : 10.", "100 : 10 = 10 cm.", U("cm"))] },
       zelf: Z("schaal", "hard", 6),
-      pip: { vraag: "Van echt naar tekening: keer of deel je door de schaal?", opties: ["Deel", "Keer"], goed: 0 },
+      mek: { vraag: "Van echt naar tekening: keer of deel je door de schaal?", opties: ["Deel", "Keer"], goed: 0 },
       trucs: ["M21"] }
   ],
   proef: { n: 10, gen: ["rekenen/schaal"], mix: ["rekenen/meten", "rekenen/snelheid"], items: [
@@ -768,7 +768,7 @@ R("rekenen/snelheid", {
       extra: { film: [Object.assign({ say: "In 1 uur 10 km. In 2 uur dubbel zoveel." }, TBV("", [1, 2], [10, 20], "× 2")), { say: "Keer het aantal uren: 2 × 10 = 20 km.", model: "tekst", st: { html: "2 × 10 = <b>20 km</b>" } }],
         q: [N("10 km per uur. Hoeveel km in 2 uur?", 20, "2 × 10.", "2 × 10 = 20.", U("km")), N("5 km per uur. Hoeveel km in 2 uur?", 10, "2 × 5.", "2 × 5 = 10.", U("km")), N("30 km per uur. Hoeveel km in 3 uur?", 90, "3 × 30.", "3 × 30 = 90.", U("km"))] },
       zelf: Z("snelheid", "easy", 6),
-      pip: { vraag: "Hoeveel km loop je ongeveer in 1 uur?", opties: ["5", "50", "500"], goed: 0 },
+      mek: { vraag: "Hoeveel km loop je ongeveer in 1 uur?", opties: ["5", "50", "500"], goed: 0 },
       trucs: ["M06"] },
 
     { id: "snelheid-2", titel: "Halve uren en een tabel", doel: "Ik reken met halve uren in een tabel.",
@@ -789,7 +789,7 @@ R("rekenen/snelheid", {
       extra: { film: [{ say: "Een half uur is de helft van een uur.", model: "tabel", st: { rijen: [["uur", 1, 0.5], ["km", 20, 10]], pijlen: [{ van: 1, naar: 2, label: ": 2" }] } }, { say: "Bij 20 km per uur is dat 10 km.", model: "tekst", st: { html: "20 : 2 = <b>10 km</b>" } }],
         q: [N("40 km per uur. Hoeveel km in een half uur?", 20, "40 : 2.", "40 : 2 = 20.", U("km")), N("10 km per uur. Hoeveel km in 1,5 uur?", 15, "10 + 5.", "10 + 5 = 15.", U("km")), N("30 km per uur. Hoeveel km in 2,5 uur?", 75, "60 + 15.", "60 + 15 = 75.", U("km"))] },
       zelf: Z("snelheid", "hard", 6),
-      pip: { vraag: "Hoeveel uur is 30 minuten?", opties: ["0,5", "30", "3"], goed: 0 },
+      mek: { vraag: "Hoeveel uur is 30 minuten?", opties: ["0,5", "30", "3"], goed: 0 },
       trucs: ["M06", "M12"], verbinding: "snelheid-tabel" },
 
     { id: "snelheid-3", titel: "Hoe lang duurt de reis?", doel: "Ik reken uit hoe lang een reis duurt.",
@@ -810,7 +810,7 @@ R("rekenen/snelheid", {
       extra: { film: [{ say: "20 km per uur. Hoe lang voor 40 km?", model: "tabel", st: { rijen: [["uur", 1, 2], ["km", 20, 40]], pijlen: [{ van: 1, naar: 2, label: "× 2" }] } }, { say: "Na 2 uur is het 40 km.", model: "tekst", st: { html: "40 : 20 = <b>2 uur</b>" } }],
         q: [N("40 km met 20 km per uur. Hoeveel uur?", 2, "20, 40.", "40 : 20 = 2.", U("uur")), N("90 km met 30 km per uur. Hoeveel uur?", 3, "30, 60, 90.", "90 : 30 = 3.", U("uur")), N("15 km met 5 km per uur. Hoeveel uur?", 3, "5, 10, 15.", "15 : 5 = 3.", U("uur"))] },
       zelf: Z("snelheid", "medium", 6),
-      pip: { vraag: "Hoe vind je het aantal uren?", opties: ["Afstand gedeeld door snelheid", "Afstand keer snelheid", "Snelheid min afstand"], goed: 0 },
+      mek: { vraag: "Hoe vind je het aantal uren?", opties: ["Afstand gedeeld door snelheid", "Afstand keer snelheid", "Snelheid min afstand"], goed: 0 },
       trucs: ["M06"] }
   ],
   proef: { n: 10, gen: ["rekenen/snelheid"], mix: ["rekenen/klok", "rekenen/schaal"], items: [
@@ -850,7 +850,7 @@ R("rekenen/kassa", {
       extra: { film: [{ say: "Eerst het grootste stuk dat past.", model: "geld", st: { centen: [500] } }, { say: "Dan steeds kleiner. € 6,20 is € 5, € 1 en 20 cent.", model: "geld", st: { centen: [500, 100, 20] } }],
         q: [N("Hoeveel stukken minstens voor € 6,20?", 3, "5 + 1 + 20 ct.", "Dat zijn 3 stukken.", U("stukken")), N("Hoeveel stukken minstens voor 70 cent?", 2, "50 + 20.", "50 + 20 = 70. Dat zijn 2 stukken.", U("stukken")), E("Je hebt 2 + 2 + 1 euro. Hoeveel geld?", 5, "Tel op.", "2 + 2 + 1 = € 5.")] },
       zelf: Z("kassa", "easy", 6),
-      pip: { vraag: "Welk stuk pak je eerst?", opties: ["Het grootste dat past", "Het kleinste", "Het eerste dat je ziet"], goed: 0 },
+      mek: { vraag: "Welk stuk pak je eerst?", opties: ["Het grootste dat past", "Het kleinste", "Het eerste dat je ziet"], goed: 0 },
       trucs: ["M19"] },
 
     { id: "kassa-2", titel: "Wisselgeld teruggeven", doel: "Ik geef wisselgeld terug door op te tellen.",
@@ -871,7 +871,7 @@ R("rekenen/kassa", {
       extra: { film: [{ say: "Prijs € 1,50, betaald € 2. Tel op: 50 cent.", model: "brug", st: { lo: 1, hi: 2, step: 0.5, labels: [1, 1.5, 2], dots: [{ v: 1.5, label: "prijs", c: "a" }], hops: [{ from: 1.5, to: 2, label: "+ 50 ct" }] } }, { say: "Pak de stukken: één munt van 50 cent.", model: "geld", st: { centen: [50] } }],
         q: [E("Prijs € 1,50, betaald € 2. Wisselgeld?", 0.5, "Tel op.", "€ 0,50."), E("Prijs € 3,80, betaald € 5. Wisselgeld?", 1.2, "3,80 → 4 → 5.", "20 ct + 1 euro = € 1,20."), E("Prijs € 9,50, betaald € 10. Wisselgeld?", 0.5, "Tel op.", "€ 0,50.")] },
       zelf: Z("kassa", "medium", 6),
-      pip: { vraag: "Hoe vind je het wisselgeld snel?", opties: ["Tel op vanaf de prijs", "Tel de prijs en het betaalde bij elkaar", "Alleen schatten"], goed: 0 },
+      mek: { vraag: "Hoe vind je het wisselgeld snel?", opties: ["Tel op vanaf de prijs", "Tel de prijs en het betaalde bij elkaar", "Alleen schatten"], goed: 0 },
       trucs: ["M18"] },
 
     { id: "kassa-3", titel: "Meer dingen kopen", doel: "Ik reken een hele kassabon met wisselgeld.",
@@ -892,7 +892,7 @@ R("rekenen/kassa", {
       extra: { film: [{ say: "Eerst het totaal van alle dingen.", model: "tekst", st: { html: "2 × 1,00 + 0,50 = <b>€ 2,50</b>" } }, { say: "Dan wisselgeld: betaald € 5 min € 2,50.", model: "tekst", st: { html: "5 − 2,50 = <b>€ 2,50</b>" } }],
         q: [E("2 appels van € 1 en een peer van € 0,50. Totaal?", 2.5, "Tel op.", "2 + 0,50 = € 2,50."), E("Totaal € 2,50, betaald € 5. Wisselgeld?", 2.5, "Tel op.", "€ 2,50."), E("3 pennen van € 2. Totaal?", 6, "3 × 2.", "3 × 2 = € 6.")] },
       zelf: Z("kassa", "hard", 6),
-      pip: { vraag: "Wat reken je eerst bij meer dingen?", opties: ["Het totaal", "Het wisselgeld", "De kleinste prijs"], goed: 0 },
+      mek: { vraag: "Wat reken je eerst bij meer dingen?", opties: ["Het totaal", "Het wisselgeld", "De kleinste prijs"], goed: 0 },
       trucs: ["M18"] }
   ],
   proef: { n: 10, gen: ["rekenen/kassa"], mix: ["rekenen/geld", "rekenen/klok"], items: [
@@ -932,7 +932,7 @@ R("rekenen/klokzet", {
       extra: { film: [Object.assign({ say: "Heel uur: lange wijzer op de 12." }, KZ(2, 0)), Object.assign({ say: "Half uur: lange wijzer op de 6." }, KZ(2, 30, 30))],
         q: [N("Bij 3 uur staat de lange wijzer op welk cijfer?", 12, "0 minuten.", "Op de 12.") , N("Bij half twee staat de lange wijzer op welk cijfer?", 6, "30 minuten.", "Op de 6."), C("Welke wijzer is kort?", ["De uurwijzer", "De minuutwijzer"], "Kort is het uur.", "De korte wijzer is het uur.")] },
       zelf: Z("klokzet", "easy", 6),
-      pip: { vraag: "Waar staat de lange wijzer bij half?", opties: ["Op de 6", "Op de 12", "Op de 3"], goed: 0 },
+      mek: { vraag: "Waar staat de lange wijzer bij half?", opties: ["Op de 6", "Op de 12", "Op de 3"], goed: 0 },
       trucs: ["M13"] },
 
     { id: "klokzet-2", titel: "Kwart over en kwart voor", doel: "Ik zet de klok op kwart over en kwart voor.",
@@ -952,7 +952,7 @@ R("rekenen/klokzet", {
       extra: { film: [Object.assign({ say: "Kwart over: lange wijzer op de 3." }, KZ(1, 15, 15)), Object.assign({ say: "Kwart voor: lange wijzer op de 9." }, KZ(1, 45, 45))],
         q: [N("Kwart over: lange wijzer op welk cijfer?", 3, "15 minuten.", "Op de 3."), N("Kwart voor: lange wijzer op welk cijfer?", 9, "45 minuten.", "Op de 9."), C("Kwart over één is…", ["1:15", "12:45", "1:45"], "Een kwartier na één uur.", "1:15.")] },
       zelf: Z("klokzet", "medium", 6),
-      pip: { vraag: "Waar staat de lange wijzer bij kwart voor?", opties: ["Op de 9", "Op de 3", "Op de 6"], goed: 0 },
+      mek: { vraag: "Waar staat de lange wijzer bij kwart voor?", opties: ["Op de 9", "Op de 3", "Op de 6"], goed: 0 },
       trucs: ["M11", "M13"] },
 
     { id: "klokzet-3", titel: "Alle minuten", doel: "Ik zet de klok op elke vijf minuten.",
@@ -972,7 +972,7 @@ R("rekenen/klokzet", {
       extra: { film: [Object.assign({ say: "Elk cijfer is vijf minuten verder." }, KZ(4, 20, 20)), Object.assign({ say: "Bij 4:20 staat de lange wijzer op de 4." }, KZ(4, 20, 20))],
         q: [N("Bij 4:05 staat de lange wijzer op welk cijfer?", 1, "5 : 5.", "Op de 1."), N("Bij 4:50 staat de lange wijzer op welk cijfer?", 10, "50 : 5.", "Op de 10."), N("Bij 4:30 staat de lange wijzer op welk cijfer?", 6, "30 : 5.", "Op de 6.")] },
       zelf: Z("klokzet", "hard", 6),
-      pip: { vraag: "Welke wijzer wijst naar de minuten?", opties: ["De lange", "De korte", "Allebei"], goed: 0 },
+      mek: { vraag: "Welke wijzer wijst naar de minuten?", opties: ["De lange", "De korte", "Allebei"], goed: 0 },
       trucs: ["M13"] }
   ],
   proef: { n: 10, gen: ["rekenen/klokzet"], mix: ["rekenen/klok", "rekenen/meter"], items: [
@@ -1012,7 +1012,7 @@ R("rekenen/meter", {
       extra: { film: [{ say: "Tussen 0 en 10 zitten 10 stukjes. Eén streepje is 1.", model: "thermo", st: { lo: 0, hi: 10, val: 4, labels: [0, 5, 10] } }, { say: "Vier streepjes is 4 graden.", model: "thermo", st: { lo: 0, hi: 10, val: 4, labels: [0, 5, 10] } }],
         q: [N("Tussen 0 en 10 zitten 10 stukjes. Eén streepje is?", 1, "10 : 10.", "1 graad.", U("graden")), N("Eén streepje is 2 graden. 4 streepjes is?", 8, "4 × 2.", "8 graden.", U("graden")), N("Tussen 0 en 20 zitten 4 stukjes. Eén streepje is?", 5, "20 : 4.", "5 graden.", U("graden"))] },
       zelf: Z("meter", "easy", 6),
-      pip: { vraag: "Wat reken je eerst uit?", opties: ["Hoeveel één streepje is", "De hoogste temperatuur", "Het aantal cijfers"], goed: 0 },
+      mek: { vraag: "Wat reken je eerst uit?", opties: ["Hoeveel één streepje is", "De hoogste temperatuur", "Het aantal cijfers"], goed: 0 },
       trucs: ["M22"] },
 
     { id: "meter-2", titel: "De maatbeker", doel: "Ik lees een maatbeker af in ml.",
@@ -1033,7 +1033,7 @@ R("rekenen/meter", {
       extra: { film: [{ say: "Eén streepje is 25 ml. Twee streepjes is 50 ml.", model: "thermo", st: { lo: 0, hi: 500, val: 50, labels: [0, 100, 200] } }, { say: "Vier streepjes is 100 ml.", model: "thermo", st: { lo: 0, hi: 500, val: 100, labels: [0, 100, 200] } }],
         q: [N("2 streepjes van 25 ml. Hoeveel ml?", 50, "2 × 25.", "50 ml.", U("ml")), N("4 streepjes van 25 ml. Hoeveel ml?", 100, "4 × 25.", "100 ml.", U("ml")), N("8 streepjes van 25 ml. Hoeveel ml?", 200, "8 × 25.", "200 ml.", U("ml"))] },
       zelf: Z("meter", "medium", 6),
-      pip: { vraag: "Hoeveel ml is één streepje bij 4 stukjes tussen 0 en 100?", opties: ["25 ml", "4 ml", "40 ml"], goed: 0 },
+      mek: { vraag: "Hoeveel ml is één streepje bij 4 stukjes tussen 0 en 100?", opties: ["25 ml", "4 ml", "40 ml"], goed: 0 },
       trucs: ["M04"] },
 
     { id: "meter-3", titel: "De liniaal", doel: "Ik meet in cm en mm met een liniaal.",
@@ -1054,7 +1054,7 @@ R("rekenen/meter", {
       extra: { film: [{ say: "Eén cm is 10 mm. Een halve cm is 5 mm.", model: "brug", st: { lo: 0, hi: 2, step: 0.5, labels: [0, 1, 2], dots: [{ v: 0.5, label: "5 mm", c: "a" }] } }, { say: "Twee en een halve cm is 25 mm.", model: "brug", st: { lo: 0, hi: 3, step: 0.5, labels: [0, 1, 2, 3], dots: [{ v: 2.5, label: "2,5 cm = 25 mm", c: "a" }] } }],
         q: [N("Hoeveel mm is 3 cm?", 30, "3 × 10.", "30 mm.", U("mm")), N("Hoeveel mm is 2,5 cm?", 25, "20 + 5.", "25 mm.", U("mm")), N("Hoeveel cm is 70 mm?", 7, "70 : 10.", "7 cm.", U("cm"))] },
       zelf: Z("meter", "hard", 6),
-      pip: { vraag: "Hoeveel mm is 1 cm?", opties: ["10", "100", "1"], goed: 0 },
+      mek: { vraag: "Hoeveel mm is 1 cm?", opties: ["10", "100", "1"], goed: 0 },
       trucs: ["M01", "M02"] }
   ],
   proef: { n: 10, gen: ["rekenen/meter"], mix: ["rekenen/meten", "rekenen/klokzet"], items: [
@@ -1094,7 +1094,7 @@ R("rekenen/spiegel", {
       extra: { film: [Object.assign({ say: "Een stip vlak naast de lijn." }, KRT([{ x: 2, y: 1, ico: "│", label: "lijn" }, { x: 1, y: 1, ico: "🔵", label: "stip" }])), Object.assign({ say: "Het spiegelbeeld staat ook vlak naast de lijn." }, KRT([{ x: 2, y: 1, ico: "│", label: "lijn" }, { x: 1, y: 1, ico: "🔵", label: "stip" }, { x: 3, y: 1, ico: "🔵", label: "beeld" }]))],
         q: [C("Een stip staat 1 hokje links van de lijn. Waar komt het spiegelbeeld?", ["1 hokje rechts", "2 hokjes rechts", "op de lijn"], "Even ver.", "Even ver: 1 hokje."), C("Een stip staat op de lijn. Waar komt het spiegelbeeld?", ["op dezelfde plek", "1 hokje ernaast", "weg"], "Afstand is 0.", "Afstand 0: dezelfde plek."), N("Een stip is 4 hokjes van de lijn. Hoeveel hokjes aan de overkant?", 4, "Even ver.", "4 hokjes.", U("hokjes"))] },
       zelf: Z("spiegel", "easy", 6),
-      pip: { vraag: "Hoe ver staat het spiegelbeeld van de lijn?", opties: ["Even ver", "Dubbel zo ver", "Half zo ver"], goed: 0 },
+      mek: { vraag: "Hoe ver staat het spiegelbeeld van de lijn?", opties: ["Even ver", "Dubbel zo ver", "Half zo ver"], goed: 0 },
       trucs: ["M24"] },
 
     { id: "spiegel-2", titel: "Symmetrie", doel: "Ik herken figuren die aan beide kanten gelijk zijn.",
@@ -1115,7 +1115,7 @@ R("rekenen/spiegel", {
       extra: { film: [{ say: "De M is links en rechts gelijk.", model: "tekst", st: { html: "M<br>│" } }, { say: "De F niet: vouw dicht en het past niet.", model: "tekst", st: { html: "F ✗" } }],
         q: [C("Is de O symmetrisch?", ["Ja", "Nee"], "Vouw dicht.", "Ja, de O is links en rechts gelijk."), C("Is de F symmetrisch?", ["Nee", "Ja"], "Vouw dicht.", "Nee, de F past niet op zichzelf."), C("Is de H symmetrisch?", ["Ja", "Nee"], "Vouw dicht.", "Ja, de H is links en rechts gelijk.")] },
       zelf: Z("spiegel", "medium", 6),
-      pip: { vraag: "Wat is symmetrisch?", opties: ["Beide kanten zijn gelijk", "Alles is rond", "Alles is groot"], goed: 0 },
+      mek: { vraag: "Wat is symmetrisch?", opties: ["Beide kanten zijn gelijk", "Alles is rond", "Alles is groot"], goed: 0 },
       trucs: ["M24"] },
 
     { id: "spiegel-3", titel: "Spiegel in het echt", doel: "Ik zie wat een spiegel met links en rechts doet.",
@@ -1136,7 +1136,7 @@ R("rekenen/spiegel", {
       extra: { film: [Object.assign({ say: "4 uur gespiegeld is 8 uur." }, KZ(4, 0)), Object.assign({ say: "Op de klok: 12 min 4 is 8." }, KZ(8, 0))],
         q: [N("6 uur gespiegeld is…", 6, "12 − 6.", "12 − 6 = 6.", U("uur")), N("3 uur gespiegeld is…", 9, "12 − 3.", "9.", U("uur")), N("9 uur gespiegeld is…", 3, "12 − 9.", "3.", U("uur"))] },
       zelf: Z("spiegel", "hard", 6),
-      pip: { vraag: "Wat wisselt in een spiegel om?", opties: ["Links en rechts", "Boven en onder", "Niets"], goed: 0 },
+      mek: { vraag: "Wat wisselt in een spiegel om?", opties: ["Links en rechts", "Boven en onder", "Niets"], goed: 0 },
       trucs: ["M24"] }
   ],
   proef: { n: 10, gen: ["rekenen/spiegel"], mix: ["rekenen/klokzet", "rekenen/schatkaart"], items: [
@@ -1177,7 +1177,7 @@ R("rekenen/schatkaart", {
       extra: { film: [Object.assign({ say: "De letter staat bovenaan, het cijfer opzij." }, KK()), Object.assign({ say: "Palm: B2. Eerst B, dan 2." }, KK())],
         q: [C("Wat staat op C5?", ["de krab", "de palm", "het huis"], "Derde kolom, vijfde rij.", "De krab."), C("Wat staat op D3?", ["het huis", "de schat", "de boot"], "Vierde kolom, derde rij.", "Het huis."), C("Waar staat de palm?", ["B2", "D3", "C5"], "Tweede kolom, tweede rij.", "B2.")] },
       zelf: Z("schatkaart", "easy", 6),
-      pip: { vraag: "Wat komt eerst in de naam van een vakje?", opties: ["De letter", "Het cijfer"], goed: 0 },
+      mek: { vraag: "Wat komt eerst in de naam van een vakje?", opties: ["De letter", "Het cijfer"], goed: 0 },
       trucs: ["M20"] },
 
     { id: "kaart-2", titel: "Het kompas en de route", doel: "Ik volg een route met windrichtingen.",
@@ -1197,7 +1197,7 @@ R("rekenen/schatkaart", {
       extra: { film: [Object.assign({ say: "Noord is boven op de kaart." }, KK([], true)), Object.assign({ say: "Oost is rechts. Daar komt de zon op." }, KK([], true))],
         q: [C("Boven op de kaart is…", ["noord", "zuid", "oost"], "Kijk naar het kompas.", "Boven is noord."), C("De zon komt op in het…", ["oosten", "westen", "zuiden"], "Nooit Ontbijt Zonder Wafels.", "De zon komt op in het oosten."), C("Zuid is tegenover…", ["noord", "oost", "west"], "Boven en onder.", "Zuid is tegenover noord.")] },
       zelf: Z("schatkaart", "medium", 6),
-      pip: { vraag: "Wat is de volgorde met de klok mee?", opties: ["Noord, Oost, Zuid, West", "Noord, West, Zuid, Oost", "Oost, Noord, West, Zuid"], goed: 0 },
+      mek: { vraag: "Wat is de volgorde met de klok mee?", opties: ["Noord, Oost, Zuid, West", "Noord, West, Zuid, Oost", "Oost, Noord, West, Zuid"], goed: 0 },
       trucs: ["M20"] },
 
     { id: "kaart-3", titel: "Een plattegrond lezen", doel: "Ik meet afstanden op een plattegrond.",
@@ -1218,7 +1218,7 @@ R("rekenen/schatkaart", {
       extra: { film: [{ say: "Tel de hokjes tussen twee plekken.", model: "kaart", st: { w: 6, h: 3, items: [{ x: 0, y: 1, ico: "🚪", label: "deur" }, { x: 3, y: 1, ico: "🪑", label: "tafel" }], route: [[0, 1], [3, 1]] } }, { say: "Drie hokjes van 2 meter is 6 meter.", model: "tekst", st: { html: "3 × 2 = <b>6 m</b>" } }],
         q: [N("Eén hokje is 2 meter. Hoeveel meter zijn 3 hokjes?", 6, "3 × 2.", "6.", U("m")), N("Eén hokje is 5 meter. Hoeveel meter zijn 4 hokjes?", 20, "4 × 5.", "20.", U("m")), N("Eén hokje is 10 meter. Hoeveel meter zijn 6 hokjes?", 60, "6 × 10.", "60.", U("m"))] },
       zelf: Z("schatkaart", "hard", 6),
-      pip: { vraag: "Eén hokje is 2 meter. Wat zijn 5 hokjes?", opties: ["10 meter", "7 meter", "5 meter"], goed: 0 },
+      mek: { vraag: "Eén hokje is 2 meter. Wat zijn 5 hokjes?", opties: ["10 meter", "7 meter", "5 meter"], goed: 0 },
       trucs: ["M20", "M21"] },
 
     { id: "kaart-4", titel: "Blokken en plattegrond", doel: "Ik lees een plattegrond met hoogtegetallen.",
@@ -1239,7 +1239,7 @@ R("rekenen/schatkaart", {
       extra: { film: [{ say: "Een toren van 3 blokken heeft 3 verdiepingen.", model: "blokken", st: { stapels: [3], gelijk: false } }, { say: "Twee torens naast elkaar: 3 en 1.", model: "blokken", st: { stapels: [3, 1], gelijk: false } }],
         q: [N("Torens van 3 en 1 blokken. Hoeveel blokken samen?", 4, "3 + 1.", "4.", U("blokken")), N("Torens van 2, 2 en 2 blokken. Hoeveel samen?", 6, "3 × 2.", "6.", U("blokken")), N("Torens van 4 en 0 blokken. Hoeveel samen?", 4, "4 + 0.", "4.", U("blokken"))] },
       zelf: Z("schatkaart", "medium", 6),
-      pip: { vraag: "Wat zegt een getal op de plattegrond?", opties: ["Hoe hoog de toren is", "Welke letter het is", "Hoe ver het weg is"], goed: 0 },
+      mek: { vraag: "Wat zegt een getal op de plattegrond?", opties: ["Hoe hoog de toren is", "Welke letter het is", "Hoe ver het weg is"], goed: 0 },
       trucs: ["M20"] }
   ],
   proef: { n: 10, gen: ["rekenen/schatkaart"], mix: ["rekenen/schaal", "rekenen/spiegel"], items: [

@@ -34,11 +34,11 @@ const EI = (w, zin, i = 0, tip) => {
 };
 const HEID = [['gezondheid', 'Ik wens je veel ~.'], ['waarheid', 'Vertel altijd de ~.'], ['snelheid', 'De ~ van de trein is hoog.'], ['zekerheid', 'Ik weet het met ~.'], ['vrijheid', 'Vogels houden van ~.', 1],
   ['veiligheid', 'Voor je ~ draag je een helm.', 1], ['schoonheid', 'De ~ van het strand is bijzonder.'], ['gezelligheid', 'Kerst is vol ~.'], ['eerlijkheid', 'Zeg het met ~.', 1], ['vriendelijkheid', 'Bedank iemand met ~.', 1]];
-const LIJK = [['vrolijk', 'Pip zingt een ~ liedje.'], ['eerlijk', 'Het is ~ om te delen.'], ['vriendelijk', 'De juf is heel ~.'], ['mogelijk', 'Is dat ~?'], ['gevaarlijk', 'Dat is ~: blijf weg!'],
+const LIJK = [['vrolijk', 'Mek zingt een ~ liedje.'], ['eerlijk', 'Het is ~ om te delen.'], ['vriendelijk', 'De juf is heel ~.'], ['mogelijk', 'Is dat ~?'], ['gevaarlijk', 'Dat is ~: blijf weg!'],
   ['natuurlijk', 'Mag ik mee? ~!'], ['hartelijk', 'We bedanken je ~.'], ['gemakkelijk', 'Dit is een ~ sommetje.'], ['moeilijk', 'Deze spreuk is ~.', 1], ['eigenlijk', 'Wat wilde je ~ zeggen?', 1]];
 const ERIJ = [['bakkerij', 'In de ~ ruikt het naar brood.'], ['slagerij', 'Bij de ~ koopt mama worst.'], ['wasserij', 'De kleren gaan naar de ~.'], ['drukkerij', 'In de ~ worden boeken gedrukt.'],
   ['boerderij', 'Op de ~ wonen koeien.'], ['schilderij', 'Dat ~ hangt aan de muur.']];
-const WEET = [['trein', 'De ~ vertrekt om acht uur.', 0, 'Trein, plein en klein rijmen op -ein.'], ['prijs', 'Wat is de ~ van dit boek?'], ['klein', 'Pip is een heel ~ draakje.'], ['tijd', 'Het is ~ om te gaan.'],
+const WEET = [['trein', 'De ~ vertrekt om acht uur.', 0, 'Trein, plein en klein rijmen op -ein.'], ['prijs', 'Wat is de ~ van dit boek?'], ['klein', 'Mek is een heel ~ geitje.'], ['tijd', 'Het is ~ om te gaan.'],
   ['plein', 'We spelen tikkertje op het ~.'], ['lijn', 'Teken een rechte ~.'], ['geit', 'De ~ eet het gras op.'], ['blij', 'Ik ben ~ met mijn cadeau.'], ['meisje', 'Het ~ draagt een tovermantel.'],
   ['fijn', 'Wat een ~e vakantie!'], ['eiland', 'Curaçao is een mooi ~.'], ['pijl', 'De ~ wijst naar links.'], ['steil', 'De berg is heel ~.'], ['rijst', 'We eten ~ met kip.'], ['reis', 'We maken een lange ~.'], ['krijt', 'De juf schrijft met ~ op het bord.']];
 const MIX_EI = [HEID[0], LIJK[0], WEET[1], ERIJ[0], WEET[2], HEID[4], LIJK[2], WEET[5], ERIJ[1], HEID[2], WEET[8], LIJK[8]];
@@ -88,7 +88,7 @@ registerLes('taal/eiij', {
       check: mk(EI, WEET, 3, 3),
       extra: { film: [W('Kijk goed naar de letters. Zie je e-i of i-j?', ['kl', 'ei', 'n'], { 1: 'klank' }, { 1: 'e-i' }, true), W('Prijs heeft i-j. Schrijf het woord drie keer.', ['pr', 'ij', 's'], { 1: 'klank' }, { 1: 'i-j' }, true)], q: mk(EI, WEET, 0, 3) },
       zelf: [...mk(EI, WEET, 6, 4), G('taal/eiij', 'medium'), G('taal/eiij', 'medium')],
-      pip: { vraag: 'Je hoort ei en ij niet. Wat doe je?', opties: ['Ik gebruik de aanpak: Klap, Hoor, Regel', 'Ik gok maar', 'Ik schrijf altijd ij'], goed: 0 },
+      mek: { vraag: 'Je hoort ei en ij niet. Wat doe je?', opties: ['Ik gebruik de aanpak: Klap, Hoor, Regel', 'Ik gok maar', 'Ik schrijf altijd ij'], goed: 0 },
       trucs: [] },
     { id: 'eiij-2', titel: '-heid is altijd ei', doel: 'Ik schrijf -heid altijd met ei.',
       warm: mk(EI, WEET, 4, 2),
@@ -104,7 +104,7 @@ registerLes('taal/eiij', {
       check: mk(EI, HEID, 5, 3),
       extra: { film: [W('Eindigt het op -heid? Dan staat er ei.', ['ge', 'zond', 'heid'], { 2: 'regel' }, { 2: 'ei' }), W('Waar-heid, snel-heid: steeds ei aan het eind.', ['snel', 'heid'], { 1: 'regel' }, { 1: 'ei' }, true)], q: mk(EI, HEID, 0, 3) },
       zelf: [...mk(EI, HEID, 3, 4), G('taal/eiij', 'medium'), G('taal/eiij', 'medium')],
-      pip: { vraag: 'Welk eind schrijf je altijd met ei?', opties: ['-heid', '-lijk', '-erij'], goed: 0 },
+      mek: { vraag: 'Welk eind schrijf je altijd met ei?', opties: ['-heid', '-lijk', '-erij'], goed: 0 },
       trucs: [] },
     { id: 'eiij-3', titel: '-lijk is altijd ij', doel: 'Ik schrijf -lijk altijd met ij.',
       warm: mk(EI, HEID, 6, 2),
@@ -120,7 +120,7 @@ registerLes('taal/eiij', {
       check: mk(EI, LIJK, 5, 3),
       extra: { film: [W('Eindigt het op -lijk? Dan staat er ij.', ['mog', 'e', 'lijk'], { 2: 'regel' }, { 2: 'ij' }), W('Vrolijk en gevaarlijk: steeds ij aan het eind.', ['gevaar', 'lijk'], { 1: 'regel' }, { 1: 'ij' }, true)], q: mk(EI, LIJK, 0, 3) },
       zelf: [...mk(EI, LIJK, 3, 4), G('taal/eiij', 'medium'), G('taal/eiij', 'medium')],
-      pip: { vraag: 'Je hoort -luk aan het eind. Wat schrijf je?', opties: ['-lijk', '-heid', '-erij'], goed: 0 },
+      mek: { vraag: 'Je hoort -luk aan het eind. Wat schrijf je?', opties: ['-lijk', '-heid', '-erij'], goed: 0 },
       trucs: ['S12'] },
     { id: 'eiij-4', titel: '-erij en alle regels samen', doel: 'Ik kies tussen -heid, -lijk en -erij.',
       warm: [...mk(EI, HEID, 1, 1), ...mk(EI, LIJK, 1, 1)],
@@ -135,7 +135,7 @@ registerLes('taal/eiij', {
       check: mk(EI, MIX_EI, 6, 3),
       extra: { film: [W('-lijk en -erij: ij. -heid: ei.', ['-lijk', '-erij', '-heid'], { 0: 'regel', 1: 'regel', 2: 'regel' }, { 0: 'ij', 1: 'ij', 2: 'ei' }), W('Klap en Hoor eerst. Dan weet je de Regel.', ['bak', 'ke', 'rij'], { 2: 'regel' }, { 2: 'ij' }, true)], q: [...mk(EI, ERIJ, 1, 2), EI(...HEID[0])] },
       zelf: [...mk(EI, MIX_EI, 0, 4), G('taal/eiij', 'medium'), G('taal/eiij', 'hard')],
-      pip: { vraag: 'Welk eind heeft géén ij?', opties: ['-heid', '-lijk', '-erij'], goed: 0 },
+      mek: { vraag: 'Welk eind heeft géén ij?', opties: ['-heid', '-lijk', '-erij'], goed: 0 },
       trucs: ['S02', 'S12'], verbinding: 'heid-lijk' },
     { id: 'eiij-5', titel: 'Twijfel je? Verleden tijd', doel: 'Ik hoor ee in de verleden tijd.',
       warm: mk(EI, MIX_EI, 2, 2),
@@ -151,7 +151,7 @@ registerLes('taal/eiij', {
       check: [EE(...EEIJ[2]), EE(...EEEI[1]), EE(...EEIJ[3])],
       extra: { film: [W('Keek heeft ee. Dus kijken heeft ij.', ['keek', 'kijken'], { 0: 'klank', 1: 'regel' }, { 0: 'ee', 1: 'ij' }), W('Reisde heeft geen ee. Dus reizen heeft ei.', ['reisde', 'reizen'], { 1: 'regel' }, { 0: 'geen ee', 1: 'ei' })], q: [EE(...EEIJ[4]), EE(...EEIJ[5]), EE(...EEEI[2])] },
       zelf: [...mk(EE, EEMIX, 0, 6)],
-      pip: { vraag: 'Je twijfelt bij een werkwoord. Wat doe je?', opties: ['Check: verleden tijd. Ee? Dan ij', 'Ik kies ei', 'Ik kijk naar de lengte'], goed: 0 },
+      mek: { vraag: 'Je twijfelt bij een werkwoord. Wat doe je?', opties: ['Check: verleden tijd. Ee? Dan ij', 'Ik kies ei', 'Ik kijk naar de lengte'], goed: 0 },
       trucs: ['S01'], verbinding: 'ij-ee' },
     { id: 'eiij-6', titel: 'Woordfamilies en ezelsbruggen', doel: 'Ik gebruik een familielid als Check.',
       warm: [EE(...EEIJ[6]), EI(...MIX_EI[3])],
@@ -167,7 +167,7 @@ registerLes('taal/eiij', {
       check: [FAM[3], FAM[4], FAM[5]],
       extra: { film: [W('Prijs en prijzen: samen één familie, samen ij.', ['prijs', 'prijzen'], { 0: 'stam', 1: 'stam' }, { 0: 'ij', 1: 'ij' }), W('Zeil en zeilen: samen één familie, samen ei.', ['zeil', 'zeilen'], { 0: 'stam', 1: 'stam' }, { 0: 'ei', 1: 'ei' })], q: [FAM[6], FAM[7], FAM[3]] },
       zelf: [FAM[0], FAM[1], FAM[6], FAM[7], G('taal/eiij', 'medium'), G('taal/eiij', 'hard')],
-      pip: { vraag: 'Wat helpt als je twijfelt tussen ei en ij?', opties: ['Een woord uit dezelfde familie', 'De langste letter', 'Een munt opgooien'], goed: 0 },
+      mek: { vraag: 'Wat helpt als je twijfelt tussen ei en ij?', opties: ['Een woord uit dezelfde familie', 'De langste letter', 'Een munt opgooien'], goed: 0 },
       trucs: ['S01', 'S02'], verbinding: 'woordfamilie' }
   ],
   proef: { n: 10, gen: ['taal/eiij'], mix: ['taal/dubbel'], items: [EI(...HEID[0]), EI(...HEID[4]), EI(...LIJK[1]), EI(...LIJK[8]), EI(...ERIJ[2]), EI(...WEET[1]), EE(...EEIJ[0]), EE(...EEEI[0]),
@@ -185,7 +185,7 @@ const AU = (w, zin) => {
 };
 const AU_LEEN = [['auto', 'De ~ is rood.'], ['pauze', 'In de ~ eten we fruit.'], ['saus', 'Wil je ~ op je patat?'], ['astronaut', 'De ~ vliegt naar de maan.'], ['dinosaurus', 'Een ~ leefde heel lang geleden.'], ['augustus', 'Mijn verjaardag is in ~.']];
 const AU_OUDT = [['oud', 'Opa is al heel ~.'], ['goud', 'De schat is van ~.'], ['hout', 'De tafel is van ~.'], ['zout', 'Zeewater is ~.'], ['koud', 'In de winter is het ~.'], ['fout', 'Een ~ maken is niet erg.'],
-  ['schouder', 'Pip zit op mijn ~.'], ['kabouter', 'De ~ heeft een rode muts.'], ['houden', 'Wij ~ van pastechi.']];
+  ['schouder', 'Mek zit op mijn ~.'], ['kabouter', 'De ~ heeft een rode muts.'], ['houden', 'Wij ~ van pastechi.']];
 const AU_UW = [['blauw', 'De zee is heel ~.'], ['gauw', 'Kom ~ binnen!'], ['flauw', 'Dat is een ~e grap.'], ['rauw', 'Wortels kun je ~ eten.'], ['pauw', 'De ~ laat zijn veren zien.'], ['vrouw', 'De ~ zwaait naar ons.'],
   ['touw', 'We springen over het ~.'], ['mouw', 'Mijn ~ is nat.'], ['bouwen', 'We ~ een zandkasteel.'], ['vouwen', 'Ik kan een vliegtuigje ~.'], ['trouwen', 'Ze gaan ~ in de kerk.'], ['kauwgom', 'Er plakt ~ onder mijn schoen.']];
 const AU_MIX = [AU_LEEN[0], AU_OUDT[1], AU_UW[0], AU_UW[5], AU_LEEN[2], AU_OUDT[2], AU_UW[8], AU_OUDT[4], AU_LEEN[1], AU_UW[2], AU_OUDT[0], AU_UW[6]];
@@ -194,7 +194,7 @@ const FAMAU = [
   K('Familie van <b>hout</b>: een tafel van hout is een … tafel.', 'houten', ['hauten', 'houte'], 'Hout heeft ou. Dan houten ook.', 'Hout en houten: ou voor t.', 'Kijk nog eens: hout heeft ou, dus houten ook.'),
   K('Familie van <b>vrouw</b>: twee vrouwen. Hoe schrijf je het?', 'vrouwen', ['vrauwen', 'vrouen'], 'Check: vrouw is een ouw-woord.', 'Vrouw en vrouwen: ouw.', 'Bijna! Vrouw is een ouw-woord: ook vrouwen.'),
   K('Familie van <b>blauw</b>: een … jas.', 'blauwe', ['blouwe', 'blauve'], 'Blauw is een auw-woord. Ook blauwe.', 'Blauw en blauwe: auw.', 'Bijna! Blauw is een auw-woord: ook blauwe.'),
-  K('Familie van <b>oud</b>: opa is ouder dan Pip. Hoe schrijf je ouder?', 'ouder', ['auder', 'ouwer'], 'Oud heeft ou. Ouder ook.', 'Oud en ouder: ou voor d.', 'Kijk nog eens: oud heeft ou, dus ouder ook.'),
+  K('Familie van <b>oud</b>: opa is ouder dan Mek. Hoe schrijf je ouder?', 'ouder', ['auder', 'ouwer'], 'Oud heeft ou. Ouder ook.', 'Oud en ouder: ou voor d.', 'Kijk nog eens: oud heeft ou, dus ouder ook.'),
   K('Het zout in een heel klein bakje is een …', 'zoutje', ['zautje', 'zouwtje'], 'Zout heeft ou, ook zoutje.', 'Zout en zoutje: ou voor t.', 'Kijk nog eens: zout heeft ou, dus zoutje ook.')
 ];
 registerLes('taal/auou', {
@@ -218,7 +218,7 @@ registerLes('taal/auou', {
       check: [AU(...AU_LEEN[0]), AU(...AU_LEEN[4]), AU(...AU_LEEN[5])],
       extra: { film: [W('Auto, pauze, saus: schrijf het woord drie keer.', ['auto', 'pauze', 'saus'], { 0: 'regel', 1: 'regel', 2: 'regel' }, {}), W('Check: in leenwoorden staat vaak au.', ['pau', 'ze'], { 0: 'regel' }, { 0: 'au' }, true)], q: [AU(...AU_LEEN[0]), AU(...AU_LEEN[1]), AU(...AU_LEEN[2])] },
       zelf: [...mk(AU, AU_LEEN, 0, 4), G('taal/auou', 'medium'), G('taal/auou', 'medium')],
-      pip: { vraag: 'Waar zit au vaak in?', opties: ['In leenwoorden zoals auto en pauze', 'In alle woorden', 'Nergens'], goed: 0 },
+      mek: { vraag: 'Waar zit au vaak in?', opties: ['In leenwoorden zoals auto en pauze', 'In alle woorden', 'Nergens'], goed: 0 },
       trucs: ['S07'], verbinding: 'leenwoord-klank' },
     { id: 'auou-2', titel: 'Ou voor d of t', doel: 'Ik schrijf oud, goud, hout met ou.',
       warm: mk(AU, AU_LEEN, 2, 2),
@@ -234,7 +234,7 @@ registerLes('taal/auou', {
       check: mk(AU, AU_OUDT, 4, 3),
       extra: { film: [W('Oud, goud, hout: ou voor de d of t.', ['oud', 'goud', 'hout'], { 0: 'regel', 1: 'regel', 2: 'regel' }, {}), W('Schrijf het woord op en kijk naar de ou.', ['k', 'ou', 'd'], { 1: 'regel' }, { 1: 'ou' }, true)], q: mk(AU, AU_OUDT, 0, 3) },
       zelf: [...mk(AU, AU_OUDT, 3, 4), G('taal/auou', 'medium'), G('taal/auou', 'medium')],
-      pip: { vraag: 'Welke groep schrijf je meestal met ou?', opties: ['Woorden met ou voor d of t', 'Alle leenwoorden', 'Woorden met een k'], goed: 0 },
+      mek: { vraag: 'Welke groep schrijf je meestal met ou?', opties: ['Woorden met ou voor d of t', 'Alle leenwoorden', 'Woorden met een k'], goed: 0 },
       trucs: ['S07'] },
     { id: 'auou-3', titel: '-ouw of -auw?', doel: 'Ik ken -ouw en -auw woorden.',
       warm: mk(AU, AU_OUDT, 1, 2),
@@ -252,7 +252,7 @@ registerLes('taal/auou', {
       check: [AU(...AU_UW[1]), AU(...AU_UW[7]), AU(...AU_UW[3])],
       extra: { film: [W('Vrouw, touw, mouw: ouw. Schrijf ze na.', ['vrouw', 'touw', 'mouw'], { 0: 'regel', 1: 'regel', 2: 'regel' }, {}), W('Blauw, gauw, flauw: auw. Schrijf ze na.', ['blauw', 'gauw', 'flauw'], { 0: 'regel', 1: 'regel', 2: 'regel' }, {})], q: [AU(...AU_UW[6]), AU(...AU_UW[4]), AU(...AU_UW[9])] },
       zelf: [...mk(AU, AU_UW, 2, 4), G('taal/auou', 'medium'), G('taal/auou', 'medium')],
-      pip: { vraag: 'Welk woord schrijf je met ouw?', opties: ['vrouw', 'blauw', 'pauw'], goed: 0 },
+      mek: { vraag: 'Welk woord schrijf je met ouw?', opties: ['vrouw', 'blauw', 'pauw'], goed: 0 },
       trucs: ['S07'] },
     { id: 'auou-4', titel: 'Alles samen en familie', doel: 'Ik gebruik een familielid als Check.',
       warm: [AU(...AU_UW[1]), AU(...AU_OUDT[2])],
@@ -266,7 +266,7 @@ registerLes('taal/auou', {
       check: [FAMAU[3], FAMAU[4], FAMAU[5]],
       extra: { film: [W('Hout en houten: samen ou.', ['hout', 'houten'], { 0: 'stam', 1: 'stam' }, {}), W('Blauw en blauwe: samen auw.', ['blauw', 'blauwe'], { 0: 'stam', 1: 'stam' }, {})], q: [FAMAU[0], FAMAU[2], FAMAU[4]] },
       zelf: [...mk(AU, AU_MIX, 0, 4), FAMAU[1], FAMAU[3]],
-      pip: { vraag: 'Je twijfelt bij hout. Wat doe je als Check?', opties: ['Ik schrijf houten', 'Ik kies au', 'Ik sla het over'], goed: 0 },
+      mek: { vraag: 'Je twijfelt bij hout. Wat doe je als Check?', opties: ['Ik schrijf houten', 'Ik kies au', 'Ik sla het over'], goed: 0 },
       trucs: ['S07'], verbinding: 'woordfamilie' }
   ],
   proef: { n: 10, gen: ['taal/auou'], mix: ['taal/eiij'], items: [...mk(AU, AU_MIX, 0, 6),
@@ -292,7 +292,7 @@ const G_LANG = [['da_', 'g', 'dagen', 'Wat een mooie ~!'], ['ber_', 'g', 'bergen
   ['la_', 'ch', 'lachen', 'Wat een grappige ~!'], ['ku_', 'ch', 'kuchen', 'Opa geeft een ~je.']];
 const G_CHT = [['lu_t', 'ch', '', 'De ~ is blauw.'], ['na_t', 'ch', '', 'In de ~ zie je sterren.'], ['li_t', 'ch', '', 'Doe het ~ aan, het is donker.'], ['kra_t', 'ch', '', 'Een draak heeft veel ~.'], ['a_t', 'ch', '', 'Een spin heeft ~ poten.'],
   ['gra_t', 'ch', '', 'Door de ~ varen bootjes.'], ['za_t', 'ch', '', 'Het kussen is heel ~.'], ['di_t', 'ch', '', 'Doe de deur ~.'], ['sle_t', 'ch', '', 'Wat een ~ weer!'], ['e_t', 'ch', '', 'Is dat ~ waar?'], ['to_t', 'ch', '', 'We maken een ~ door het bos.']];
-const G_VERB = [['vraa_t', 'g', 'vragen', 'Hij ~ om hulp.'], ['draa_t', 'g', 'dragen', 'Mama ~ de tas.'], ['ze_t', 'g', 'zeggen', 'Pip ~ dank je wel.'], ['le_t', 'g', 'leggen', 'Zij ~ het boek neer.'], ['zwij_t', 'g', 'zwijgen', 'De kat ~ en luistert.']];
+const G_VERB = [['vraa_t', 'g', 'vragen', 'Hij ~ om hulp.'], ['draa_t', 'g', 'dragen', 'Mama ~ de tas.'], ['ze_t', 'g', 'zeggen', 'Mek ~ dank je wel.'], ['le_t', 'g', 'leggen', 'Zij ~ het boek neer.'], ['zwij_t', 'g', 'zwijgen', 'De kat ~ en luistert.']];
 const G_MIX = [G_LANG[0], G_CHT[0], G_VERB[0], G_LANG[8], G_CHT[1], G_LANG[1], G_VERB[2], G_CHT[3], G_LANG[3], G_CHT[6], G_VERB[1], G_LANG[9]];
 const IGQ = w => K('Welk woord schrijf je goed?', w, [w.replace(/ig$/, 'ug'), w.replace(/ig$/, 'ich')], 'Hoor je -ug? Schrijf -ig. Check: maak het langer: ' + w + 'e.',
   `Regel: hoor je -ug, schrijf dan -ig. Check: ${w}e heeft een g. Schrijf: ${w}.`, `Kijk nog eens: ${w}e heeft een g in het langere woord. Dus ${w}.`);
@@ -319,7 +319,7 @@ registerLes('taal/gch', {
       check: [LQ(...G_LANG[3]), LQ(...G_LANG[9]), LQ(...G_LANG[5])],
       extra: { film: [W('Berg, bergen. Je hoort een g.', ['berg', 'bergen'], { 0: 'stam', 1: 'stam' }, { 1: 'g' }), W('Lach, lachen. Je hoort een ch.', ['lach', 'lachen'], { 0: 'stam', 1: 'stam' }, { 1: 'ch' })], q: [LQ(...G_LANG[0]), LQ(...G_LANG[2]), LQ(...G_LANG[8])] },
       zelf: [...mk(LQ, G_LANG, 2, 4), G('taal/gch', 'medium'), G('taal/gch', 'medium')],
-      pip: { vraag: 'Je hoort g of ch niet. Wat doe je?', opties: ['Ik maak het woord langer', 'Ik kies ch', 'Ik kies g'], goed: 0 },
+      mek: { vraag: 'Je hoort g of ch niet. Wat doe je?', opties: ['Ik maak het woord langer', 'Ik kies ch', 'Ik kies g'], goed: 0 },
       trucs: ['S08'] },
     { id: 'gch-2', titel: 'Vóór de t staat ch', doel: 'Ik schrijf lucht, nacht, licht met ch.',
       warm: mk(LQ, G_LANG, 6, 2),
@@ -335,7 +335,7 @@ registerLes('taal/gch', {
       check: mk(LQ, G_CHT, 3, 3),
       extra: { film: [W('Lucht, nacht, licht: een t erachter, dus ch.', ['lucht', 'nacht', 'licht'], { 0: 'regel', 1: 'regel', 2: 'regel' }, {}), W('Schrijf de ch en de t samen op.', ['kra', 'cht'], { 1: 'regel' }, { 1: 'ch+t' }, true)], q: mk(LQ, G_CHT, 0, 3) },
       zelf: [...mk(LQ, G_CHT, 6, 4), G('taal/gch', 'medium'), G('taal/gch', 'hard')],
-      pip: { vraag: 'Wat zit er vóór de t in nacht?', opties: ['ch', 'g', 'k'], goed: 0 },
+      mek: { vraag: 'Wat zit er vóór de t in nacht?', opties: ['ch', 'g', 'k'], goed: 0 },
       trucs: ['S08'] },
     { id: 'gch-3', titel: 'Hoor je -ug? Schrijf -ig', doel: 'Ik schrijf -ig en -lijk goed.',
       warm: mk(LQ, G_CHT, 7, 2),
@@ -350,7 +350,7 @@ registerLes('taal/gch', {
       check: [IGQ('rustig'), LKQ('eerlijk'), IGQ('gezellig')],
       extra: { film: [W('Aardig, lastig, rustig: eindig op -ig.', ['aardig', 'lastig', 'rustig'], { 0: 'regel', 1: 'regel', 2: 'regel' }, {}), W('Vrolijk, eerlijk: -lijk, niet -luk.', ['vrolijk', 'eerlijk'], { 0: 'regel', 1: 'regel' }, {})], q: [IGQ('zonnig'), LKQ('vriendelijk'), IGQ('jarig')] },
       zelf: [...IGLK],
-      pip: { vraag: 'Je hoort -luk aan het eind. Wat schrijf je?', opties: ['-lijk', '-heid', '-erij'], goed: 0 },
+      mek: { vraag: 'Je hoort -luk aan het eind. Wat schrijf je?', opties: ['-lijk', '-heid', '-erij'], goed: 0 },
       trucs: ['S12'] },
     { id: 'gch-4', titel: 'Hij zegt, zij vraagt', doel: 'Ik gebruik het hele werkwoord als Check.',
       warm: [LQ(...G_CHT[4]), IGQ('zonnig')],
@@ -365,7 +365,7 @@ registerLes('taal/gch', {
       check: [LQ(...G_VERB[3]), LQ(...G_VERB[4]), LQ(...G_CHT[7])],
       extra: { film: [W('Zeggen, hij zegt. Je hoort een g in zeggen.', ['zeggen', 'zegt'], { 0: 'stam', 1: 'stam' }, { 0: 'g', 1: 'g' }), W('Dragen, zij draagt: ook een g.', ['dragen', 'draagt'], { 0: 'stam', 1: 'stam' }, { 0: 'g', 1: 'g' })], q: [LQ(...G_VERB[0]), LQ(...G_VERB[2]), LQ(...G_CHT[1])] },
       zelf: mk(LQ, G_MIX, 0, 6),
-      pip: { vraag: 'Hij zegt het zacht. Welke Check helpt?', opties: ['Zeggen: ik hoor een g', 'Zacht: dat zegt het zelf', 'Ik gok'], goed: 0 },
+      mek: { vraag: 'Hij zegt het zacht. Welke Check helpt?', opties: ['Zeggen: ik hoor een g', 'Zacht: dat zegt het zelf', 'Ik gok'], goed: 0 },
       trucs: ['S08'] }
   ],
   proef: { n: 10, gen: ['taal/gch'], mix: ['taal/dt'], items: [...mk(LQ, G_MIX, 0, 7), IGQ('aardig'), LKQ('vriendelijk'),
@@ -416,7 +416,7 @@ registerLes('taal/dubbel', {
       check: [OG('bom-men'), OG('ha-nen'), OG('kat-ten')],
       extra: { film: [W('Klap het woord: ma-nen. Twee klappen.', ['ma', 'nen'], { 0: 'klank' }, {}, true), W('Ma- eindigt op een klinker. Dus open.', ['ma'], { 0: 'regel' }, { 0: 'open' })], q: [OG('pe-ren'), OG('bal-len'), OG('lo-pen')] },
       zelf: mk(OG, OGP.map(x => [x]), 3, 6),
-      pip: { vraag: 'Wat is bo- in bo-men?', opties: ['Een open stukje: lange klank', 'Een gesloten stukje', 'Een korte klank'], goed: 0 },
+      mek: { vraag: 'Wat is bo- in bo-men?', opties: ['Een open stukje: lange klank', 'Een gesloten stukje', 'Een korte klank'], goed: 0 },
       trucs: ['S03'] },
     { id: 'dubbel-2', titel: 'Lange klank: één letter', doel: 'Bij een lange klank schrijf ik één klinker.',
       warm: mk(OG, OGP.map(x => [x]), 0, 2),
@@ -431,7 +431,7 @@ registerLes('taal/dubbel', {
       check: mk(D, D_OPEN, 4, 3),
       extra: { film: [W('Bo-men: bo- is open. Eén o.', ['bo', 'men'], { 0: 'regel' }, { 0: 'één o' }, true), W('Be-nen: be- is open. Eén e.', ['be', 'nen'], { 0: 'regel' }, { 0: 'één e' }, true)], q: mk(D, D_OPEN, 0, 3) },
       zelf: [...mk(D, D_OPEN, 3, 4), G('taal/dubbel', 'medium'), G('taal/dubbel', 'medium')],
-      pip: { vraag: 'Lange klank in een open stukje. Hoeveel klinkers?', opties: ['Eén', 'Twee'], goed: 0 },
+      mek: { vraag: 'Lange klank in een open stukje. Hoeveel klinkers?', opties: ['Eén', 'Twee'], goed: 0 },
       trucs: ['S03'] },
     { id: 'dubbel-3', titel: 'Korte klank: verdubbel', doel: 'Bij een korte klank schrijf ik twee medeklinkers.',
       warm: mk(D, D_OPEN, 6, 2),
@@ -447,7 +447,7 @@ registerLes('taal/dubbel', {
       check: mk(D, D_KORT, 8, 3),
       extra: { film: [W('Kat-ten: kat is kort. Twee t\'s.', ['kat', 'ten'], { 0: 'regel' }, { 0: 'tt' }, true), W('Bal-len: bal is kort. Twee l\'s.', ['bal', 'len'], { 0: 'regel' }, { 0: 'll' }, true)], q: mk(D, D_KORT, 0, 3) },
       zelf: [...mk(D, D_KORT, 3, 4), G('taal/dubbel', 'medium'), G('taal/dubbel', 'medium')],
-      pip: { vraag: 'Korte klank, gesloten stukje. Wat doe je?', opties: ['Twee medeklinkers', 'Eén medeklinker', 'Twee klinkers'], goed: 0 },
+      mek: { vraag: 'Korte klank, gesloten stukje. Wat doe je?', opties: ['Twee medeklinkers', 'Eén medeklinker', 'Twee klinkers'], goed: 0 },
       trucs: ['S04'] },
     { id: 'dubbel-4', titel: 'Maan of man? Bomen of bommen?', doel: 'Ik kies tussen manen en mannen.',
       warm: [D(...D_OPEN[0]), D(...D_KORT[0])],
@@ -462,7 +462,7 @@ registerLes('taal/dubbel', {
       check: [D(...D_PAAR[3]), D(...D_PAAR[4]), D(...D_PAAR[5])],
       extra: { film: [W('Boom: lang. Bomen met één o.', ['bo', 'men'], { 0: 'regel' }, {}, true), W('Bom: kort. Bommen met twee m\'s.', ['bom', 'men'], { 0: 'regel' }, {}, true)], q: [D(...D_PAAR[6]), D(...D_PAAR[7]), D(...D_PAAR[9])] },
       zelf: [...mk(D, D_PAAR, 6, 6)],
-      pip: { vraag: 'Wat is het meervoud van bom?', opties: ['bommen', 'bomen'], goed: 0 },
+      mek: { vraag: 'Wat is het meervoud van bom?', opties: ['bommen', 'bomen'], goed: 0 },
       trucs: ['S03', 'S04'], verbinding: 'lettergreep-dubbel' },
     { id: 'dubbel-5', titel: 'Werkwoorden: lopen of loppen?', doel: 'Ik pas de aanpak toe op werkwoorden.',
       warm: [D(...D_PAAR[4]), D(...D_PAAR[7])],
@@ -477,7 +477,7 @@ registerLes('taal/dubbel', {
       check: [D(...D_VERB[3]), D(...D_VERB[8]), D(...D_VERB[4])],
       extra: { film: [W('Lo-pen: lang, één o.', ['lo', 'pen'], { 0: 'regel' }, {}, true), W('Zit-ten: kort, twee t\'s.', ['zit', 'ten'], { 0: 'regel' }, {}, true)], q: [D(...D_VERB[1]), D(...D_VERB[7]), D(...D_VERB[9])] },
       zelf: [...mk(D, D_ALLES, 0, 6)],
-      pip: { vraag: 'Welke werkwoorden hebben twee medeklinkers?', opties: ['zwemmen en stoppen', 'lopen en maken', 'eten en slapen'], goed: 0 },
+      mek: { vraag: 'Welke werkwoorden hebben twee medeklinkers?', opties: ['zwemmen en stoppen', 'lopen en maken', 'eten en slapen'], goed: 0 },
       trucs: ['S03', 'S04'] }
   ],
   proef: { n: 10, gen: ['taal/dubbel'], mix: ['taal/dt'], items: [...mk(D, D_ALLES, 0, 7), OG('bom-men'), OG('ma-ken'),
@@ -487,10 +487,10 @@ registerLes('taal/dubbel', {
 /* ============================ d of t, b of p, nooit v of z, werkwoord ============================ */
 const DT_E = [['hon_', 'd', 'honden', 'De ~ blaft.'], ['han_', 'd', 'handen', 'Steek je ~ op.'], ['paar_', 'd', 'paarden', 'Het ~ galoppeert.'], ['kaar_', 't', 'kaarten', 'Ik stuur oma een ~.'], ['be_', 'd', 'bedden', 'Mijn ~ is lekker zacht.'],
   ['broo_', 'd', 'broden', 'De bakker bakt ~.'], ['kran_', 't', 'kranten', 'Opa leest de ~.'], ['plan_', 't', 'planten', 'De ~ heeft water nodig.'], ['fees_', 't', 'feesten', 'Wat een leuk ~!'], ['woor_', 'd', 'woorden', 'Dat ~ is moeilijk.'],
-  ['tan_', 'd', 'tanden', 'Mijn ~ wiebelt.'], ['hoe_', 'd', 'hoeden', 'De tovenaar draagt een ~.'], ['voe_', 't', 'voeten', 'Mijn ~ is koud.'], ['vrien_', 'd', 'vrienden', 'Pip is mijn beste ~.'], ['poor_', 't', 'poorten', 'De ~ van het kasteel is dicht.']];
+  ['tan_', 'd', 'tanden', 'Mijn ~ wiebelt.'], ['hoe_', 'd', 'hoeden', 'De tovenaar draagt een ~.'], ['voe_', 't', 'voeten', 'Mijn ~ is koud.'], ['vrien_', 'd', 'vrienden', 'Mek is mijn beste ~.'], ['poor_', 't', 'poorten', 'De ~ van het kasteel is dicht.']];
 const DT_BP = [['kra_', 'b', 'krabben', 'De ~ loopt zijwaarts.'], ['we_', 'b', 'webben', 'De spin maakt een ~.'], ['lam_', 'p', 'lampen', 'De ~ geeft licht.'], ['kam_', 'p', 'kampen', 'Wij slapen in een ~.'],
   ['knoo_', 'p', 'knopen', 'Ik naai een ~ aan mijn jas.'], ['ri_', 'b', 'ribben', 'Een ~ zit in je lijf.'], ['schaa_', 'p', 'schapen', 'Het ~ staat in de wei.']];
-const DT_FS = [['brie_', 'f', 'brieven', 'Ik schrijf een ~ aan oma.'], ['wol_', 'f', 'wolven', 'De ~ huilt naar de maan.'], ['lie_', 'f', 'lieve', 'Pip is een ~ draakje.'], ['gra_', 'f', 'graven', 'De ~ woont in een kasteel.'],
+const DT_FS = [['brie_', 'f', 'brieven', 'Ik schrijf een ~ aan oma.'], ['wol_', 'f', 'wolven', 'De ~ huilt naar de maan.'], ['lie_', 'f', 'lieve', 'Mek is een ~ geitje.'], ['gra_', 'f', 'graven', 'De ~ woont in een kasteel.'],
   ['dui_', 'f', 'duiven', 'De ~ vliegt weg.'], ['boe_', 'f', 'boeven', 'De ~ is gevangen.'], ['hui_', 's', 'huizen', 'Het ~ is wit.'], ['mui_', 's', 'muizen', 'De ~ eet kaas.'], ['rei_', 's', 'reizen', 'Het is een lange ~.'],
   ['haa_', 's', 'hazen', 'De ~ rent hard.'], ['roo_', 's', 'rozen', 'De ~ ruikt lekker.'], ['neu_', 's', 'neuzen', 'Mijn ~ is koud.'], ['prij_', 's', 'prijzen', 'De ~ is te hoog.']];
 // werkwoord: inf, stam, kind (ik | hij | inv), zin met ~
@@ -507,10 +507,10 @@ const VT = (inf, stam, kind, zin) => {
 };
 const V_IK = [['lopen', 'loop', 'ik', 'Ik ~ naar school.'], ['vinden', 'vind', 'ik', 'Ik ~ de sleutel onder de mat.'], ['worden', 'word', 'ik', 'Ik ~ heel goed in toveren.'], ['werken', 'werk', 'ik', 'Ik ~ hard aan een spreuk.'],
   ['antwoorden', 'antwoord', 'ik', 'Ik ~ heel snel.'], ['landen', 'land', 'ik', 'Ik ~ zachtjes op het dak.']];
-const V_HIJ = [['lopen', 'loop', 'hij', 'Hij ~ naar de toren.'], ['werken', 'werk', 'hij', 'Pip ~ hard aan een spreuk.'], ['spelen', 'speel', 'hij', 'Het meisje ~ buiten.'], ['zingen', 'zing', 'hij', 'Hij ~ een liedje.'],
-  ['wachten', 'wacht', 'hij', 'Hij ~ op de bus.'], ['praten', 'praat', 'hij', 'Hij ~ met een pratende kat.'], ['zitten', 'zit', 'hij', 'Pip ~ op een wolkje.'], ['eten', 'eet', 'hij', 'Hij ~ een maankoekje.']];
-const V_D = [['vinden', 'vind', 'hij', 'Pip ~ de sleutel onder de mat.'], ['worden', 'word', 'hij', 'Het meisje ~ heel goed in toveren.'], ['houden', 'houd', 'hij', 'Pip ~ van pastechi.'], ['rijden', 'rijd', 'hij', 'De tovenaar ~ op een bezem.'],
-  ['raden', 'raad', 'hij', 'Hij ~ het geheime woord.'], ['landen', 'land', 'hij', 'De draak ~ op het dak.'], ['antwoorden', 'antwoord', 'hij', 'Pip ~ vriendelijk.']];
+const V_HIJ = [['lopen', 'loop', 'hij', 'Hij ~ naar de toren.'], ['werken', 'werk', 'hij', 'Mek ~ hard aan een spreuk.'], ['spelen', 'speel', 'hij', 'Het meisje ~ buiten.'], ['zingen', 'zing', 'hij', 'Hij ~ een liedje.'],
+  ['wachten', 'wacht', 'hij', 'Hij ~ op de bus.'], ['praten', 'praat', 'hij', 'Hij ~ met een pratende kat.'], ['zitten', 'zit', 'hij', 'Mek ~ op een wolkje.'], ['eten', 'eet', 'hij', 'Hij ~ een maankoekje.']];
+const V_D = [['vinden', 'vind', 'hij', 'Mek ~ de sleutel onder de mat.'], ['worden', 'word', 'hij', 'Het meisje ~ heel goed in toveren.'], ['houden', 'houd', 'hij', 'Mek ~ van pastechi.'], ['rijden', 'rijd', 'hij', 'De tovenaar ~ op een bezem.'],
+  ['raden', 'raad', 'hij', 'Hij ~ het geheime woord.'], ['landen', 'land', 'hij', 'De draak ~ op het dak.'], ['antwoorden', 'antwoord', 'hij', 'Mek ~ vriendelijk.']];
 const V_INV = [['lopen', 'loop', 'inv', '~ jij mee naar het strand?'], ['vinden', 'vind', 'inv', '~ jij het leuk?'], ['worden', 'word', 'inv', '~ jij ook zo moe?'], ['werken', 'werk', 'inv', '~ jij hard?'],
   ['houden', 'houd', 'inv', '~ jij van pastechi?'], ['wachten', 'wacht', 'inv', '~ jij op de bus?'], ['spelen', 'speel', 'inv', '~ jij mee?'], ['rijden', 'rijd', 'inv', '~ jij op een fiets?']];
 const V_MIX = [V_IK[0], V_HIJ[0], V_D[0], V_INV[0], V_D[1], V_IK[2], V_HIJ[4], V_INV[1], V_D[2], V_IK[1], V_HIJ[5], V_INV[4]];
@@ -535,7 +535,7 @@ registerLes('taal/dt', {
       check: mk(LQ, DT_E, 5, 3),
       extra: { film: [W('Hond, honden: ik hoor een d.', ['hond', 'honden'], { 0: 'stam', 1: 'stam' }, { 0: 'd' }), W('Kaart, kaarten: ik hoor een t.', ['kaart', 'kaarten'], { 0: 'stam', 1: 'stam' }, { 0: 't' })], q: mk(LQ, DT_E, 0, 3) },
       zelf: [...mk(LQ, DT_E, 8, 4), G('taal/dt', 'medium'), G('taal/dt', 'medium')],
-      pip: { vraag: 'Je hoort aan het eind een t. Wat doe je?', opties: ['Ik maak het woord langer', 'Ik schrijf altijd t', 'Ik schrijf altijd d'], goed: 0 },
+      mek: { vraag: 'Je hoort aan het eind een t. Wat doe je?', opties: ['Ik maak het woord langer', 'Ik schrijf altijd t', 'Ik schrijf altijd d'], goed: 0 },
       trucs: ['S05'], verbinding: 'langer-dt' },
     { id: 'dt-2', titel: 'Ook b of p', doel: 'Ik maak het langer voor b of p.',
       warm: mk(LQ, DT_E, 10, 2),
@@ -550,7 +550,7 @@ registerLes('taal/dt', {
       check: [LQ(...DT_BP[1]), LQ(...DT_BP[3]), LQ(...DT_BP[5])],
       extra: { film: [W('Krab, krabben: ik hoor een b.', ['krab', 'krabben'], { 0: 'stam', 1: 'stam' }, {}), W('Lamp, lampen: ik hoor een p.', ['lamp', 'lampen'], { 0: 'stam', 1: 'stam' }, {})], q: [LQ(...DT_BP[0]), LQ(...DT_BP[2]), LQ(...DT_BP[6])] },
       zelf: [...mk(LQ, DT_BP, 0, 4), LQ(...DT_E[2]), G('taal/dt', 'medium')],
-      pip: { vraag: 'Je hoort aan het eind een p. Wat doe je?', opties: ['Ik verleng: lampen, krabben', 'Ik schrijf altijd p', 'Ik schrijf altijd b'], goed: 0 },
+      mek: { vraag: 'Je hoort aan het eind een p. Wat doe je?', opties: ['Ik verleng: lampen, krabben', 'Ik schrijf altijd p', 'Ik schrijf altijd b'], goed: 0 },
       trucs: ['S06'] },
     { id: 'dt-3', titel: 'Nooit een v of z aan het eind', doel: 'Ik schrijf f of s aan het eind.',
       warm: [LQ(...DT_E[1]), LQ(...DT_BP[3])],
@@ -565,7 +565,7 @@ registerLes('taal/dt', {
       check: [LQ(...DT_FS[1]), LQ(...DT_FS[7]), LQ(...DT_FS[2])],
       extra: { film: [W('Wolven: ik hoor v. Aan het eind: wolf.', ['wolf', 'wolven'], { 0: 'stam', 1: 'stam' }, { 0: 'f' }), W('Muizen: ik hoor z. Aan het eind: muis.', ['muis', 'muizen'], { 0: 'stam', 1: 'stam' }, { 0: 's' })], q: [LQ(...DT_FS[4]), LQ(...DT_FS[8]), LQ(...DT_FS[10])] },
       zelf: [...mk(LQ, DT_FS, 3, 6)],
-      pip: { vraag: 'Welke letter staat nooit aan het eind van een woord?', opties: ['v en z', 'f en s', 'd en t'], goed: 0 },
+      mek: { vraag: 'Welke letter staat nooit aan het eind van een woord?', opties: ['v en z', 'f en s', 'd en t'], goed: 0 },
       trucs: ['S05'], verbinding: 'nooit-v-z' },
     { id: 'dt-4', titel: 'Ik loop, hij loopt', doel: 'Ik schrijf ik = stam, hij = stam + t.',
       warm: mk(LQ, DT_E, 12, 2),
@@ -574,13 +574,13 @@ registerLes('taal/dt', {
         Z('Stam: haal -en weg. Lopen wordt loop.', ['lopen', '→', 'loop'], { 2: 'pv' }),
         Z('Schrijf: ik loop. Bij ik alleen de stam.', ['Ik', 'loop'], { 1: 'pv' }),
         Z('Schrijf: hij loopt. Bij hij is het stam + t.', ['Hij', 'loopt'], { 1: 'pv' }),
-        Z('Ook jij, zij en het meisje: stam + t. Zij loopt, jij loopt.', ['Jij', 'loopt'], { 1: 'pv' }, J('Hoe schrijf je: Pip … (werken)?', ['werkt', 'werk'], 0))
+        Z('Ook jij, zij en het meisje: stam + t. Zij loopt, jij loopt.', ['Jij', 'loopt'], { 1: 'pv' }, J('Hoe schrijf je: Mek … (werken)?', ['werkt', 'werk'], 0))
       ],
       samen: [S('Lees: wie? Ik. Stam!', VT(...V_IK[0])), S('Lees: wie? Hij. Stam + t', VT(...V_HIJ[0])), S('Schrijf: stam + t', VT(...V_HIJ[2]))],
       check: [VT(...V_IK[3]), VT(...V_HIJ[1]), VT(...V_HIJ[3])],
       extra: { film: [Z('Ik werk. Hij werkt. Ik niets erbij, hij + t.', ['Ik', 'werk', 'Hij', 'werkt'], { 1: 'pv', 3: 'pv' }), Z('Ik speel. Zij speelt. Altijd de stam eerst.', ['Ik', 'speel', 'Zij', 'speelt'], { 1: 'pv', 3: 'pv' })], q: [VT(...V_IK[0]), VT(...V_HIJ[0]), VT(...V_HIJ[2])] },
       zelf: [...mk(VT, V_IK, 0, 2), ...mk(VT, V_HIJ, 0, 4)],
-      pip: { vraag: 'Hoe schrijf je: Hij … (zingen)?', opties: ['zingt', 'zing', 'zingen'], goed: 0 },
+      mek: { vraag: 'Hoe schrijf je: Hij … (zingen)?', opties: ['zingt', 'zing', 'zingen'], goed: 0 },
       trucs: ['S18'], verbinding: 'stam-t' },
     { id: 'dt-5', titel: 'Hij vindt, hij wordt; loop jij?', doel: 'Ik gebruik Verleng bij stam op d en jij.',
       warm: [VT(...V_IK[0]), VT(...V_HIJ[0])],
@@ -595,7 +595,7 @@ registerLes('taal/dt', {
       check: [VT(...V_D[3]), VT(...V_INV[3]), VT(...V_HIJ[4])],
       extra: { film: [Z('Hij houdt. De stam is houd, plus t.', ['Hij', 'houdt'], { 1: 'pv' }), Z('Houd jij van pastechi? Geen t, want jij staat erachter.', ['Houd', 'jij', 'van', 'pastechi'], { 0: 'pv' })], q: [VT(...V_D[2]), VT(...V_INV[4]), VT(...V_HIJ[5])] },
       zelf: mk(VT, V_MIX, 0, 6),
-      pip: { vraag: 'Staat jij achter het werkwoord. Krijgt het een t?', opties: ['Nee: Loop jij?', 'Ja: Loopt jij?'], goed: 0 },
+      mek: { vraag: 'Staat jij achter het werkwoord. Krijgt het een t?', opties: ['Nee: Loop jij?', 'Ja: Loopt jij?'], goed: 0 },
       trucs: ['S18', 'L05'] }
   ],
   proef: { n: 10, gen: ['taal/dt'], mix: ['taal/vorm'], items: [LQ(...DT_E[0]), LQ(...DT_E[3]), LQ(...DT_BP[0]), LQ(...DT_FS[0]), LQ(...DT_FS[6]), VT(...V_IK[0]), VT(...V_HIJ[0]), VT(...V_D[0]), VT(...V_INV[1]),
@@ -659,7 +659,7 @@ registerLes('taal/meervoud', {
       check: [M(...M_EN[3]), M(...M_EN[5]), M(...M_EN[6])],
       extra: { film: [W('Boek wordt boeken. Gewoon -en erbij.', ['boek', 'en'], { 0: 'stam', 1: 'regel' }, {}), W('Hond wordt honden. Gewoon -en erbij.', ['hond', 'en'], { 0: 'stam', 1: 'regel' }, {})], q: [M(...M_EN[0]), M(...M_EN[4]), M(...M_EN[9])] },
       zelf: [...mk(M, M_EN, 4, 4), G('taal/meervoud', 'medium'), G('taal/meervoud', 'medium')],
-      pip: { vraag: 'Welk meervoud hoort bij een open stukje?', opties: ['manen', 'mannen'], goed: 0 },
+      mek: { vraag: 'Welk meervoud hoort bij een open stukje?', opties: ['manen', 'mannen'], goed: 0 },
       trucs: ['S04'] },
     { id: 'mv-2', titel: '-s, -eren en samengestelde woorden', doel: 'Ik weet wanneer het meervoud -s krijgt.',
       warm: mk(M, M_EN, 6, 2),
@@ -674,7 +674,7 @@ registerLes('taal/meervoud', {
       check: [M(...M_S[3]), M(...M_S[8]), C(...M_SAM[0])],
       extra: { film: [W('Appel, appels. Lepel, lepels. Gewoon -s.', ['appel', 's'], { 0: 'stam', 1: 'regel' }, {}), W('Kind wordt kinderen. Dat leer je uit je hoofd.', ['kind', 'eren'], { 1: 'regel' }, {})], q: [M(...M_S[1]), M(...M_S[4]), M(...M_S[9])] },
       zelf: [M(...M_S[2]), M(...M_S[6]), M(...M_S[10]), C(...M_SAM[1]), C(...M_SAM[2]), C(...M_SAM[4])],
-      pip: { vraag: 'Welke woorden krijgen meestal -s?', opties: ['Woorden op -el, -er, -em, -en', 'Woorden op -t', 'Alle woorden'], goed: 0 },
+      mek: { vraag: 'Welke woorden krijgen meestal -s?', opties: ['Woorden op -el, -er, -em, -en', 'Woorden op -t', 'Alle woorden'], goed: 0 },
       trucs: ['S15'], verbinding: 'samenstelling-meervoud' },
     { id: 'mv-3', titel: "'s na a, i, o, u of y", doel: "Ik schrijf 's na een klinker.",
       warm: mk(M, M_S, 0, 2),
@@ -690,7 +690,7 @@ registerLes('taal/meervoud', {
       check: [M(...M_AP[1]), M(...M_AP[4]), M(...M_AP[5])],
       extra: { film: [W("Auto wordt auto's. Een o eindigt, dus 's.", ['auto', "'s"], { 1: 'regel' }, {}), W("Oma wordt oma's. Een a eindigt, dus 's.", ['oma', "'s"], { 1: 'regel' }, {})], q: [M(...M_AP[0]), M(...M_AP[2]), M(...M_AP[6])] },
       zelf: [...mk(M, M_AP, 0, 4), M(...M_S[0]), M(...M_EN[0])],
-      pip: { vraag: "Welke letters krijgen 's?", opties: ['a, i, o, u en y', 'alleen e', 'alle letters'], goed: 0 },
+      mek: { vraag: "Welke letters krijgen 's?", opties: ['a, i, o, u en y', 'alleen e', 'alle letters'], goed: 0 },
       trucs: ['S11'] },
     { id: 'mv-4', titel: 'Verkleinwoord: -je en -tje', doel: 'Ik kies tussen -je en -tje.',
       warm: [M(...M_EN[0]), M(...M_S[0])],
@@ -705,7 +705,7 @@ registerLes('taal/meervoud', {
       check: [VK(...V_JE[3]), VK(...V_TJE[1]), VK(...V_TJE[3])],
       extra: { film: [W('Huis wordt huisje. Boek wordt boekje.', ['huis', 'je'], { 0: 'stam', 1: 'regel' }, {}), W('Stoel wordt stoeltje. Deur wordt deurtje.', ['stoel', 'tje'], { 0: 'stam', 1: 'regel' }, {})], q: [VK(...V_JE[2]), VK(...V_TJE[2]), VK(...V_TJE[4])] },
       zelf: [...mk(VK, V_JE, 3, 3), ...mk(VK, V_TJE, 4, 3)],
-      pip: { vraag: 'Welk eind hoort bij tuin?', opties: ['-tje', '-je'], goed: 0 },
+      mek: { vraag: 'Welk eind hoort bij tuin?', opties: ['-tje', '-je'], goed: 0 },
       trucs: ['S13'] },
     { id: 'mv-5', titel: 'Verkleinwoord: -pje en -etje', doel: 'Ik schrijf boompje en balletje.',
       warm: mk(VK, V_JE, 5, 2),
@@ -720,7 +720,7 @@ registerLes('taal/meervoud', {
       check: [VK(...V_PE[1]), VK(...V_PE[6]), VK(...V_PE[5])],
       extra: { film: [W('Boom wordt boompje. Lange klank + m.', ['boom', 'pje'], { 0: 'stam', 1: 'regel' }, {}), W('Zon wordt zonnetje. Korte klank + n.', ['zon', 'netje'], { 0: 'regel', 1: 'regel' }, {}, true)], q: [VK(...V_PE[2]), VK(...V_PE[7]), VK(...V_PE[8])] },
       zelf: [...mk(VK, V_MIX2, 0, 6)],
-      pip: { vraag: 'Welk eind hoort bij zon?', opties: ['-etje', '-tje'], goed: 0 },
+      mek: { vraag: 'Welk eind hoort bij zon?', opties: ['-etje', '-tje'], goed: 0 },
       trucs: ['S13', 'S14'] }
   ],
   proef: { n: 10, gen: ['taal/meervoud'], mix: ['taal/dubbel'], items: [...mk(M, M_MIX, 0, 4), ...mk(VK, V_MIX2, 0, 4), C(...M_SAM[5]),
@@ -743,13 +743,13 @@ const STQ = (inf, stam) => K(`Wat is de stam van <b>${inf}</b>?`, stam, [...new 
 const KLQ = (l, ja) => K(`Zit de letter <b>${l}</b> in 't kofschip?`, ja ? 'ja' : 'nee', [ja ? 'nee' : 'ja'], "'t kofschip: t, k, f, s, ch, p.", `'t kofschip is t, k, f, s, ch, p. De ${l} ${ja ? 'zit erin' : 'zit er niet in'}.`,
   `Kijk nog eens naar 't kofschip: t, k, f, s, ch, p. Zit de ${l} erin?`);
 const KST = [['werken', 'werk'], ['spelen', 'speel'], ['maken', 'maak'], ['stoppen', 'stop'], ['lopen', 'loop'], ['praten', 'praat'], ['zitten', 'zit'], ['eten', 'eet'], ['zwemmen', 'zwem'], ['tekenen', 'teken'], ['bakken', 'bak'], ['wonen', 'woon']];
-const KOS = [['werken', 'werk', 'hard'], ['fietsen', 'fiets', 'naar school'], ['praten', 'praat', 'met Pip'], ['maken', 'maak', 'een tekening'], ['hopen', 'hoop', 'op zon'], ['lachen', 'lach', 'om de grap'], ['koken', 'kook', 'rijst'],
+const KOS = [['werken', 'werk', 'hard'], ['fietsen', 'fiets', 'naar school'], ['praten', 'praat', 'met Mek'], ['maken', 'maak', 'een tekening'], ['hopen', 'hoop', 'op zon'], ['lachen', 'lach', 'om de grap'], ['koken', 'kook', 'rijst'],
   ['dansen', 'dans', 'op het feest'], ['stoppen', 'stop', 'bij het stoplicht'], ['poetsen', 'poets', 'de ramen']];
 const KOD = [['spelen', 'speel', 'buiten'], ['wonen', 'woon', 'op Curaçao'], ['horen', 'hoor', 'een vogel'], ['leren', 'leer', 'de tafels'], ['bouwen', 'bouw', 'een zandkasteel'], ['huilen', 'huil', 'bij de film'],
   ['tekenen', 'teken', 'een vis'], ['bellen', 'bel', 'met oma'], ['roeien', 'roei', 'naar het eiland'], ['luisteren', 'luister', 'naar muziek']];
 const KOH = [['reizen', 'reis', 'naar Aruba'], ['leven', 'leef', 'op een eiland'], ['verven', 'verf', 'de deur'], ['geloven', 'geloof', 'in sprookjes'], ['verhuizen', 'verhuis', 'naar Willemstad'], ['wiegen', 'wieg', 'de pop'], ['zwaaien', 'zwaai', 'naar oma'], ['beloven', 'beloof', 'iets moois']];
 const KOMIX = [KOS[0], KOD[0], KOH[0], KOS[1], KOH[1], KOD[2], KOS[5], KOH[2], KOD[4], KOS[3], KOH[3], KOD[6]];
-const WIEN = ['Ik', 'Jij', 'Hij', 'Pip'], WIEM = ['Wij', 'Jullie', 'De kinderen'];
+const WIEN = ['Ik', 'Jij', 'Hij', 'Mek'], WIEM = ['Wij', 'Jullie', 'De kinderen'];
 const kos = (arr, from, n, pl) => Array.from({ length: n }, (_, i) => { const a = arr[(from + i) % arr.length]; return KO(a[0], a[1], a[2], (pl ? WIEM : WIEN)[(from + i) % (pl ? 3 : 4)]); });
 registerLes('taal/kofschip', {
   aanpak: {
@@ -772,7 +772,7 @@ registerLes('taal/kofschip', {
       check: [STQ('stoppen', 'stop'), STQ('lopen', 'loop'), STQ('zitten', 'zit')],
       extra: { film: [W('Werken min -en is werk.', ['werk', 'en'], { 0: 'stam', 1: 'let' }, {}), W('Spelen min -en is spel. Lange klank: speel.', ['speel', 'en'], { 0: 'stam', 1: 'let' }, {})], q: [STQ('werken', 'werk'), STQ('maken', 'maak'), STQ('eten', 'eet')] },
       zelf: [...mk(STQ, KST, 3, 6)],
-      pip: { vraag: 'Wat is de stam van maken?', opties: ['maak', 'mak', 'maakt'], goed: 0 },
+      mek: { vraag: 'Wat is de stam van maken?', opties: ['maak', 'mak', 'maakt'], goed: 0 },
       trucs: ['S17'], verbinding: 'kofschip-stam' },
     { id: 'kof-2', titel: "'t kofschip: -te of -de", doel: "Ik kies -te of -de met 't kofschip.",
       warm: mk(STQ, KST, 0, 2),
@@ -784,10 +784,10 @@ registerLes('taal/kofschip', {
         W("Check: lees de zin. Gisteren werkte ik hard.", ['Ik', 'werkte'], { 1: 'regel' }, {}, false, J('Zit de k in \'t kofschip?', ['ja', 'nee'], 0))
       ],
       samen: [S('Kofschip: zit de letter erin?', KLQ('k', true)), S('Uitgang: ja -te', KO(...KOS[0], 'Ik')), S('Uitgang: nee -de', KO(...KOD[0], 'Jij'))],
-      check: [KO(...KOS[1], 'Hij'), KO(...KOD[1], 'Pip'), KLQ('l', false)],
+      check: [KO(...KOS[1], 'Hij'), KO(...KOD[1], 'Mek'), KLQ('l', false)],
       extra: { film: [W("Werk: de k zit in 't kofschip. Werkte.", ['werk', 'te'], { 0: 'stam', 1: 'regel' }, {}), W("Woon: de n zit er niet in. Woonde.", ['woon', 'de'], { 0: 'stam', 1: 'regel' }, {})], q: [KLQ('p', true), KLQ('n', false), KO(...KOS[2], 'Ik')] },
       zelf: [KLQ('s', true), KLQ('d', false), ...kos(KOS, 3, 2, false), ...kos(KOD, 3, 2, false)],
-      pip: { vraag: "Welke letters zitten in 't kofschip?", opties: ['t, k, f, s, ch, p', 'a, e, i, o, u', 'b, d, g, l, m, n'], goed: 0 },
+      mek: { vraag: "Welke letters zitten in 't kofschip?", opties: ['t, k, f, s, ch, p', 'a, e, i, o, u', 'b, d, g, l, m, n'], goed: 0 },
       trucs: ['S17'] },
     { id: 'kof-3', titel: 'Meer mensen: -ten en -den', doel: 'Ik plak -n achter -te of -de.',
       warm: kos(KOS, 0, 1, false).concat(kos(KOD, 0, 1, false)),
@@ -796,13 +796,13 @@ registerLes('taal/kofschip', {
         W('Hele werkwoord, Kofschip, Uitgang: eerst hetzelfde.', ['werk', 'te'], { 0: 'stam', 1: 'regel' }, {}),
         W('Check: meer mensen? Plak -n erachter. Wij werkten.', ['Wij', 'werkten'], { 1: 'regel' }, {}),
         W('Ook bij -de: Wij speelden, jullie speelden.', ['Wij', 'speel', 'den'], { 1: 'stam', 2: 'regel' }, {}),
-        W('Pip speelde. De kinderen speelden. Zie je het verschil?', ['speel', 'de', 'n'], { 0: 'stam', 1: 'regel', 2: 'let' }, { 2: '+n' }, false, J('Wij … gisteren. (dansen)', ['dansten', 'danste'], 0))
+        W('Mek speelde. De kinderen speelden. Zie je het verschil?', ['speel', 'de', 'n'], { 0: 'stam', 1: 'regel', 2: 'let' }, { 2: '+n' }, false, J('Wij … gisteren. (dansen)', ['dansten', 'danste'], 0))
       ],
       samen: [S('Uitgang: ja -te, plus -n', KO(...KOS[7], 'Wij')), S('Uitgang: nee -de, plus -n', KO(...KOD[4], 'Jullie')), S('Check: meer mensen? -n', KO(...KOS[5], 'De kinderen'))],
       check: kos(KOMIX, 1, 3, true),
       extra: { film: [W('Ik werkte. Wij werkten. Plak een n erachter.', ['werk', 'te', 'n'], { 0: 'stam', 1: 'regel', 2: 'let' }, {}), W('Ik speelde. Wij speelden. Ook een n erachter.', ['speel', 'de', 'n'], { 0: 'stam', 1: 'regel', 2: 'let' }, {})], q: kos(KOS, 0, 3, true) },
       zelf: [...kos(KOS, 4, 3, true), ...kos(KOD, 4, 3, true)],
-      pip: { vraag: 'Wij … (werken). Wat past?', opties: ['werkten', 'werkte', 'werkden'], goed: 0 },
+      mek: { vraag: 'Wij … (werken). Wat past?', opties: ['werkten', 'werkte', 'werkden'], goed: 0 },
       trucs: ['S17'] },
     { id: 'kof-4', titel: 'Kijk naar het hele werkwoord', doel: 'Ik kijk naar reizen, leven en verven.',
       warm: kos(KOMIX, 5, 2, false),
@@ -813,11 +813,11 @@ registerLes('taal/kofschip', {
         W('Leven: de v zit er niet in. Leefde, met -de.', ['leef', 'de'], { 0: 'stam', 1: 'regel' }, { 1: '-de' }),
         W('Kijk altijd naar het hele werkwoord. Verven wordt verfde.', ['verf', 'de'], { 0: 'stam', 1: 'regel' }, {}, false, J('Reizen: staat de z in \'t kofschip?', ['nee, dus reisde', 'ja, dus reiste'], 0))
       ],
-      samen: [S('Hele werkwoord: reizen', KO(...KOH[0], 'Ik')), S('Hele werkwoord: leven', KO(...KOH[1], 'Pip')), S('Hele werkwoord: verven', KO(...KOH[2], 'Wij'))],
+      samen: [S('Hele werkwoord: reizen', KO(...KOH[0], 'Ik')), S('Hele werkwoord: leven', KO(...KOH[1], 'Mek')), S('Hele werkwoord: verven', KO(...KOH[2], 'Wij'))],
       check: [KO(...KOH[3], 'Hij'), KO(...KOH[4], 'De kinderen'), KO(...KOH[5], 'Ik')],
       extra: { film: [W('Reizen heeft een z. Dus reisde.', ['reis', 'de'], { 0: 'stam', 1: 'regel' }, {}), W('Geloven heeft een v. Dus geloofde.', ['geloof', 'de'], { 0: 'stam', 1: 'regel' }, {})], q: [KO(...KOH[0], 'Jij'), KO(...KOH[6], 'Hij'), KO(...KOH[7], 'Ik')] },
       zelf: mk((i, s, r) => KO(i, s, r, WIEN[Math.floor(Math.random() * 0)]), KOMIX, 0, 6),
-      pip: { vraag: 'Waarom schrijf je reisde en niet reiste?', opties: ['Reizen heeft een z, en die zit niet in \'t kofschip', 'Reisde klinkt mooier', 'Dat is toeval'], goed: 0 },
+      mek: { vraag: 'Waarom schrijf je reisde en niet reiste?', opties: ['Reizen heeft een z, en die zit niet in \'t kofschip', 'Reisde klinkt mooier', 'Dat is toeval'], goed: 0 },
       trucs: ['S17'] }
   ],
   proef: { n: 10, gen: ['taal/kofschip'], mix: ['taal/vorm'], items: [...kos(KOMIX, 0, 6, false), ...kos(KOMIX, 6, 2, true), STQ('maken', 'maak'), KLQ('f', true)] }
@@ -838,14 +838,14 @@ const VQ = (inf, stam, wie, soort, rest) => {
 };
 const VV = ['spelen:speel:buiten', 'lopen:loop:naar school', 'werken:werk:hard', 'fietsen:fiets:naar het strand', 'zingen:zing:een liedje', 'dansen:dans:op het feest', 'tekenen:teken:een draak', 'lezen:lees:een boek', 'wonen:woon:op Curaçao', 'bellen:bel:met oma', 'schrijven:schrijf:een brief', 'kijken:kijk:naar de vogels'].map(s => s.split(':'));
 const vq = (from, n, soort, wies) => Array.from({ length: n }, (_, i) => { const v = VV[(from + i) % VV.length]; return VQ(v[0], v[1], wies[(from + i) % wies.length], soort, v[2]); });
-const VIK = (f, n) => vq(f, n, 0, ['Ik']), VHIJ = (f, n) => vq(f, n, 1, ['Hij', 'Pip', 'Jij', 'Het meisje', 'Mila']), VWIJ = (f, n) => vq(f, n, 2, ['Wij', 'Jullie', 'De kinderen']), VINV = (f, n) => vq(f, n, 3, ['jij']);
+const VIK = (f, n) => vq(f, n, 0, ['Ik']), VHIJ = (f, n) => vq(f, n, 1, ['Hij', 'Mek', 'Jij', 'Het meisje', 'Mila']), VWIJ = (f, n) => vq(f, n, 2, ['Wij', 'Jullie', 'De kinderen']), VINV = (f, n) => vq(f, n, 3, ['jij']);
 const VALLES = [...VIK(0, 2), ...VHIJ(2, 2), ...VWIJ(4, 2), ...VINV(6, 2), ...VHIJ(8, 1), ...VWIJ(9, 1)];
 registerLes('taal/vorm', {
   aanpak: {
     naam: 'De Wie-aanpak',
     ezel: 'Wie – Stam – Uitgang – Schrijf – Check',
     stappen: ['Wie doet het? Zoek het onderwerp', 'Stam: haal -en weg', 'Uitgang: ik niets, hij + t', 'Schrijf: wij = hele werkwoord', 'Check: staat jij erachter? Geen t'],
-    voorbeeld: { som: 'Pip … (spelen)', regels: ['Wie doet het? Pip, één persoon', 'Stam: spelen → speel', 'Uitgang: hij + t', 'Schrijf: speelt', 'Check: jij erachter? Nee, dus met t ✓'] }
+    voorbeeld: { som: 'Mek … (spelen)', regels: ['Wie doet het? Mek, één persoon', 'Stam: spelen → speel', 'Uitgang: hij + t', 'Schrijf: speelt', 'Check: jij erachter? Nee, dus met t ✓'] }
   },
   lessen: [
     { id: 'vorm-1', titel: 'Ik: alleen de stam', doel: 'Ik schrijf bij ik alleen de stam.',
@@ -862,22 +862,22 @@ registerLes('taal/vorm', {
       check: VIK(3, 3),
       extra: { film: [Z('Ik speel. Niets erachter.', ['Ik', 'speel'], { 1: 'pv' }), Z('Ik werk. Niets erachter.', ['Ik', 'werk'], { 1: 'pv' })], q: VIK(6, 3) },
       zelf: [...VIK(0, 4), G('taal/vorm', 'medium'), G('taal/vorm', 'medium')],
-      pip: { vraag: 'Ik … (zingen). Wat past?', opties: ['zing', 'zingt', 'zingen'], goed: 0 },
+      mek: { vraag: 'Ik … (zingen). Wat past?', opties: ['zing', 'zingt', 'zingen'], goed: 0 },
       trucs: ['S18'] },
     { id: 'vorm-2', titel: 'Jij en hij: stam + t', doel: 'Ik schrijf bij hij stam + t.',
       warm: VIK(4, 2),
       film: [
-        Z('Wie doet het? Pip speelt buiten.', ['Pip', 'speelt', 'buiten'], { 1: 'pv' }),
+        Z('Wie doet het? Mek speelt buiten.', ['Mek', 'speelt', 'buiten'], { 1: 'pv' }),
         Z('Stam: speel. Uitgang: hij + t. Dus speelt.', ['speel', '+', 't'], { 0: 'pv' }),
         Z('Hij loopt, zij werkt, het meisje zingt.', ['Hij', 'loopt', 'zij', 'werkt'], { 1: 'pv', 3: 'pv' }),
         Z('Ook jij speelt. Jij en hij: stam + t.', ['Jij', 'speelt'], { 1: 'pv' }),
-        Z('Schrijf en Check: Hij speelt, met t.', ['Hij', 'speelt'], { 1: 'pv' }, J('Hoe schrijf je: Pip … (werken)?', ['werkt', 'werk'], 0))
+        Z('Schrijf en Check: Hij speelt, met t.', ['Hij', 'speelt'], { 1: 'pv' }, J('Hoe schrijf je: Mek … (werken)?', ['werkt', 'werk'], 0))
       ],
       samen: [S('Wie? Hij. Stam: loop', VHIJ(0, 1)[0]), S('Uitgang: hij + t', VHIJ(1, 1)[0]), S('Schrijf en Check', VHIJ(2, 1)[0])],
       check: VHIJ(3, 3),
-      extra: { film: [Z('Hij speelt. Stam + t.', ['Hij', 'speelt'], { 1: 'pv' }), Z('Pip werkt. Stam + t.', ['Pip', 'werkt'], { 1: 'pv' })], q: VHIJ(6, 3) },
+      extra: { film: [Z('Hij speelt. Stam + t.', ['Hij', 'speelt'], { 1: 'pv' }), Z('Mek werkt. Stam + t.', ['Mek', 'werkt'], { 1: 'pv' })], q: VHIJ(6, 3) },
       zelf: [...VHIJ(0, 3), ...VIK(5, 1), G('taal/vorm', 'medium'), G('taal/vorm', 'medium')],
-      pip: { vraag: 'Pip … (dansen). Wat past?', opties: ['danst', 'dans', 'dansen'], goed: 0 },
+      mek: { vraag: 'Mek … (dansen). Wat past?', opties: ['danst', 'dans', 'dansen'], goed: 0 },
       trucs: ['S18'] },
     { id: 'vorm-3', titel: 'Wij, jullie, zij: het hele werkwoord', doel: 'Ik schrijf bij wij het hele werkwoord.',
       warm: [...VIK(7, 1), ...VHIJ(7, 1)],
@@ -892,7 +892,7 @@ registerLes('taal/vorm', {
       check: VWIJ(3, 3),
       extra: { film: [Z('Wij spelen. Het hele werkwoord.', ['Wij', 'spelen'], { 1: 'pv' }), Z('Jullie werken. Het hele werkwoord.', ['Jullie', 'werken'], { 1: 'pv' })], q: VWIJ(6, 3) },
       zelf: [...VWIJ(0, 3), ...VHIJ(4, 1), ...VIK(8, 1), G('taal/vorm', 'medium')],
-      pip: { vraag: 'Jullie … (lezen). Wat past?', opties: ['lezen', 'leest', 'lees'], goed: 0 },
+      mek: { vraag: 'Jullie … (lezen). Wat past?', opties: ['lezen', 'leest', 'lees'], goed: 0 },
       trucs: ['S18'] },
     { id: 'vorm-4', titel: 'Staat jij erachter? Geen t', doel: 'Ik laat de t weg als jij erachter staat.',
       warm: [...VHIJ(0, 1), ...VWIJ(0, 1)],
@@ -907,7 +907,7 @@ registerLes('taal/vorm', {
       check: [...VINV(2, 2), VHIJ(5, 1)[0]],
       extra: { film: [Z('Speel jij mee? Jij erachter, geen t.', ['Speel', 'jij', 'mee'], { 0: 'pv' }), Z('Jij speelt mee. Jij ervoor, wel een t.', ['Jij', 'speelt', 'mee'], { 1: 'pv' })], q: VINV(5, 3) },
       zelf: [...VINV(0, 3), ...VALLES.slice(2, 5)],
-      pip: { vraag: 'Staat jij achter het werkwoord. Wat schrijf je?', opties: ['Loop jij?', 'Loopt jij?'], goed: 0 },
+      mek: { vraag: 'Staat jij achter het werkwoord. Wat schrijf je?', opties: ['Loop jij?', 'Loopt jij?'], goed: 0 },
       trucs: ['S18', 'L05'] }
   ],
   proef: { n: 10, gen: ['taal/vorm'], mix: ['taal/dt'], items: [...VALLES.slice(0, 8)] }
@@ -949,7 +949,7 @@ registerLes('taal/dehet', {
       check: mk(DH, DH_VK, 3, 3),
       extra: { film: [W('Een -je woord is altijd het.', ['kat', 'je'], { 0: 'stam', 1: 'regel' }, {}), W('Het katje, het hondje, het tasje.', ['hond', 'je'], { 0: 'stam', 1: 'regel' }, {})], q: mk(DH, DH_VK, 0, 3) },
       zelf: [...mk(DH, DH_VK, 5, 4), DH(...DH_DE[10]), DH(...DH_WEET[8])],
-      pip: { vraag: 'Welk lidwoord hoort bij een verkleinwoord?', opties: ['het', 'de'], goed: 0 },
+      mek: { vraag: 'Welk lidwoord hoort bij een verkleinwoord?', opties: ['het', 'de'], goed: 0 },
       trucs: ['L07'] },
     { id: 'dehet-2', titel: 'Eind -heid, -ing, -erij: de', doel: 'Ik zeg de bij -heid, -ing en -erij.',
       warm: mk(DH, DH_VK, 8, 2),
@@ -964,7 +964,7 @@ registerLes('taal/dehet', {
       check: [DH(...DH_DE[2]), DH(...DH_DE[5]), DH(...DH_DE[8])],
       extra: { film: [W('-heid, -erij: altijd de. -ing: bijna altijd.', ['heid', 'ing', 'erij'], { 0: 'regel', 1: 'regel', 2: 'regel' }, {}), W('De waarheid, de oefening, de slagerij.', ['waar', 'heid'], { 0: 'stam', 1: 'regel' }, {})], q: [DH(...DH_DE[1]), DH(...DH_DE[4]), DH(...DH_DE[7])] },
       zelf: [...mk(DH, DH_DE, 5, 4), DH(...DH_VK[4]), DH(...DH_VK[6])],
-      pip: { vraag: 'Welk eind hoort bij de?', opties: ['-heid en -erij', '-je', 'geen enkel'], goed: 0 },
+      mek: { vraag: 'Welk eind hoort bij de?', opties: ['-heid en -erij', '-je', 'geen enkel'], goed: 0 },
       trucs: ['L07'] },
     { id: 'dehet-3', titel: 'Talen, kleuren en materialen: het', doel: 'Ik zeg het bij taal, kleur en materiaal.',
       warm: [DH(...DH_VK[5]), DH(...DH_DE[1])],
@@ -979,7 +979,7 @@ registerLes('taal/dehet', {
       check: [DH(...DH_HET[2]), DH(...DH_HET[9]), DH(...DH_HET[5])],
       extra: { film: [W('Het Engels. Het blauw. Het hout.', ['blauw'], { 0: 'regel' }, {}), W('Taal, kleur, stof: bijna altijd het.', ['taal', 'kleur', 'materiaal'], { 0: 'regel', 1: 'regel', 2: 'regel' }, {})], q: [DH(...DH_HET[1]), DH(...DH_HET[3]), DH(...DH_HET[10])] },
       zelf: mk(DH, DH_MIX, 0, 6),
-      pip: { vraag: 'Welk lidwoord hoort bij hout?', opties: ['het', 'de'], goed: 0 },
+      mek: { vraag: 'Welk lidwoord hoort bij hout?', opties: ['het', 'de'], goed: 0 },
       trucs: ['L07'] }
   ],
   proef: { n: 10, gen: ['taal/dehet'], mix: ['taal/meervoud', 'taal/woordsoort'], items: [...mk(DH, DH_MIX, 0, 8)] }

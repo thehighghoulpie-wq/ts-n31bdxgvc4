@@ -77,7 +77,7 @@ registerKind('gesprek', {
 });
 const NL_TURNS = [
   ['Hallo! Hoe heet jij?', 'Ik heet Sam.', ['Ik ben tien jaar.', 'Het regent.']], ['Hoe gaat het met je?', 'Goed, dank je!', ['Op de fiets.', 'Dertig.']], ['Wil je een ijsje?', 'Ja, graag!', ['Het is blauw.', 'Tot morgen!']],
-  ['Dag! Tot morgen!', 'Tot morgen!', ['Goedemorgen, hoe heet je?', 'Ik heb een hond.']], ['Mag ik het boek lenen?', 'Ja hoor, alsjeblieft.', ['Nee, het regent.', 'Om half vier.']], ['Hoe laat is het?', 'Het is vier uur.', ['Ik heet Pip.', 'Ja, graag!']],
+  ['Dag! Tot morgen!', 'Tot morgen!', ['Goedemorgen, hoe heet je?', 'Ik heb een hond.']], ['Mag ik het boek lenen?', 'Ja hoor, alsjeblieft.', ['Nee, het regent.', 'Om half vier.']], ['Hoe laat is het?', 'Het is vier uur.', ['Ik heet Mek.', 'Ja, graag!']],
   ['Waar woon je?', 'Ik woon op Curaçao.', ['Ik ben blij.', 'Om acht uur.']], ['Wat leuk je te zien!', 'Ik vind het ook leuk!', ['Het is groen.', 'Twee en twee.']]
 ];
 function genGesprek(diff, pap) {
@@ -107,18 +107,18 @@ registerKind('spreek', {
   guess: () => ({ rec: !!S.ext.rec }), empty: g => !g.rec, check: (q, g) => !!g.rec, answerText: () => '✔', givenText: (q, g) => g.rec ? '✔' : '–', mark(q, g) { mtMark(!!g.rec); }
 });
 function genSpreek(diff) {
-  const phr = [['Goedemorgen', '🌅'], ['Dank je wel', '🙏'], ['Tot morgen', '👋'], ['Ik heet Pip', '🐲'], ['Het is mooi weer', '☀️'], ['Mag ik een ijsje?', '🍦']];
+  const phr = [['Goedemorgen', '🌅'], ['Dank je wel', '🙏'], ['Tot morgen', '👋'], ['Ik heet Mek', '🐐'], ['Het is mooi weer', '☀️'], ['Mag ik een ijsje?', '🍦']];
   const pool = diff === 'easy' ? DICT.filter(x => x[0].length <= 5).map(x => [x[0], x[1]]) : diff === 'medium' ? DICT.map(x => [x[0], x[1]]) : phr, [w, e] = kies(pool);
   return { kind: 'spreek', text: 'Luister naar het woord en zeg het zelf hardop.', sp: { word: w, emoji: e }, key: 'sp' + w, sol: { rec: true }, bad: { rec: false }, say: w, hint: 'Zeg het langzaam, stukje voor stukje.', explain: `Goed gedaan! Je zei: <b>${w}</b>.` };
 }
 
 /* ---------- werkwoordsvormen, luister-en-kies, typ in het Papiamentu ---------- */
 const VORM_VERBS = [['spelen', 'speel'], ['lopen', 'loop'], ['werken', 'werk'], ['fietsen', 'fiets'], ['zingen', 'zing'], ['dansen', 'dans'], ['tekenen', 'teken'], ['lezen', 'lees'], ['wonen', 'woon'], ['bellen', 'bel']];
-const SUBJ = [['Ik', 0, 'stam'], ['Jij', 1, 'stam+t'], ['Hij', 1, 'stam+t'], ['Pip', 1, 'stam+t'], ['Wij', 2, 'inf'], ['Jullie', 2, 'inf'], ['De kinderen', 2, 'inf']];
+const SUBJ = [['Ik', 0, 'stam'], ['Jij', 1, 'stam+t'], ['Hij', 1, 'stam+t'], ['Mek', 1, 'stam+t'], ['Wij', 2, 'inf'], ['Jullie', 2, 'inf'], ['De kinderen', 2, 'inf']];
 function genVorm(diff) {
-  const [inf, stam] = kies(VORM_VERBS), [wie, k] = kies(diff === 'easy' ? SUBJ.filter(s => s[1] !== 1 || s[0] === 'Pip') : SUBJ), good = k === 0 ? stam : k === 1 ? stam + 't' : inf;
+  const [inf, stam] = kies(VORM_VERBS), [wie, k] = kies(diff === 'easy' ? SUBJ.filter(s => s[1] !== 1 || s[0] === 'Mek') : SUBJ), good = k === 0 ? stam : k === 1 ? stam + 't' : inf;
   const wrong = [stam, stam + 't', inf].filter(x => x !== good);
-  return Object.assign(mkChoice(good, wrong, 3), { text: `${wie} <span class="gap">…</span> elke dag. <small>(${inf})</small>`, key: 'vorm' + wie + inf, hint: 'Bij ik pak je de stam. Bij jij, hij en Pip komt er een t achter. Bij wij, jullie en zij pak je het hele werkwoord.', explain: `${wie} ${good}: ${k === 0 ? 'ik + stam' : k === 1 ? 'jij/hij + stam + t' : 'meer mensen + hele werkwoord'}.` });
+  return Object.assign(mkChoice(good, wrong, 3), { text: `${wie} <span class="gap">…</span> elke dag. <small>(${inf})</small>`, key: 'vorm' + wie + inf, hint: 'Bij ik pak je de stam. Bij jij, hij en Mek komt er een t achter. Bij wij, jullie en zij pak je het hele werkwoord.', explain: `${wie} ${good}: ${k === 0 ? 'ik + stam' : k === 1 ? 'jij/hij + stam + t' : 'meer mensen + hele werkwoord'}.` });
 }
 function genLuister(diff) {
   const pool = shuffle(DICT).slice(0, 4), [w, e] = pool[0];
@@ -136,7 +136,7 @@ function genParenPap(diff) {
 
 /* ---------- meer leesboekjes, per niveau ---------- */
 [
-  { id: 'regen', lvl: 1, title: 'Regen op het eiland', ico: '🌧️', pages: ['Het regent op Curaçao.', 'Wela doet de ramen dicht.', 'De kat zit onder de tafel.', 'Daarna komt de zon weer.'], qs: [['Waar regent het?', 'op Curaçao', ['in het bos', 'op school']], ['Wie doet de ramen dicht?', 'Wela', ['Pip', 'de kat']], ['Waar zit de kat?', 'onder de tafel', ['op de stoel', 'in de tuin']], ['Wat komt er daarna?', 'de zon', ['de maan', 'de wind']]] },
+  { id: 'regen', lvl: 1, title: 'Regen op het eiland', ico: '🌧️', pages: ['Het regent op Curaçao.', 'Wela doet de ramen dicht.', 'De kat zit onder de tafel.', 'Daarna komt de zon weer.'], qs: [['Waar regent het?', 'op Curaçao', ['in het bos', 'op school']], ['Wie doet de ramen dicht?', 'Wela', ['Mek', 'de kat']], ['Waar zit de kat?', 'onder de tafel', ['op de stoel', 'in de tuin']], ['Wat komt er daarna?', 'de zon', ['de maan', 'de wind']]] },
   { id: 'markt', lvl: 2, title: 'De drijvende markt', ico: '🛶', pages: ['In Willemstad ligt een drijvende markt.', 'De boten komen uit een ander land.', 'Op de boten liggen fruit en groente.', 'Mila koopt twee mango’s en een meloen.', 'Ze betaalt en zegt: “Dank u wel!”'], qs: [['Waar ligt de drijvende markt?', 'in Willemstad', ['in het bos', 'op de maan']], ['Wat ligt er op de boten?', 'fruit en groente', ['boeken', 'schoenen']], ['Wat koopt Mila?', 'twee mango’s en een meloen', ['een fiets', 'een ijsje']], ['Wat zegt Mila?', '“Dank u wel!”', ['“Tot morgen!”', '“Goedemorgen!”']]] },
   { id: 'brug', lvl: 2, title: 'De brug die draait', ico: '🌉', pages: ['De Emmabrug ligt over het water in Willemstad.', 'De brug staat op drijvende boten.', 'Komt er een groot schip? Dan draait de brug open.', 'De mensen wachten tot het schip voorbij is.', 'Dan draait de brug weer dicht.'], qs: [['Waar ligt de Emmabrug?', 'in Willemstad', ['in Nederland', 'in het bos']], ['Waarop staat de brug?', 'op drijvende boten', ['op palen van steen', 'op wielen']], ['Wanneer draait de brug open?', 'als er een groot schip komt', ['als het regent', 'als het donker is']], ['Wat doen de mensen?', 'ze wachten', ['ze zwemmen', 'ze slapen']]] },
   { id: 'flamingo', lvl: 2, title: 'Roze vogels', ico: '🦩', pages: ['Op Curaçao wonen flamingo’s.', 'Ze staan graag in ondiep, zout water.', 'Hun veren zijn roze door hun eten.', 'Ze staan vaak op één poot.', 'Als ze schrikken, vliegen ze weg.'], qs: [['Welke vogels wonen op Curaçao?', 'flamingo’s', ['pinguïns', 'uilen']], ['Waar staan ze graag?', 'in ondiep, zout water', ['in de bomen', 'op het dak']], ['Waardoor zijn ze roze?', 'door hun eten', ['door de zon alleen', 'door verf']], ['Wat doen ze als ze schrikken?', 'ze vliegen weg', ['ze zingen', 'ze slapen']]] },
@@ -172,14 +172,14 @@ if (typeof onMapShown === 'function') {
     _om(el);
     const anchor = $('.hero-row', el); if (!anchor || $('.wotd', el)) return;
     const d = new Date(), idx = (d.getFullYear() * 400 + d.getMonth() * 31 + d.getDate()) % PAPW.length, [p, n, e] = PAPW[idx];
-    const host = $('.gcards', el) || (anchor.insertAdjacentHTML('afterend', '<div class="gcards"></div>'), $('.gcards', el));
+    const wo = $('#wvonder', el), host = wo ? (wo.insertAdjacentHTML('beforebegin', '<div class="gcards"></div>'), wo.previousElementSibling) : $('.gcards', el) || (anchor.insertAdjacentHTML('afterend', '<div class="gcards"></div>'), $('.gcards', el));
     host.insertAdjacentHTML('afterbegin', `<div class="gcard wotd"><span class="wotd-e">${e || '📚'}</span><span><small>${tri(['Woord van de dag', 'Palabra di dia', 'Word of the day'])}</small><br><b class="pap">${p}</b> = ${n}</span>${typeof VOICE_KEYS !== 'undefined' && VOICE_KEYS.has(p) ? `<button class="btn small" id="wotdplay">🔊</button>` : ''}</div>`);
     const b = $('#wotdplay', el); if (b) b.onclick = () => voicePlay(p);
   };
 }
 
 /* ---------- wizard-rangen ---------- */
-const RANKS = [['Leerling', 0], ['Spreukenleerling', 10], ['Sterrenspeurder', 30], ['Woordtovenaar', 60], ['Getallentovenaar', 100], ['Eilandontdekker', 150], ['Spreukenmeester', 220], ['Sterrenbewaarder', 300], ['Toverkok', 400], ['Wijze Uil', 520], ['Eilandheld', 660], ['Grootmeester', 820], ['Sterrenwacht', 1000], ['Sterrenmeester', 1250]];
+const RANKS = [['Leerling', 0], ['Spreukenleerling', 10], ['Sterrenspeurder', 30], ['Woordtovenaar', 60], ['Getallentovenaar', 100], ['Eilandontdekker', 150], ['Spreukenmeester', 220], ['Sterrenbewaarder', 300], ['Toverkok', 400], ['Wijze Tovenaar', 520], ['Eilandheld', 660], ['Grootmeester', 820], ['Sterrenwacht', 1000], ['Sterrenmeester', 1250]];
 const rankOf = n => { let i = 0; RANKS.forEach((r, k) => { if (n >= r[1]) i = k; }); return i; };
 if (typeof openProgress === 'function') {
   const _op = openProgress;
@@ -187,7 +187,7 @@ if (typeof openProgress === 'function') {
     _op();
     const w = $('#progress .wrap'), n = D.starsTotal || 0, i = rankOf(n), nxt = RANKS[i + 1];
     if (!w) return;
-    w.insertAdjacentHTML('afterbegin', `<div class="rankcard card"><div class="rk-ico">${['🌱', '📘', '🔭', '✨', '🔢', '🧭', '📜', '⭐', '🍳', '🦉', '🏝️', '🎓', '🌟', '👑'][i]}</div><div><small>${tri(['Jouw rang', 'Bo rango', 'Your rank'])}</small><b>${RANKS[i][0]}</b>${nxt ? `<div class="rk-bar"><i style="width:${Math.round((n - RANKS[i][1]) / (nxt[1] - RANKS[i][1]) * 100)}%"></i></div><small>${tri(['nog', 'ainda', 'still'])} ${nxt[1] - n} ⭐ ${tri(['tot', 'te', 'to'])} ${nxt[0]}</small>` : `<small>${tri(['Hoogste rang bereikt!', 'Rango mas haltu!', 'Highest rank reached!'])}</small>`}</div></div>`);
+    w.insertAdjacentHTML('afterbegin', `<div class="rankcard card"><div class="rk-ico">${['🌱', '📘', '🔭', '✨', '🔢', '🧭', '📜', '⭐', '🍳', '🧙', '🏝️', '🎓', '🌟', '👑'][i]}</div><div><small>${tri(['Jouw rang', 'Bo rango', 'Your rank'])}</small><b>${RANKS[i][0]}</b>${nxt ? `<div class="rk-bar"><i style="width:${Math.round((n - RANKS[i][1]) / (nxt[1] - RANKS[i][1]) * 100)}%"></i></div><small>${tri(['nog', 'ainda', 'still'])} ${nxt[1] - n} ⭐ ${tri(['tot', 'te', 'to'])} ${nxt[0]}</small>` : `<small>${tri(['Hoogste rang bereikt!', 'Rango mas haltu!', 'Highest rank reached!'])}</small>`}</div></div>`);
   };
 }
 MOTOREN.push('woordbank', 'letters', 'gesprek', 'spreek');

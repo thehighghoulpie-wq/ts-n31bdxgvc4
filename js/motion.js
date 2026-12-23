@@ -44,7 +44,7 @@ function stagger(els, name = 'inUp', gap = 45, start = 0, max = 14) {
 
 /* ---------- knoppen voelen zacht en veerkrachtig ----------
    Indrukken = even kleiner; loslaten = met een veertje terug. */
-const PRESSABLE = '.btn, .choice, .place, .key, .chip, .tab, .iconbtn, .sw, .hs, .ow, .tw, .ansbox, .pipbox, .actor';
+const PRESSABLE = '.btn, .choice, .place, .key, .chip, .tab, .iconbtn, .sw, .hs, .ow, .tw, .ansbox, .mekbox, .actor';
 let pressed = null;
 document.addEventListener('pointerdown', e => {
   const el = e.target.closest && e.target.closest(PRESSABLE);
@@ -59,9 +59,9 @@ const letGo = () => {
 };
 ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => document.addEventListener(ev, letGo, { passive: true }));
 
-/* ---------- Pip reageert ---------- */
-function pipReact(box, mood, how) {
+/* ---------- Mek reageert ---------- */
+function mekReact(box, mood, how) {
   if (!box) return;
-  box.innerHTML = pipSVG(mood);
+  box.innerHTML = mekSVG(mood);
   move(box.firstElementChild, how || (mood === 'lach' ? 'hop' : mood === 'oeps' ? 'think' : 'pop'));
 }

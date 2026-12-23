@@ -57,7 +57,7 @@
           q: [G(PM, 'easy'), G(PM, 'easy'), K(30, '+', 40)]
         },
         zelf: [G(PM, 'easy'), K(3200, '+', 500, { hint: 'Kleine som: 32 + 5.', explain: '32 + 5 = 37, dus 3200 + 500 = 3700.' }), G(PM, 'medium'), K(8000, '−', 3000, { hint: 'Kleine som: 8 − 3, dan duizendtallen.', explain: '8 − 3 = 5, dus 8000 − 3000 = 5000.' }), G(PM, 'medium'), G(PM, 'medium')],
-        pip: { vraag: 'Hoe gebruik je 42 + 3 voor 4200 + 300?', opties: ['42 + 3 = 45, dus 4500', 'Ik zet gewoon een nul erbij', 'Ik tel alle cijfers op'], goed: 0 },
+        mek: { vraag: 'Hoe gebruik je 42 + 3 voor 4200 + 300?', opties: ['42 + 3 = 45, dus 4500', 'Ik zet gewoon een nul erbij', 'Ik tel alle cijfers op'], goed: 0 },
         trucs: ['G06', 'G07'], verbinding: 'analogie-nullen' },
 
       { id: 'plusmin-2', titel: 'Aanvullen tot 100 en 1000', doel: 'Ik vul aan tot een rond getal.',
@@ -88,7 +88,7 @@
           q: [G(PM, 'easy'), K(100, '−', 90), K(100, '−', 75)]
         },
         zelf: [G(PM, 'easy'), K(100, '−', 46, { hint: 'Reken slim, spring: 46 → 50 → 100.', explain: '4 + 50 = 54. Check met de omgekeerde som: 46 + 54 = 100.' }), G(PM, 'medium'), K(1000, '−', 760, { hint: 'Reken slim, spring: 760 → 800 → 1000.', explain: '40 + 200 = 240. Check met de omgekeerde som: 760 + 240 = 1000.' }), G(PM, 'medium'), G(PM, 'medium')],
-        pip: { vraag: 'Hoe reken je 1000 − 678 het snelst?', opties: ['Aanvullen: 678 → 700 → 1000', 'Alles onder elkaar met lenen', 'Eerst 1000 − 600 en dan 8 erbij'], goed: 0 },
+        mek: { vraag: 'Hoe reken je 1000 − 678 het snelst?', opties: ['Aanvullen: 678 → 700 → 1000', 'Alles onder elkaar met lenen', 'Eerst 1000 − 600 en dan 8 erbij'], goed: 0 },
         trucs: ['G08', 'G11', 'G12', 'G13'] },
 
       { id: 'plusmin-3', titel: 'Rijgen: springen in stukjes', doel: 'Ik reken slim bij plus en min.',
@@ -121,7 +121,7 @@
           q: [G(PM, 'easy'), G(PM, 'easy'), K(35, '+', 24)]
         },
         zelf: [G(PM, 'medium'), G(PM, 'medium'), K(809, '−', 365, { hint: 'Reken slim, spring: 809 − 300, −60, −5.', explain: '809 − 300 = 509, −60 = 449, −5 = 444.' }), G(PM, 'medium'), G(PM, 'hard'), G(PM, 'medium')],
-        pip: { vraag: 'Hoe spring je bij 346 + 125?', opties: ['Eerst +100, dan +20, dan +5', 'Alles tegelijk in één sprong', 'Eerst +5, dan raden'], goed: 0 },
+        mek: { vraag: 'Hoe spring je bij 346 + 125?', opties: ['Eerst +100, dan +20, dan +5', 'Alles tegelijk in één sprong', 'Eerst +5, dan raden'], goed: 0 },
         trucs: ['G02', 'G03', 'G22'] },
 
       { id: 'plusmin-4', titel: 'Compenseren: bijna een rond getal', doel: 'Ik tel een rond getal en pas het aan.',
@@ -154,7 +154,7 @@
           q: [G(PM, 'easy'), G(PM, 'easy'), K(35, '+', 9)]
         },
         zelf: [G(PM, 'medium'), K(305, '+', 298, { hint: 'Compenseren: 298 is 300 min 2.', explain: '305 + 300 = 605, dan 2 eraf: 603.' }), G(PM, 'medium'), K(512, '−', 199, { hint: 'Compenseren: 199 is 200 min 1.', explain: '512 − 200 = 312, dan 1 terug: 313.' }), G(PM, 'medium'), G(PM, 'hard')],
-        pip: { vraag: 'Hoe reken je 83 − 29 handig?', opties: ['83 − 30, dan 1 erbij', '83 − 30, dan 1 eraf', '83 − 20 en dan 3 erbij'], goed: 0 },
+        mek: { vraag: 'Hoe reken je 83 − 29 handig?', opties: ['83 − 30, dan 1 erbij', '83 − 30, dan 1 eraf', '83 − 20 en dan 3 erbij'], goed: 0 },
         trucs: ['G04', 'G05', 'G29'] },
 
       { id: 'plusmin-5', titel: 'Verschil: de afstand tussen twee getallen', doel: 'Ik bepaal een verschil door aan te vullen.',
@@ -185,7 +185,7 @@
           q: [G(PM, 'easy'), G(PM, 'easy'), K(20, '−', 17)]
         },
         zelf: [G(PM, 'medium'), G(PM, 'medium'), K(2001, '−', 1995, { hint: 'Dichtbij: tel het stukje ertussen.', explain: '5 + 1 = 6. Check met de omgekeerde som: 1995 + 6 = 2001.' }), G(PM, 'medium'), N('Op de markt kost een zak mango’s € 72. Vorige week was het € 69. Hoeveel duurder is het nu?', 3, { prefix: '€', hint: 'Verschil bepalen: tel van 69 naar 72.', explain: '1 + 2 = 3. Check met de omgekeerde som: 69 + 3 = 72.' }), G(PM, 'hard')],
-        pip: { vraag: 'Hoe vind je het verschil tussen 3998 en 4003?', opties: ['Tel het stukje ertussen: 5', 'Cijferen met lenen over drie nullen', 'Ze bij elkaar optellen'], goed: 0 },
+        mek: { vraag: 'Hoe vind je het verschil tussen 3998 en 4003?', opties: ['Tel het stukje ertussen: 5', 'Cijferen met lenen over drie nullen', 'Ze bij elkaar optellen'], goed: 0 },
         trucs: ['G09', 'G10'], verbinding: 'verschil-afstand' },
 
       { id: 'plusmin-6', titel: 'Schatten en controleren', doel: 'Ik controleer mijn antwoord met schatten en omkeren.',
@@ -217,7 +217,7 @@
           q: [G(PM, 'easy'), G(PM, 'easy'), K(8, '−', 3)]
         },
         zelf: [G(PM, 'medium'), G(PM, 'medium'), C('Schat: 6 + 98 is ongeveer…', ['100', '10', '1000'], 0, { hint: 'Schat het antwoord: 98 is bijna 100.', explain: '98 ≈ 100, dus 6 + 98 is ongeveer 100. Echt: 104.' }), G(PM, 'medium'), G(PM, 'hard'), N('Noa rekent 1250 − 398 = 852. Check met de omgekeerde som: 852 + 398 =', 1250, { hint: 'Reken 852 + 398 uit.', explain: '852 + 398 = 1250. Het klopt!' })],
-        pip: { vraag: 'Hoe check je 83 − 29 = 54?', opties: ['54 + 29 = 83', '83 + 29 = 54', '54 − 29 = 83'], goed: 0 },
+        mek: { vraag: 'Hoe check je 83 − 29 = 54?', opties: ['54 + 29 = 83', '83 + 29 = 54', '54 − 29 = 83'], goed: 0 },
         trucs: ['G19', 'G21', 'G16', 'G17'], verbinding: 'plus-min-omkeren' },
 
       { id: 'plusmin-7', titel: 'Cijferen: onder elkaar, met uitleg', doel: 'Ik cijfer netjes en weet waarom.',
@@ -249,7 +249,7 @@
           q: [G(PM, 'easy'), G(PM, 'easy'), K(36, '+', 27)]
         },
         zelf: [G(PM, 'medium'), G(PM, 'medium'), G(PM, 'medium'), K(7013, '−', 4258, { hint: 'Leen 10 van links. Check met de omgekeerde som: plus 4258.', explain: '7013 − 4258 = 2755. Check met de omgekeerde som: 2755 + 4258 = 7013.' }), G(PM, 'hard'), G(PM, 'hard')],
-        pip: { vraag: 'Wat doe je bij 8 + 9 = 17 in de eenhedenkolom?', opties: ['Schrijf 7, onthoud 1', 'Schrijf 17 op', 'Schrijf 1, onthoud 7'], goed: 0 },
+        mek: { vraag: 'Wat doe je bij 8 + 9 = 17 in de eenhedenkolom?', opties: ['Schrijf 7, onthoud 1', 'Schrijf 17 op', 'Schrijf 1, onthoud 7'], goed: 0 },
         trucs: ['G30', 'G21', 'G16'], verbinding: 'schatten-controleren' },
 
       { id: 'plusmin-8', titel: 'Kassabon en wisselgeld', doel: 'Ik reken met prijzen en wisselgeld.',
@@ -280,7 +280,7 @@
           q: [G(PM, 'easy'), G(PM, 'easy'), N('Een appel kost € 2. Je betaalt € 5. Hoeveel wisselgeld?', 3, { prefix: '€', hint: 'Reken slim, spring: 2 → 5.', explain: '5 − 2 = € 3.' })]
         },
         zelf: [G(PM, 'medium'), N('Een pannenkoek kost € 3,60. Je betaalt € 5. Hoeveel wisselgeld?', 1.4, { prefix: '€', hint: 'Reken slim, spring: 3,60 → 4 → 5.', explain: '0,40 + 1 = € 1,40.' }), G(PM, 'medium'), N('Brood kost € 2,75 en kaas € 4,25. Hoeveel samen?', 7, { prefix: '€', hint: '0,75 + 0,25 = 1. Dan 2 + 4.', explain: '2,75 + 4,25 = € 7,00.' }), G(PM, 'medium'), G(PM, 'hard')],
-        pip: { vraag: 'Hoe reken je wisselgeld uit?', opties: ['Tel op vanaf de prijs', 'Tel de prijs en het bedrag bij elkaar op', 'Vermenigvuldig de prijs'], goed: 0 },
+        mek: { vraag: 'Hoe reken je wisselgeld uit?', opties: ['Tel op vanaf de prijs', 'Tel de prijs en het bedrag bij elkaar op', 'Vermenigvuldig de prijs'], goed: 0 },
         trucs: ['M18', 'G29', 'G22'], verbinding: 'wisselgeld-aanvullen' }
     ],
     proef: { n: 10, gen: ['rekenen/plusmin'], mix: ['rekenen/geld', 'rekenen/verhaal'], items: [
@@ -334,7 +334,7 @@
           q: [G(GR, 'easy'), G(GR, 'easy'), N('In 345: welk cijfer staat op de tientallen?', 4, { hint: 'Lees in groepjes van drie: 3 | 4 | 5.', explain: 'De 4 staat op de tientallen.' })]
         },
         zelf: [G(GR, 'easy'), G(GR, 'easy'), G(GR, 'medium'), N('50.000 + 6.000 + 70 + 8 =', 56078, { hint: 'Op de honderdtallen staat een 0.', explain: '50.000 + 6.000 = 56.000, + 70 + 8 = 56.078.' }), G(GR, 'medium'), G(GR, 'medium')],
-        pip: { vraag: 'Hoeveel is de 3 waard in 48.305?', opties: ['300', '3', '3.000'], goed: 0 },
+        mek: { vraag: 'Hoeveel is de 3 waard in 48.305?', opties: ['300', '3', '3.000'], goed: 0 },
         trucs: ['G24'] },
 
       { id: 'groot-2', titel: 'Springen met tienen, honderden en duizenden', doel: 'Ik spring met 10, 100 en 1.000.',
@@ -364,7 +364,7 @@
           q: [G(GR, 'easy'), G(GR, 'easy'), K(340, '+', 100)]
         },
         zelf: [G(GR, 'easy'), G(GR, 'medium'), K(7650, '+', 1000), G(GR, 'medium'), K(30000, '−', 1), G(GR, 'medium')],
-        pip: { vraag: 'Wat verandert er bij 4.870 + 100?', opties: ['Het honderdtal: 4.970', 'Het tiental: 4.880', 'Alle cijfers'], goed: 0 },
+        mek: { vraag: 'Wat verandert er bij 4.870 + 100?', opties: ['Het honderdtal: 4.970', 'Het tiental: 4.880', 'Alle cijfers'], goed: 0 },
         trucs: ['G25', 'G24'] },
 
       { id: 'groot-3', titel: 'Vergelijken en ordenen', doel: 'Ik vergelijk en orden grote getallen.',
@@ -393,7 +393,7 @@
           q: [G(GR, 'easy'), G(GR, 'easy'), C('Welk getal is groter?', ['73', '37'], 0, { hint: 'Kijk eerst naar de tientallen.', explain: '73 heeft 7 tientallen, 37 maar 3.' })]
         },
         zelf: [G(GR, 'medium'), G(GR, 'medium'), C('Welk getal is het grootst?', ['100.000', '99.999', '90.000'], 0, { hint: 'Meer cijfers is groter.', explain: '100.000 heeft zes cijfers.' }), G(GR, 'hard'), G(GR, 'hard'), G(GR, 'medium')],
-        pip: { vraag: 'Hoe vergelijk je 4.809 en 4.890?', opties: ['Van links naar rechts, stop bij het eerste verschil', 'Van rechts naar links', 'Alleen naar de laatste cijfers kijken'], goed: 0 },
+        mek: { vraag: 'Hoe vergelijk je 4.809 en 4.890?', opties: ['Van links naar rechts, stop bij het eerste verschil', 'Van rechts naar links', 'Alleen naar de laatste cijfers kijken'], goed: 0 },
         trucs: ['G27', 'G26'] },
 
       { id: 'groot-4', titel: 'Afronden', doel: 'Ik rond getallen af op tientallen, honderden, duizenden.',
@@ -424,7 +424,7 @@
           q: [G(GR, 'easy'), G(GR, 'easy'), N('Rond 63 af op tientallen.', 60, { hint: 'Rond af: kijk naar rechts. De 3.', explain: '3 is kleiner dan 5: 60.' })]
         },
         zelf: [G(GR, 'medium'), G(GR, 'medium'), N('Rond 2.350 af op honderdtallen.', 2400, { hint: 'Precies in het midden: omhoog.', explain: '2.350 ≈ 2.400.' }), G(GR, 'hard'), G(GR, 'medium'), G(GR, 'hard')],
-        pip: { vraag: 'Wat doe je met 2.350 als je afrondt op honderdtallen?', opties: ['Omhoog: 2.400', 'Omlaag: 2.300', 'Dat mag je kiezen'], goed: 0 },
+        mek: { vraag: 'Wat doe je met 2.350 als je afrondt op honderdtallen?', opties: ['Omhoog: 2.400', 'Omlaag: 2.300', 'Dat mag je kiezen'], goed: 0 },
         trucs: ['G14', 'G15'] },
 
       { id: 'groot-5', titel: 'Schatten met afronden', doel: 'Ik schat een som met afgeronde getallen.',
@@ -454,7 +454,7 @@
           q: [G(GR, 'easy'), G(GR, 'easy'), N('Schat 19 + 31 op tientallen.', 50, { hint: 'Rond af: 20 + 30.', explain: '20 + 30 = 50.' })]
         },
         zelf: [G(GR, 'medium'), G(GR, 'hard'), N('Schat 398 + 503 (op honderdtallen).', 900, { hint: 'Rond af: 400 + 500.', explain: '400 + 500 = 900.' }), G(GR, 'hard'), G(GR, 'medium'), G(GR, 'hard')],
-        pip: { vraag: 'Wat is een goede schatting voor 398 + 503?', opties: ['400 + 500 = 900', '300 + 400 = 700', '4.000 + 5.000'], goed: 0 },
+        mek: { vraag: 'Wat is een goede schatting voor 398 + 503?', opties: ['400 + 500 = 900', '300 + 400 = 700', '4.000 + 5.000'], goed: 0 },
         trucs: ['G16', 'G17', 'G18', 'X03'], verbinding: 'schatten-controleren' }
     ],
     proef: { n: 10, gen: ['rekenen/groot'], mix: ['rekenen/plusmin', 'rekenen/meten'], items: [
@@ -510,7 +510,7 @@
           q: [G(O0, 'easy'), G(O0, 'easy'), C('Wat is kouder: 4 of −4?', ['−4', '4'], 0, { hint: 'Teken de thermometer. Onder nul is het kouder.', explain: '−4 staat onder de nul, dus kouder.' })]
         },
         zelf: [G(O0, 'easy'), C('Wat is kouder: −3 of −8?', ['−8', '−3'], 0, { hint: 'Hoe lager, hoe kouder.', explain: '−8 staat lager.' }), G(O0, 'easy'), C('Welk getal is het kleinst?', ['−7', '−2', '0', '5'], 0, { hint: 'Zoek het laagste getal.', explain: '−7 staat het laagst.' }), G(O0, 'medium'), G(O0, 'medium')],
-        pip: { vraag: 'Welke is kouder: −7 of −3?', opties: ['−7', '−3', 'Even koud'], goed: 0 },
+        mek: { vraag: 'Welke is kouder: −7 of −3?', opties: ['−7', '−3', 'Even koud'], goed: 0 },
         trucs: ['G32', 'M22'], verbinding: 'onder-nul-thermometer' },
 
       { id: 'onder0-2', titel: 'Over nul springen', doel: 'Ik tel en trek af over nul heen.',
@@ -541,7 +541,7 @@
           q: [G(O0, 'easy'), G(O0, 'easy'), K(3, '−', 3)]
         },
         zelf: [G(O0, 'easy'), K(-1, '+', 6), G(O0, 'medium'), K(4, '−', 7, { hint: 'Eerst 4 naar 0, dan nog 3.', explain: '4 − 7 = −3.' }), G(O0, 'medium'), G(O0, 'medium')],
-        pip: { vraag: 'Hoe reken je 2 − 5 op de thermometer?', opties: ['Eerst 2 naar 0, dan 3 verder: −3', 'Het is 3', 'Het is −7'], goed: 0 },
+        mek: { vraag: 'Hoe reken je 2 − 5 op de thermometer?', opties: ['Eerst 2 naar 0, dan 3 verder: −3', 'Het is 3', 'Het is −7'], goed: 0 },
         trucs: ['G32', 'M22'], verbinding: 'lijn-onder-nul' },
 
       { id: 'onder0-3', titel: 'Hoeveel warmer of kouder?', doel: 'Ik bepaal het verschil over nul heen.',
@@ -571,7 +571,7 @@
           q: [G(O0, 'easy'), G(O0, 'easy'), N('Van −1 naar 2: hoeveel graden warmer?', 3, { hint: 'Eerst 1 naar 0, dan 2.', explain: '1 + 2 = 3.' })]
         },
         zelf: [G(O0, 'medium'), G(O0, 'medium'), N('In de winter was het −5 °C en in de zomer 25 °C. Wat is het verschil?', 30, { unit: 'graden', hint: 'Van −5 naar 0 is 5, dan nog 25.', explain: '5 + 25 = 30.' }), G(O0, 'hard'), G(O0, 'hard'), G(O0, 'medium')],
-        pip: { vraag: 'Hoe vind je het verschil tussen −4 en 6?', opties: ['4 + 6 = 10: eerst naar 0, dan verder', '6 − 4 = 2', '4 − 6'], goed: 0 },
+        mek: { vraag: 'Hoe vind je het verschil tussen −4 en 6?', opties: ['4 + 6 = 10: eerst naar 0, dan verder', '6 − 4 = 2', '4 − 6'], goed: 0 },
         trucs: ['G32', 'G09'], verbinding: 'lijn-onder-nul' },
 
       { id: 'onder0-4', titel: 'Lift en garage', doel: 'Ik gebruik min-getallen voor verdiepingen en diepte.',
@@ -601,7 +601,7 @@
           q: [G(O0, 'easy'), G(O0, 'easy'), K(1, '−', 2)]
         },
         zelf: [G(O0, 'medium'), K(3, '−', 5), G(O0, 'medium'), N('Een lift staat op −3 en gaat 2 omhoog. Waar komt hij?', -1, { hint: 'Zet de startgraad −3. 2 omhoog.', explain: '−3 + 2 = −1.' }), G(O0, 'medium'), G(O0, 'hard')],
-        pip: { vraag: 'Wat betekent −2 in een lift?', opties: ['Twee verdiepingen onder de begane grond', 'Twee verdiepingen erboven', 'De lift is kapot'], goed: 0 },
+        mek: { vraag: 'Wat betekent −2 in een lift?', opties: ['Twee verdiepingen onder de begane grond', 'Twee verdiepingen erboven', 'De lift is kapot'], goed: 0 },
         trucs: ['G32', 'M22'], verbinding: 'onder-nul-lift' },
 
       { id: 'onder0-5', titel: 'Een schuld is min', doel: 'Ik gebruik min-getallen voor geld dat je tekortkomt.',
@@ -631,7 +631,7 @@
           q: [G(O0, 'easy'), G(O0, 'easy'), K(5, '−', 6)]
         },
         zelf: [G(O0, 'medium'), K(2, '−', 7), G(O0, 'medium'), N('Mila heeft −3 euro en krijgt € 3. Hoeveel heeft ze?', 0, { prefix: '€', hint: 'Spring omhoog van −3.', explain: '−3 + 3 = 0.' }), G(O0, 'hard'), G(O0, 'hard')],
-        pip: { vraag: 'Wat betekent −5 euro op je rekening?', opties: ['Je moet nog 5 euro betalen', 'Je hebt 5 euro', 'Je bent rijk'], goed: 0 },
+        mek: { vraag: 'Wat betekent −5 euro op je rekening?', opties: ['Je moet nog 5 euro betalen', 'Je hebt 5 euro', 'Je bent rijk'], goed: 0 },
         trucs: ['G32', 'M22', 'X04'], verbinding: 'onder-nul-schuld' }
     ],
     proef: { n: 10, gen: ['rekenen/onder0'], mix: ['rekenen/plusmin', 'rekenen/geld'], items: [
@@ -684,7 +684,7 @@
           q: [G(VH, 'easy'), G(VH, 'easy'), N('Mila heeft 4 appels en eet er 1 op. Hoeveel appels heeft ze nog?', 3, { hint: 'Teken een strook: 4, en 1 eraf.', explain: '4 − 1 = 3.' })]
         },
         zelf: [G(VH, 'easy'), G(VH, 'easy'), G(VH, 'medium'), N('De winkel had 320 flessen. Er zijn er 85 verkocht. Hoeveel flessen blijven er over?', 235, { hint: 'Kies de som en reken: verkocht is eraf.', explain: '320 − 85 = 235.' }), G(VH, 'medium'), G(VH, 'medium')],
-        pip: { vraag: 'Wat doe je als eerste bij een verhaaltjessom?', opties: ['Het verhaal twee keer lezen', 'Meteen gaan rekenen', 'Alle getallen optellen'], goed: 0 },
+        mek: { vraag: 'Wat doe je als eerste bij een verhaaltjessom?', opties: ['Het verhaal twee keer lezen', 'Meteen gaan rekenen', 'Alle getallen optellen'], goed: 0 },
         trucs: ['X02', 'X04'] },
 
       { id: 'verhaal-2', titel: 'Keer en deel in een strook', doel: 'Ik herken keer- en deelverhalen.',
@@ -714,7 +714,7 @@
           q: [G(VH, 'easy'), G(VH, 'easy'), K(3, '×', 2)]
         },
         zelf: [G(VH, 'easy'), G(VH, 'medium'), N('Een pak heeft 12 eieren. Hoeveel eieren zitten er in 5 pakken?', 60, { hint: 'Teken een strook: 5 stukken van 12.', explain: '5 × 12 = 60.' }), G(VH, 'medium'), G(VH, 'medium'), G(VH, 'medium')],
-        pip: { vraag: 'Welk woord wijst op delen?', opties: ['eerlijk verdelen', 'erbij', 'in totaal erbij'], goed: 0 },
+        mek: { vraag: 'Welk woord wijst op delen?', opties: ['eerlijk verdelen', 'erbij', 'in totaal erbij'], goed: 0 },
         trucs: ['X04', 'T23'], verbinding: 'tafel-rechthoek' },
 
       { id: 'verhaal-3', titel: 'Twee stappen', doel: 'Ik los verhalen in twee stappen op.',
@@ -744,7 +744,7 @@
           q: [G(VH, 'easy'), G(VH, 'easy'), N('Je koopt 2 appels van € 1 en een peer van € 2. Hoeveel is het samen?', 4, { prefix: '€', hint: '2 × 1, daarna + 2.', explain: '2 + 2 = 4.' })]
         },
         zelf: [G(VH, 'medium'), G(VH, 'medium'), N('Op de markt koop je 4 mango’s van € 1,50 en een ananas van € 3. Hoeveel is het samen?', 9, { prefix: '€', hint: 'Stap 1: 4 × 1,50 = 6.', explain: '6 + 3 = € 9.' }), G(VH, 'hard'), G(VH, 'hard'), G(VH, 'medium')],
-        pip: { vraag: 'Wat doe je bij een verhaal met twee stappen?', opties: ['Eerst stap 1 uitrekenen, dan stap 2', 'Alles tegelijk rekenen', 'Alleen de laatste som doen'], goed: 0 },
+        mek: { vraag: 'Wat doe je bij een verhaal met twee stappen?', opties: ['Eerst stap 1 uitrekenen, dan stap 2', 'Alles tegelijk rekenen', 'Alleen de laatste som doen'], goed: 0 },
         trucs: ['X02', 'X04'], verbinding: 'tabel-prijs' },
 
       { id: 'verhaal-4', titel: 'Rest, afronden en maten', doel: 'Ik let op rest en eenheden in een verhaal.',
@@ -774,7 +774,7 @@
           q: [G(VH, 'easy'), G(VH, 'easy'), N('7 appels, 2 per doosje. Hoeveel doosjes zijn nodig?', 4, { hint: '7 : 2 = 3 rest 1.', explain: '3 doosjes zijn vol; voor de rest nog 1: 4.' })]
         },
         zelf: [G(VH, 'medium'), G(VH, 'hard'), N('Een rol lint is 4 meter. Je knipt stukken van 25 cm. Hoeveel stukken?', 16, { hint: '4 m = 400 cm.', explain: '400 : 25 = 16.' }), G(VH, 'hard'), G(VH, 'medium'), G(VH, 'hard')],
-        pip: { vraag: 'Je hebt 25 kinderen en 4 per auto. Hoeveel auto’s?', opties: ['7, want er blijft 1 kind over', '6, dat is genoeg', '25'], goed: 0 },
+        mek: { vraag: 'Je hebt 25 kinderen en 4 per auto. Hoeveel auto’s?', opties: ['7, want er blijft 1 kind over', '6, dat is genoeg', '25'], goed: 0 },
         trucs: ['X02', 'M01', 'T26'], verbinding: 'rest-breuk' },
 
       { id: 'verhaal-5', titel: 'Klopt het antwoord?', doel: 'Ik controleer of mijn antwoord past.',
@@ -804,7 +804,7 @@
           q: [G(VH, 'easy'), G(VH, 'easy'), K(5, '×', 2)]
         },
         zelf: [G(VH, 'medium'), G(VH, 'medium'), N('Een emmer is 12 liter. Er gaat 3 liter uit en 5 liter in. Hoeveel liter zit er nu in?', 14, { hint: 'Twee stappen: eraf, erbij.', explain: '12 − 3 = 9; 9 + 5 = 14.' }), G(VH, 'hard'), G(VH, 'hard'), G(VH, 'medium')],
-        pip: { vraag: 'Wat doe je als laatste stap?', opties: ['Check: past het antwoord?', 'Een nieuw verhaal zoeken', 'Niets, klaar'], goed: 0 },
+        mek: { vraag: 'Wat doe je als laatste stap?', opties: ['Check: past het antwoord?', 'Een nieuw verhaal zoeken', 'Niets, klaar'], goed: 0 },
         trucs: ['X01', 'X02', 'X06'], verbinding: 'schatten-controleren' }
     ],
     proef: { n: 10, gen: ['rekenen/verhaal'], mix: ['rekenen/geld', 'rekenen/delen'], items: [
@@ -855,7 +855,7 @@
           q: [G(GM, 'easy'), G(GM, 'easy'), N('Het gemiddelde van 2 en 4 is…', 3, { hint: 'Tel op: 6. Deel door 2.', explain: '6 : 2 = 3.' })]
         },
         zelf: [G(GM, 'easy'), G(GM, 'easy'), G(GM, 'medium'), N('Het gemiddelde van 10, 20 en 30 is…', 20, { hint: 'Tel op: 60. Deel door 3.', explain: '60 : 3 = 20.' }), G(GM, 'medium'), G(GM, 'medium')],
-        pip: { vraag: 'Wat is het gemiddelde van 6, 8 en 10?', opties: ['8', '24', '10'], goed: 0 },
+        mek: { vraag: 'Wat is het gemiddelde van 6, 8 en 10?', opties: ['8', '24', '10'], goed: 0 },
         trucs: ['G31'], verbinding: 'gemiddelde-eerlijk' },
 
       { id: 'gemiddelde-2', titel: 'Het gemiddelde uitrekenen', doel: 'Ik reken een gemiddelde uit met de vaste aanpak.',
@@ -885,7 +885,7 @@
           q: [G(GM, 'easy'), G(GM, 'easy'), N('Het gemiddelde van 3, 5 en 7 is…', 5, { hint: 'Tel op: 15. Deel door 3.', explain: '15 : 3 = 5.' })]
         },
         zelf: [G(GM, 'medium'), G(GM, 'medium'), G(GM, 'medium'), G(GM, 'hard'), G(GM, 'hard'), N('Het gemiddelde van 61, 74, 70, 74 en 71 is…', 70, { hint: 'Tel op: 350. Deel door 5.', explain: '350 : 5 = 70.' })],
-        pip: { vraag: 'Waarom deel je bij vijf getallen door 5?', opties: ['Je verdeelt de som eerlijk over 5', 'Omdat 5 mooi is', 'Dat hoeft niet'], goed: 0 },
+        mek: { vraag: 'Waarom deel je bij vijf getallen door 5?', opties: ['Je verdeelt de som eerlijk over 5', 'Omdat 5 mooi is', 'Dat hoeft niet'], goed: 0 },
         trucs: ['G31', 'G26'], verbinding: 'gemiddelde-eerlijk' },
 
       { id: 'gemiddelde-3', titel: 'Welk getal ontbreekt?', doel: 'Ik zoek een ontbrekend getal bij een gemiddelde.',
@@ -915,7 +915,7 @@
           q: [G(GM, 'easy'), G(GM, 'easy'), N('Gemiddeld 4 bij 2 getallen. Het ene is 3. Het andere?', 5, { hint: 'Totaal 8.', explain: '8 − 3 = 5.' })]
         },
         zelf: [G(GM, 'medium'), N('Gemiddeld 10 bij 3 getallen. Twee zijn 8 en 9. Het derde?', 13, { hint: 'Totaal 30.', explain: '30 − 17 = 13.' }), G(GM, 'medium'), G(GM, 'hard'), G(GM, 'hard'), G(GM, 'medium')],
-        pip: { vraag: 'Hoe vind je een ontbrekend getal bij een gemiddelde?', opties: ['Gemiddelde × aantal = totaal, dan aftrekken wat je hebt', 'Het gemiddelde invullen', 'Alles optellen'], goed: 0 },
+        mek: { vraag: 'Hoe vind je een ontbrekend getal bij een gemiddelde?', opties: ['Gemiddelde × aantal = totaal, dan aftrekken wat je hebt', 'Het gemiddelde invullen', 'Alles optellen'], goed: 0 },
         trucs: ['G31', 'X05'] },
 
       { id: 'gemiddelde-4', titel: 'Gemiddelde in de echte wereld', doel: 'Ik gebruik gemiddelden uit tabellen.',
@@ -944,7 +944,7 @@
           q: [G(GM, 'easy'), G(GM, 'easy'), N('Het gemiddelde van 20 en 30 is…', 25, { hint: 'Tel op: 50. Deel door 2.', explain: '50 : 2 = 25.' })]
         },
         zelf: [G(GM, 'medium'), G(GM, 'medium'), G(GM, 'hard'), G(GM, 'hard'), N('Een bus reed 4 dagen 60, 70, 80 en 90 km. Gemiddeld per dag?', 75, { unit: 'km', hint: 'Tel op: 300. Deel door 4.', explain: '300 : 4 = 75.' }), G(GM, 'medium')],
-        pip: { vraag: 'Waarom is het gemiddelde van een week nuttig?', opties: ['Het laat zien hoe het meestal ging', 'Het is altijd het hoogste getal', 'Het is de som'], goed: 0 },
+        mek: { vraag: 'Waarom is het gemiddelde van een week nuttig?', opties: ['Het laat zien hoe het meestal ging', 'Het is altijd het hoogste getal', 'Het is de som'], goed: 0 },
         trucs: ['G31', 'M23'], verbinding: 'gemiddelde-eerlijk' },
 
       { id: 'gemiddelde-5', titel: 'Slim schatten bij gemiddelden', doel: 'Ik schat een gemiddelde en controleer het.',
@@ -973,7 +973,7 @@
           q: [G(GM, 'easy'), G(GM, 'easy'), N('Het gemiddelde van 5 en 7 is…', 6, { hint: 'Tel op: 12. Deel door 2.', explain: '12 : 2 = 6.' })]
         },
         zelf: [G(GM, 'medium'), G(GM, 'hard'), G(GM, 'hard'), G(GM, 'hard'), G(GM, 'medium'), G(GM, 'medium')],
-        pip: { vraag: 'Waar ligt het gemiddelde van 6, 7 en 17?', opties: ['Tussen 6 en 17', 'Boven 17', 'Onder 6'], goed: 0 },
+        mek: { vraag: 'Waar ligt het gemiddelde van 6, 7 en 17?', opties: ['Tussen 6 en 17', 'Boven 17', 'Onder 6'], goed: 0 },
         trucs: ['G31', 'G26', 'X01'], verbinding: 'gemiddelde-eerlijk' }
     ],
     proef: { n: 10, gen: ['rekenen/gemiddelde'], mix: ['rekenen/grafiek', 'rekenen/plusmin'], items: [
@@ -1020,7 +1020,7 @@
         ],
         extra: { film: [html('Een kleine tabel: 2 appels op ma, 3 op di.', 'ma 2 · di 3'), html('Samen: 2 + 3 = 5 appels.', '2 + 3 = 5')], q: [G(GF, 'easy'), G(GF, 'easy'), N('Ma 2 appels, di 3 appels. Samen?', 5, { hint: 'Tel op.', explain: '2 + 3 = 5.' })] },
         zelf: [G(GF, 'easy'), G(GF, 'easy'), G(GF, 'medium'), G(GF, 'medium'), G(GF, 'medium'), G(GF, 'medium')],
-        pip: { vraag: 'Wat kijk je eerst in een tabel?', opties: ['De titel en de koppen', 'Het laatste getal', 'Niets'], goed: 0 },
+        mek: { vraag: 'Wat kijk je eerst in een tabel?', opties: ['De titel en de koppen', 'Het laatste getal', 'Niets'], goed: 0 },
         trucs: ['M23'], verbinding: 'tabel-grafiek' },
 
       { id: 'grafiek-2', titel: 'Een staafdiagram lezen', doel: 'Ik lees af wat een staaf waard is.',
@@ -1044,7 +1044,7 @@
         ],
         extra: { film: [sc('Een staaf met 3 blokjes hoog is 3.', 'blokken', { rijen: 3, kolommen: 1, kleur: 'a' }), sc('Een staaf met 5 blokjes is 5. Lees af.', 'blokken', { rijen: 5, kolommen: 1, kleur: 'a' })], q: [G(GF, 'easy'), G(GF, 'easy'), K(5, '−', 3)] },
         zelf: [G(GF, 'easy'), G(GF, 'medium'), G(GF, 'medium'), G(GF, 'medium'), G(GF, 'hard'), G(GF, 'hard')],
-        pip: { vraag: 'Een staaf eindigt tussen 15 en 20. Wat doe je?', opties: ['Kijk hoeveel hokjes erboven, en lees af', 'Neem altijd 20', 'Neem altijd 15'], goed: 0 },
+        mek: { vraag: 'Een staaf eindigt tussen 15 en 20. Wat doe je?', opties: ['Kijk hoeveel hokjes erboven, en lees af', 'Neem altijd 20', 'Neem altijd 15'], goed: 0 },
         trucs: ['M23'], verbinding: 'tabel-grafiek' },
 
       { id: 'grafiek-3', titel: 'Beelddiagram en cirkeldiagram', doel: 'Ik lees een beeld- en cirkeldiagram.',
@@ -1068,7 +1068,7 @@
         ],
         extra: { film: [html('Eén plaatje is 1. Tel de plaatjes: 3.', '🙂🙂🙂 = 3'), html('Eén plaatje is 2? Dan is het 6.', '3 × 2 = 6')], q: [G(GF, 'easy'), G(GF, 'easy'), K(3, '×', 2)] },
         zelf: [G(GF, 'medium'), G(GF, 'medium'), N('🙂 = 10 kinderen en er staan 3 plaatjes. Hoeveel kinderen?', 30, { hint: 'Kijk naar de sleutel.', explain: '3 × 10 = 30.' }), G(GF, 'medium'), G(GF, 'hard'), G(GF, 'hard')],
-        pip: { vraag: 'Wat kijk je eerst bij een beelddiagram?', opties: ['Wat één plaatje waard is', 'Hoeveel plaatjes er in totaal zijn', 'De kleur'], goed: 0 },
+        mek: { vraag: 'Wat kijk je eerst bij een beelddiagram?', opties: ['Wat één plaatje waard is', 'Hoeveel plaatjes er in totaal zijn', 'De kleur'], goed: 0 },
         trucs: ['M23', 'B07'], verbinding: 'tabel-grafiek' },
 
       { id: 'grafiek-4', titel: 'Een lijngrafiek vertelt een verhaal', doel: 'Ik lees een lijngrafiek als een verhaal.',
@@ -1092,7 +1092,7 @@
         ],
         extra: { film: [sc('Een lijn die omhoog gaat: stijgen.', 'grafiek', temp(2)), sc('Een lijn die omlaag gaat: dalen.', 'grafiek', temp(5))], q: [G(GF, 'easy'), G(GF, 'easy'), K(30, '−', 28)] },
         zelf: [G(GF, 'medium'), G(GF, 'medium'), G(GF, 'hard'), G(GF, 'hard'), G(GF, 'medium'), G(GF, 'hard')],
-        pip: { vraag: 'Wat vertelt een stijgende lijn?', opties: ['Het wordt meer', 'Het wordt minder', 'Niets'], goed: 0 },
+        mek: { vraag: 'Wat vertelt een stijgende lijn?', opties: ['Het wordt meer', 'Het wordt minder', 'Niets'], goed: 0 },
         trucs: ['M23', 'G32'], verbinding: 'grafiek-verhaal' },
 
       { id: 'grafiek-5', titel: 'Vergelijken en rekenen met grafieken', doel: 'Ik beantwoord vragen over grafieken.',
@@ -1115,7 +1115,7 @@
         ],
         extra: { film: [html('Twee getallen uit een grafiek: 5 en 3.', '5 · 3'), html('Verschil: 5 − 3 = 2.', '5 − 3 = 2')], q: [G(GF, 'easy'), G(GF, 'easy'), K(5, '−', 3)] },
         zelf: [G(GF, 'medium'), G(GF, 'medium'), G(GF, 'hard'), G(GF, 'hard'), G(GF, 'hard'), G(GF, 'medium')],
-        pip: { vraag: 'Wat zegt “hoeveel meer” in een grafiek?', opties: ['Reken het verschil: min', 'Tel alles op', 'Neem het grootste'], goed: 0 },
+        mek: { vraag: 'Wat zegt “hoeveel meer” in een grafiek?', opties: ['Reken het verschil: min', 'Tel alles op', 'Neem het grootste'], goed: 0 },
         trucs: ['M23', 'X01'], verbinding: 'tabel-grafiek' }
     ],
     proef: { n: 10, gen: ['rekenen/grafiek'], mix: ['rekenen/gemiddelde', 'rekenen/plusmin'], items: [
@@ -1159,7 +1159,7 @@
         ],
         extra: { film: [html('Links 2 + 2, rechts ? + 1.', '4 = ? + 1'), html('Rechts: 3 + 1 = 4. In balans.', '3 + 1 = 4 ✓')], q: [G(BA, 'easy'), G(BA, 'easy'), N('2 + 2 = ? + 1', 3, { hint: 'Links is 4.', explain: '3 + 1 = 4.' })] },
         zelf: [G(BA, 'easy'), G(BA, 'easy'), G(BA, 'medium'), G(BA, 'medium'), G(BA, 'medium'), G(BA, 'hard')],
-        pip: { vraag: 'Wanneer is een weegschaal in balans?', opties: ['Als links en rechts evenveel zijn', 'Als links groter is', 'Als er iets op ligt'], goed: 0 },
+        mek: { vraag: 'Wanneer is een weegschaal in balans?', opties: ['Als links en rechts evenveel zijn', 'Als links groter is', 'Als er iets op ligt'], goed: 0 },
         trucs: ['X01'], verbinding: 'plus-min-omkeren' },
       { id: 'balans-2', titel: 'Het ontbrekende getal', doel: 'Ik zoek het getal dat in balans maakt.',
         warm: [G(BA, 'easy'), K(15, '−', 7)],
@@ -1176,7 +1176,7 @@
         check: [N('? + 12 = 30', 18, { hint: '30 − 12.', explain: '30 − 12 = 18.', fouten: { 42: 'Bijna! Je zoekt wat erbij moet: min.' } }), N('50 − ? = 35', 15, { hint: '50 − 35.', explain: '50 − 15 = 35.' }), N('? × 5 = 45', 9, { hint: '45 : 5.', explain: '9 × 5 = 45.', fouten: { 225: 'Bijna! Het is delen.' } })],
         extra: { film: [html('? + 1 = 3.', '3 − 1 = 2'), html('Check: 2 + 1 = 3 ✓', '2 + 1 = 3')], q: [G(BA, 'easy'), G(BA, 'easy'), N('? + 1 = 3', 2, { hint: '3 − 1.', explain: '2.' })] },
         zelf: [G(BA, 'medium'), G(BA, 'medium'), N('? − 6 = 9', 15, { hint: '9 + 6.', explain: '15 − 6 = 9.' }), G(BA, 'medium'), G(BA, 'hard'), G(BA, 'hard')],
-        pip: { vraag: 'Hoe vind je ? in ? + 7 = 15?', opties: ['15 − 7', '15 + 7', '7 − 15'], goed: 0 },
+        mek: { vraag: 'Hoe vind je ? in ? + 7 = 15?', opties: ['15 − 7', '15 + 7', '7 − 15'], goed: 0 },
         trucs: ['G19', 'T23'], verbinding: 'keer-deel-omkeren' },
       { id: 'balans-3', titel: 'Sommen aan beide kanten', doel: 'Ik reken beide kanten uit en vergelijk.',
         warm: [G(BA, 'easy'), K(4, '×', 9)],
@@ -1193,7 +1193,7 @@
         check: [N('5 × 4 = ? + 12', 8, { hint: 'Links is 20.', explain: '20 − 12 = 8.' }), N('2 × 8 + 4 = ? × 4', 5, { hint: 'Links is 20.', explain: '20 : 4 = 5.', fouten: { 80: 'Bijna! Het is delen.' } }), N('100 − 40 = ? + 35', 25, { hint: 'Links is 60.', explain: '60 − 35 = 25.' })],
         extra: { film: [html('Links: 2 + 2 + 2 = 6.', '= 6'), html('Rechts: 3 × ? = 6, dus ? = 2.', '3 × 2 = 6')], q: [G(BA, 'easy'), G(BA, 'easy'), N('3 × ? = 6', 2, { hint: '6 : 3.', explain: '2.' })] },
         zelf: [G(BA, 'medium'), G(BA, 'hard'), G(BA, 'hard'), N('9 + 9 = ? × 3', 6, { hint: '18 : 3.', explain: '6 × 3 = 18.' }), G(BA, 'hard'), G(BA, 'hard')],
-        pip: { vraag: 'Wat doe je eerst bij 4 × 9 + 11 = ? + 20?', opties: ['De linkerkant uitrekenen', 'Raden', 'Rechts 20 optellen'], goed: 0 },
+        mek: { vraag: 'Wat doe je eerst bij 4 × 9 + 11 = ? + 20?', opties: ['De linkerkant uitrekenen', 'Raden', 'Rechts 20 optellen'], goed: 0 },
         trucs: ['G19', 'T33'], verbinding: 'keer-deel-omkeren' }
     ],
     proef: { n: 10, gen: ['rekenen/balans'], mix: ['rekenen/plusmin', 'rekenen/tafels'], items: [N('5 + 3 = ? + 2', 6, { hint: 'Links is 8.', explain: '6 + 2 = 8.' }), N('? + 7 = 15', 8, { hint: '15 − 7.', explain: '8.' }), N('? × 4 = 36', 9, { hint: '36 : 4.', explain: '9.' }), N('4 × 9 + 11 = ? + 20', 27, { hint: 'Links 47.', explain: '47 − 20 = 27.' })] }
@@ -1225,7 +1225,7 @@
         check: [C('Is 12.340 even of oneven?', ['even', 'oneven'], 0, { hint: 'Laatste cijfer 0.', explain: '0 is even.' }), C('Oneven + oneven is…', ['even', 'oneven'], 0, { hint: '3 + 5 = 8.', explain: 'Twee losse blokjes vormen een paar.' }), C('Welk getal is oneven?', ['137', '138', '140'], 0, { hint: 'Kijk naar het laatste cijfer.', explain: '7 is oneven.' })],
         extra: { film: [sc('4 is even: 2 paren.', 'blokken', { rijen: 2, kolommen: 2, kleur: 'a' }), sc('5 is oneven: één blijft over.', 'blokken', { rijen: 1, kolommen: 5, kleur: 'a' })], q: [G(SG, 'easy'), G(SG, 'easy'), C('Is 6 even?', ['ja', 'nee'], 0, { hint: 'Paren van 2.', explain: '6 = 3 paren.' })] },
         zelf: [G(SG, 'easy'), G(SG, 'easy'), G(SG, 'medium'), G(SG, 'medium'), G(SG, 'hard'), G(SG, 'hard')],
-        pip: { vraag: 'Waar kijk je naar bij even of oneven?', opties: ['Het laatste cijfer', 'Het eerste cijfer', 'Alle cijfers'], goed: 0 },
+        mek: { vraag: 'Waar kijk je naar bij even of oneven?', opties: ['Het laatste cijfer', 'Het eerste cijfer', 'Alle cijfers'], goed: 0 },
         trucs: ['G20', 'T28'] },
       { id: 'sorteergetal-2', titel: 'Staat het in de tafel?', doel: 'Ik test of een getal in een tafel past.',
         warm: [G(SG, 'easy'), K(7, '×', 8)],
@@ -1242,7 +1242,7 @@
         check: [C('Staat 42 in de tafel van 6?', ['ja', 'nee'], 0, { hint: '6 × 7.', explain: '6 × 7 = 42.' }), C('Staat 35 in de tafel van 4?', ['nee', 'ja'], 0, { hint: '4 × 8 = 32, 4 × 9 = 36.', explain: '35 zit tussen 32 en 36.' }), C('Staat 72 in de tafel van 9?', ['ja', 'nee'], 0, { hint: '9 × 8.', explain: '9 × 8 = 72.' })],
         extra: { film: [sc('Tel in sprongen van 2: 2, 4, 6, 8.', 'brug', br(0, 10, 2, [0, 2, 4, 6, 8, 10], [{ v: 8, label: '8', c: 'ok' }])), sc('8 staat in de tafel van 2.', 'tekst', { html: '2 × 4 = 8' })], q: [G(SG, 'easy'), G(SG, 'easy'), C('Staat 10 in de tafel van 5?', ['ja', 'nee'], 0, { hint: '5 × 2.', explain: '10.' })] },
         zelf: [G(SG, 'medium'), G(SG, 'medium'), G(SG, 'hard'), G(SG, 'hard'), G(SG, 'hard'), G(SG, 'hard')],
-        pip: { vraag: 'Hoe test je of 56 in de tafel van 7 staat?', opties: ['Is er een x met 7 × x = 56?', 'Kijk naar het laatste cijfer', 'Tel 56 + 7'], goed: 0 },
+        mek: { vraag: 'Hoe test je of 56 in de tafel van 7 staat?', opties: ['Is er een x met 7 × x = 56?', 'Kijk naar het laatste cijfer', 'Tel 56 + 7'], goed: 0 },
         trucs: ['T23', 'T28'], verbinding: 'tabel-tafels' },
       { id: 'sorteergetal-3', titel: 'Deelbaar door 2, 5 en 10', doel: 'Ik zie aan het laatste cijfer waar het deelbaar door is.',
         warm: [G(SG, 'easy'), K(3, '×', 7)],
@@ -1263,7 +1263,7 @@
         ],
         extra: { film: [sc('Eindigt het op 0? Dan door 10.', 'tekst', { html: '70 → ja' }), sc('Eindigt het op 5? Dan door 5.', 'tekst', { html: '35 → ja' })], q: [G(SG, 'easy'), G(SG, 'easy'), C('Is 40 deelbaar door 10?', ['ja', 'nee'], 0, { hint: 'Laatste cijfer 0.', explain: '40 : 10 = 4.' })] },
         zelf: [G(SG, 'medium'), G(SG, 'medium'), G(SG, 'hard'), G(SG, 'hard'), G(SG, 'hard'), C('Uitdaging: is 123 deelbaar door 3? Tel de cijfers op.', ['ja', 'nee'], 0, { hint: '1 + 2 + 3 = 6. Dat staat in de tafel van 3.', explain: '123 : 3 = 41. Kun je dit ook voor 9?', fouten: { nee: 'Bijna! De cijfersom is 6, dat staat in de tafel van 3.' } })],
-        pip: { vraag: 'Hoe weet je of een getal deelbaar is door 5?', opties: ['Het laatste cijfer is 0 of 5', 'Het eerste cijfer is 5', 'Het is even'], goed: 0 },
+        mek: { vraag: 'Hoe weet je of een getal deelbaar is door 5?', opties: ['Het laatste cijfer is 0 of 5', 'Het eerste cijfer is 5', 'Het is even'], goed: 0 },
         trucs: ['T28', 'T29'] }
     ],
     proef: { n: 10, gen: ['rekenen/sorteergetal'], mix: ['rekenen/tafels', 'rekenen/delen'], items: [C('Is 3476 even of oneven?', ['even', 'oneven'], 0, { hint: 'Laatste cijfer.', explain: '6 is even.' }), C('Staat 63 in de tafel van 7?', ['ja', 'nee'], 0, { hint: '7 × 9.', explain: '63.' }), C('Is 3472 deelbaar door 5?', ['nee', 'ja'], 0, { hint: 'Laatste cijfer 2.', explain: 'Nee.' }), C('Is 3470 deelbaar door 5?', ['ja', 'nee'], 0, { hint: 'Laatste cijfer 0.', explain: 'Ja.' })] }
@@ -1295,7 +1295,7 @@
         check: [C('In een zak zitten 5 rode en 5 blauwe. Kans op rood?', ['even groot als blauw', 'groter dan blauw', 'onmogelijk'], 0, { hint: 'Even veel van elk.', explain: '5 van de 10, even groot.' }), C('Kans op regen op Curaçao in de droge tijd is…', ['klein', 'zeker'], 0, { hint: 'Denk aan het weer.', explain: 'Het regent dan weinig.' }), C('Je gooit een dobbelsteen. Kans op een 7?', ['onmogelijk', 'zeker'], 0, { hint: 'Zit 7 op de dobbelsteen?', explain: 'Een dobbelsteen heeft 1 t/m 6.' })],
         extra: { film: [sc('Alle knikkers zijn rood: zeker rood.', 'taart', { n: 2, kleur: [0, 1] }), sc('Geen blauwe: onmogelijk blauw.', 'taart', { n: 2, kleur: [0, 1] })], q: [G(KA, 'easy'), G(KA, 'easy'), C('Alle rood: kans op rood?', ['zeker', 'onmogelijk'], 0, { hint: 'Alles rood.', explain: 'Zeker.' })] },
         zelf: [G(KA, 'easy'), G(KA, 'easy'), G(KA, 'medium'), G(KA, 'medium'), G(KA, 'medium'), G(KA, 'hard')],
-        pip: { vraag: 'Alle knikkers zijn rood. Kans op rood?', opties: ['Zeker', 'Onmogelijk', 'Kleine kans'], goed: 0 },
+        mek: { vraag: 'Alle knikkers zijn rood. Kans op rood?', opties: ['Zeker', 'Onmogelijk', 'Kleine kans'], goed: 0 },
         trucs: ['X04'] },
       { id: 'kans-2', titel: 'Kans als breuk: goede van alle', doel: 'Ik zeg de kans als “goede van alle”.',
         warm: [G(KA, 'easy'), K(3, '+', 2)],
@@ -1313,7 +1313,7 @@
         check: [C('5 rode en 3 blauwe. Kans op blauw?', ['3 van de 8', '3 van de 5', '5 van de 8'], 0, { hint: 'Alle knikkers: 8.', explain: '3 van de 8.', fouten: { '3 van de 5': 'Bijna! Het totaal is 8.' } }), C('2 rode en 6 blauwe. Kans op rood?', ['2 van de 8', '2 van de 6', '6 van de 8'], 0, { hint: 'Totaal 8.', explain: '2 van de 8.' }), C('1 groene en 9 rode. Kans op groen?', ['1 van de 10', '1 van de 9', '9 van de 10'], 0, { hint: 'Totaal 10.', explain: '1 van de 10.' })],
         extra: { film: [sc('1 rode, 1 blauwe: 1 van de 2.', 'taart', { n: 2, kleur: [0] }), sc('Dat is de helft: even groot.', 'taart', { n: 2, kleur: [0] })], q: [G(KA, 'easy'), G(KA, 'easy'), C('1 rode, 1 blauwe. Kans op rood?', ['1 van de 2', '2 van de 1'], 0, { hint: 'Totaal 2.', explain: '1 van de 2.' })] },
         zelf: [G(KA, 'medium'), G(KA, 'medium'), G(KA, 'hard'), G(KA, 'hard'), G(KA, 'medium'), G(KA, 'hard')],
-        pip: { vraag: '3 rood en 2 blauw. Kans op rood?', opties: ['3 van de 5', '3 van de 2', '2 van de 5'], goed: 0 },
+        mek: { vraag: '3 rood en 2 blauw. Kans op rood?', opties: ['3 van de 5', '3 van de 2', '2 van de 5'], goed: 0 },
         trucs: ['B04'], verbinding: 'breuk-verhouding' },
       { id: 'kans-3', titel: 'Welke zak is het beste?', doel: 'Ik vergelijk kansen en kies eerlijk.',
         warm: [G(KA, 'easy'), K(6, '+', 4)],
@@ -1330,7 +1330,7 @@
         check: [C('Zak A: 1 van de 4. Zak B: 1 van de 2. Welke is beter?', ['B', 'A'], 0, { hint: 'Grotere stukken.', explain: '1 van de 2 is meer dan 1 van de 4.' }), C('Dobbelsteen: kans op een 6?', ['1 van de 6', '6 van de 6'], 0, { hint: 'Eén zesje.', explain: '1 van de 6.' }), C('Dobbelsteen: kans op meer dan 4?', ['2 van de 6', '4 van de 6'], 0, { hint: '5 en 6.', explain: '2 van de 6.' })],
         extra: { film: [sc('Munt: kop of munt. 1 van de 2 elk.', 'taart', { n: 2, kleur: [0] }), sc('Dat is eerlijk.', 'taart', { n: 2, kleur: [0] })], q: [G(KA, 'easy'), G(KA, 'easy'), C('Munt: kans op kop?', ['1 van de 2', '2 van de 1'], 0, { hint: 'Twee kanten.', explain: '1 van de 2.' })] },
         zelf: [G(KA, 'medium'), G(KA, 'medium'), G(KA, 'hard'), G(KA, 'hard'), G(KA, 'hard'), G(KA, 'medium')],
-        pip: { vraag: 'Wanneer is een spel eerlijk?', opties: ['Als iedereen even veel kans heeft', 'Als jij wint', 'Als er veel knikkers zijn'], goed: 0 },
+        mek: { vraag: 'Wanneer is een spel eerlijk?', opties: ['Als iedereen even veel kans heeft', 'Als jij wint', 'Als er veel knikkers zijn'], goed: 0 },
         trucs: ['B05'], verbinding: 'breuk-verhouding' }
     ],
     proef: { n: 10, gen: ['rekenen/kans'], mix: ['rekenen/breuken', 'rekenen/gemiddelde'], items: [C('3 rode en 2 blauwe. Kans op rood?', ['3 van de 5', '3 van de 2', '2 van de 5'], 0, { hint: 'Goed van alle.', explain: '3 van de 5.' }), C('Alles is rood. Kans op blauw?', ['onmogelijk', 'zeker'], 0, { hint: 'Zit er blauw in?', explain: 'Onmogelijk.' }), C('Dobbelsteen: kans op even?', ['3 van de 6', '2 van de 6'], 0, { hint: '2, 4, 6.', explain: '3 van de 6.' }), C('Zak A: 2 van de 5, zak B: 3 van de 5. Beste voor rood?', ['B', 'A'], 0, { hint: 'Meer goed.', explain: 'B.' })] }

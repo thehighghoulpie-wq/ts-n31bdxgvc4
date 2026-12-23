@@ -45,10 +45,10 @@
     id: 'breuken-1', titel: 'Gelijke stukken: noemer en teller', doel: 'Ik zeg wat de noemer en de teller zijn.',
     warm: [G('rekenen/delen', 'easy'), G('rekenen/tafels', 'easy')],
     film: [
-      tt('Pip en Sem delen een pizza. Eerlijk delen: alle stukken even groot.', 8, []),
+      tt('Mek en Sem delen een pizza. Eerlijk delen: alle stukken even groot.', 8, []),
       strook(`${H.tek}: dezelfde pizza, plat gelegd. Acht gelijke stukken.`, [SK(8, [], '8 gelijke stukken')]),
       strook(`${H.noem}. Er zijn 8 stukken. De noemer is 8.`, [SK(8, [], 'noemer 8')]),
-      strook(`${H.tel}. Pip eet 3 stukken. De teller is 3.`, [SK(8, [0, 1, 2], '3/8')]),
+      strook(`${H.tel}. Mek eet 3 stukken. De teller is 3.`, [SK(8, [0, 1, 2], '3/8')]),
       strook(`${H.chk}: 3 van de 8 gelijke stukken. Dus drie achtste.`, [SK(8, [0, 1, 2], '3/8')], J('Wat is de noemer van 3/8?', ['8', '3'], 0)),
       tekst('Ongelijke stukken? Dan is het geen breuk. Ze moeten gelijk zijn.', '<div style="display:flex;gap:3px;height:44px;max-width:320px;margin:auto"><div style="flex:5;background:#9D7CF2;border-radius:6px"></div><div style="flex:1;background:#FFD36E;border-radius:6px"></div><div style="flex:2;background:#58C98A;border-radius:6px"></div><div style="flex:1;background:#F29A4B;border-radius:6px"></div></div>')
     ],
@@ -75,7 +75,7 @@
       N(`Een taart is in 10 gelijke stukken gesneden. Je eet er 4. Wat is de teller?`, 4, `${H.tel}.`, `Je eet 4 stukken: de teller is <b>4</b>.`),
       G(BR, 'easy'), G('rekenen/taart', 'easy'), G('rekenen/taart', 'medium')
     ],
-    pip: { vraag: 'Wat betekent de 4 in 3/4?', opties: ['Het geheel is in 4 gelijke stukken verdeeld', 'Je hebt 4 stukken', 'Er zijn 4 pizza\'s'], goed: 0 },
+    mek: { vraag: 'Wat betekent de 4 in 3/4?', opties: ['Het geheel is in 4 gelijke stukken verdeeld', 'Je hebt 4 stukken', 'Er zijn 4 pizza\'s'], goed: 0 },
     trucs: ['B04'], verbinding: 'rechthoek-breuk'
   });
 
@@ -116,7 +116,7 @@
       N(`17/4 = ? hele en nog 1/4. Hoeveel hele passen erin?`, 4, `Een heel is 4/4. 4 × 4 = 16.`, `16/4 = 4 hele, en 1/4 blijft over: 4¼.`),
       G(BR, 'medium')
     ],
-    pip: { vraag: 'Hoe schrijf je 2¼ als breuk?', opties: ['9/4', '2/4', '8/4'], goed: 0 },
+    mek: { vraag: 'Hoe schrijf je 2¼ als breuk?', opties: ['9/4', '2/4', '8/4'], goed: 0 },
     trucs: ['B21', 'B14'], verbinding: 'komma-meten'
   });
 
@@ -155,7 +155,7 @@
       N(`1/2 = 5/?`, 10, `5 is 1 × 5. Noemer ook × 5.`, `2 × 5 = <b>10</b>.`),
       G(BR, 'medium'), G(BR, 'medium'), G(BR, 'medium')
     ],
-    pip: { vraag: 'Waarom is 1/8 kleiner dan 1/4?', opties: ['De stukjes zijn kleiner: 8 stukjes in plaats van 4', '8 is kleiner dan 4', 'Er is geen verschil'], goed: 0 },
+    mek: { vraag: 'Waarom is 1/8 kleiner dan 1/4?', opties: ['De stukjes zijn kleiner: 8 stukjes in plaats van 4', '8 is kleiner dan 4', 'Er is geen verschil'], goed: 0 },
     trucs: ['B05', 'B06', 'B11'], verbinding: 'vier-namen-half'
   });
 
@@ -164,7 +164,7 @@
     id: 'breuken-4', titel: 'Een breuk van een hoeveelheid', doel: 'Ik reken een breuk van een getal uit.',
     warm: [G('rekenen/delen', 'easy'), G('rekenen/tafels', 'medium')],
     film: [
-      strook('Er zijn 24 knikkers. Pip geeft drie achtste weg. Hoeveel is dat?', [SK(8, [], '24 knikkers')]),
+      strook('Er zijn 24 knikkers. Mek geeft drie achtste weg. Hoeveel is dat?', [SK(8, [], '24 knikkers')]),
       strook(`${H.tek}: 8 gelijke stukken voor 24 knikkers.`, [SK(8, [], '24 : 8')]),
       strook(`${DN}: 24 : 8 = 3 per stuk.`, [SK(8, [], '3 per stuk')]),
       strook(`${H.tel}: 3 stukken. Dan keer: 3 × 3 = 9.`, [SK(8, [0, 1, 2], '9')]),
@@ -195,7 +195,7 @@
       N(`5 kinderen zijn 1/4 van de groep. Hoeveel kinderen heeft de groep?`, 20, `4 stukken van 5.`, `4 × 5 = <b>20</b>.`),
       G(BR, 'medium'), G(BR, 'medium'), G(BR, 'hard')
     ],
-    pip: { vraag: 'Wat doe je eerst bij 3/8 van 24?', opties: ['Delen door 8', 'Keer 3', 'Delen door 3'], goed: 0 },
+    mek: { vraag: 'Wat doe je eerst bij 3/8 van 24?', opties: ['Delen door 8', 'Keer 3', 'Delen door 3'], goed: 0 },
     trucs: ['B07', 'B08', 'B09'], verbinding: 'keer25-kwart'
   });
 
@@ -235,7 +235,7 @@
       N(`Een tank is 7/10 vol. Hoeveel tiende mist er tot vol?`, 3, `Aanvullen tot 1: 10/10.`, `10 − 7 = <b>3</b>.`),
       G(BR, 'medium'), G(BR, 'medium'), G(BR, 'easy')
     ],
-    pip: { vraag: 'Hoeveel pizza krijgt een kind bij 2 pizza\'s voor 5 kinderen?', opties: ['2/5', '5/2', '2/7'], goed: 0 },
+    mek: { vraag: 'Hoeveel pizza krijgt een kind bij 2 pizza\'s voor 5 kinderen?', opties: ['2/5', '5/2', '2/7'], goed: 0 },
     trucs: ['B19', 'B10'], verbinding: 'breuk-delen'
   });
 
@@ -276,7 +276,7 @@
       N(`Wat is 63,5 : 10?`, 6.35, `Cijfers schuiven een plek naar rechts.`, `<b>6,35</b>.`),
       G(BR, 'medium'), G(BR, 'medium'), G(BR, 'hard')
     ],
-    pip: { vraag: 'Wat staat er direct achter de komma?', opties: ['Tienden', 'Honderdsten', 'Hele'], goed: 0 },
+    mek: { vraag: 'Wat staat er direct achter de komma?', opties: ['Tienden', 'Honderdsten', 'Hele'], goed: 0 },
     trucs: ['B23', 'B24'], verbinding: 'komma-geld'
   });
 
@@ -315,7 +315,7 @@
       N(`Rond 15,49 af op hele.`, 15, `4 is lager dan 5: omlaag.`, `<b>15</b>.`),
       G(BR, 'medium'), G(BR, 'hard'), G(BR, 'medium')
     ],
-    pip: { vraag: 'Welk getal is groter: 2,9 of 2,11?', opties: ['2,9', '2,11', 'Even groot'], goed: 0 },
+    mek: { vraag: 'Welk getal is groter: 2,9 of 2,11?', opties: ['2,9', '2,11', 'Even groot'], goed: 0 },
     trucs: ['B01', 'B02', 'B03', 'B26'], verbinding: 'thermometer-komma'
   });
 
@@ -355,7 +355,7 @@
       C(`Welke breuk is 0,75?`, '3/4', ['7/5', '75/10'], `75 cent is drie kwart euro.`, `0,75 = ${f(3, 4)}.`, { pos: 1 }),
       G(BR, 'medium'), G(BR, 'hard'), G(BR, 'medium')
     ],
-    pip: { vraag: 'Hoe schrijf je een kwart als kommagetal?', opties: ['0,25', '0,4', '0,14'], goed: 0 },
+    mek: { vraag: 'Hoe schrijf je een kwart als kommagetal?', opties: ['0,25', '0,4', '0,14'], goed: 0 },
     trucs: ['B12', 'B13', 'B25'], verbinding: 'breuk-komma'
   });
 
@@ -423,7 +423,7 @@
       q: [N(`1 ijsje kost € 2. Hoeveel kosten 3 ijsjes?`, 6, `${V.kol}: 1 + 2 = 3.`, `<b>€ 6</b>.`, { prefix: '€' }), N(`2 ijsjes kosten € 4. Hoeveel kosten 4 ijsjes?`, 8, `${V.kies}: ×2.`, `<b>€ 8</b>.`, { prefix: '€' }), N(`2 ijsjes kosten € 4. Hoeveel kosten 6 ijsjes?`, 12, `${V.kies}: ×3.`, `<b>€ 12</b>.`, { prefix: '€' })]
     },
     zelf: { gen: VH, diff: 'easy', n: 6 },
-    pip: { vraag: 'Wat doe je in een verhoudingstabel?', opties: ['Boven én onder hetzelfde doen', 'Alleen boven rekenen', 'Altijd optellen'], goed: 0 },
+    mek: { vraag: 'Wat doe je in een verhoudingstabel?', opties: ['Boven én onder hetzelfde doen', 'Alleen boven rekenen', 'Altijd optellen'], goed: 0 },
     trucs: ['B15'], verbinding: 'tabel-tafels'
   });
 
@@ -456,7 +456,7 @@
       q: [N(`2 kg kost € 10. Hoeveel kost 1 kg?`, 5, `Delen door 2.`, `<b>€ 5</b>.`, { prefix: '€' }), N(`2 kg kost € 10. Hoeveel kosten 4 kg?`, 20, `Verdubbelen.`, `<b>€ 20</b>.`, { prefix: '€' }), N(`2 kg kost € 10. Hoeveel kosten 5 kg?`, 25, `Naar 1: € 5.`, `<b>€ 25</b>.`, { prefix: '€' })]
     },
     zelf: { gen: VH, diff: 'medium', n: 6 },
-    pip: { vraag: 'Wat is een handig tussenstation in de tabel?', opties: ['Eerst naar 1', 'Eerst naar 100', 'Eerst optellen'], goed: 0 },
+    mek: { vraag: 'Wat is een handig tussenstation in de tabel?', opties: ['Eerst naar 1', 'Eerst naar 100', 'Eerst optellen'], goed: 0 },
     trucs: ['B16', 'B17']
   });
 
@@ -494,7 +494,7 @@
       N(`Voor 5 personen is 250 g rijst nodig. Hoeveel voor 2 personen?`, 100, `Naar 1: 250 : 5 = 50.`, `2 × 50 = <b>100</b> g.`, { unit: 'gram' }),
       G(VH, 'easy'), G(VH, 'medium'), G(VH, 'medium')
     ],
-    pip: { vraag: 'Voor 4 personen 200 g bloem. Hoeveel g voor 6 personen?', opties: ['300 g', '202 g', '250 g'], goed: 0 },
+    mek: { vraag: 'Voor 4 personen 200 g bloem. Hoeveel g voor 6 personen?', opties: ['300 g', '202 g', '250 g'], goed: 0 },
     trucs: ['B18']
   });
 
@@ -533,7 +533,7 @@
       C(`1 m kost € 20. Hoeveel kost 25 cm?`, '€ 5', ['€ 25', '€ 10'], `25 cm is een kwart meter.`, `20 : 4 = <b>€ 5</b>.`, { pos: 2 }),
       G(VH, 'medium'), G(VH, 'medium'), G(VH, 'hard')
     ],
-    pip: { vraag: '75 cm is welk deel van een meter?', opties: ['3/4', '7/5', '1/75'], goed: 0 },
+    mek: { vraag: '75 cm is welk deel van een meter?', opties: ['3/4', '7/5', '1/75'], goed: 0 },
     trucs: ['B16', 'B17'], verbinding: 'tabel-prijs'
   });
 
@@ -572,7 +572,7 @@
       N(`3 delen geel op 7 delen blauw. Hoeveel delen samen?`, 10, `Tel alle delen.`, `<b>10</b>.`),
       G(VH, 'easy'), G(VH, 'medium'), G(BR, 'easy')
     ],
-    pip: { vraag: 'Siroop 1 op 4 water: welk deel van het glas is siroop?', opties: ['1/5', '1/4', '4/1'], goed: 0 },
+    mek: { vraag: 'Siroop 1 op 4 water: welk deel van het glas is siroop?', opties: ['1/5', '1/4', '4/1'], goed: 0 },
     trucs: ['B20'], verbinding: 'breuk-verhouding'
   });
 
@@ -610,7 +610,7 @@
       N(`Een trein rijdt 80 km per uur. Hoeveel km in een half uur?`, 40, `Halveren.`, `<b>40</b> km.`, { unit: 'km' }),
       G('rekenen/snelheid', 'easy'), G('rekenen/schaal', 'easy'), G(VH, 'medium')
     ],
-    pip: { vraag: 'Een bus rijdt 40 km per uur. Hoeveel km in 2 uur?', opties: ['80', '42', '20'], goed: 0 },
+    mek: { vraag: 'Een bus rijdt 40 km per uur. Hoeveel km in 2 uur?', opties: ['80', '42', '20'], goed: 0 },
     trucs: ['B15'], verbinding: 'snelheid-tabel'
   });
 
@@ -680,7 +680,7 @@
       C(`Welke breuk is 50%?`, '1/2', ['1/5', '5/1'], `De helft.`, `${f(1, 2)}.`, { pos: 1 }),
       G(PC, 'easy'), G(PC, 'easy'), G(BR, 'easy')
     ],
-    pip: { vraag: 'Wat betekent procent?', opties: ['Van de honderd', 'Van de tien', 'Van de duizend'], goed: 0 },
+    mek: { vraag: 'Wat betekent procent?', opties: ['Van de honderd', 'Van de tien', 'Van de duizend'], goed: 0 },
     trucs: ['B22'], verbinding: 'vier-namen-half'
   });
 
@@ -713,7 +713,7 @@
       q: [N(`Wat is 50% van 20?`, 10, `De helft.`, `<b>10</b>.`), N(`Wat is 10% van 50?`, 5, `Deel door 10.`, `<b>5</b>.`), N(`Wat is 25% van 40?`, 10, `Een kwart.`, `<b>10</b>.`)]
     },
     zelf: { gen: PC, diff: 'easy', n: 6 },
-    pip: { vraag: 'Hoe vind je 10% van 80?', opties: ['Delen door 10', 'Keer 10', 'Delen door 100'], goed: 0 },
+    mek: { vraag: 'Hoe vind je 10% van 80?', opties: ['Delen door 10', 'Keer 10', 'Delen door 100'], goed: 0 },
     trucs: ['B22']
   });
 
@@ -750,7 +750,7 @@
       N(`Een spel kost € 70. Er is 30% korting. Hoeveel euro korting?`, 21, `10% is 7. 3 × 7.`, `<b>€ 21</b>.`, { prefix: '€' }),
       G(PC, 'medium'), G(PC, 'medium'), G(PC, 'easy')
     ],
-    pip: { vraag: 'Een fiets van € 80 heeft 25% korting. Hoeveel betaal je?', opties: ['€ 60', '€ 20', '€ 55'], goed: 0 },
+    mek: { vraag: 'Een fiets van € 80 heeft 25% korting. Hoeveel betaal je?', opties: ['€ 60', '€ 20', '€ 55'], goed: 0 },
     trucs: ['B22']
   });
 
@@ -787,7 +787,7 @@
       C(`Wat is meer: 1/4 of 30%?`, '30%', ['1/4'], `1/4 is 25%.`, `30% is meer dan 25%.`),
       G(PC, 'medium'), G(PC, 'medium'), G(BR, 'medium')
     ],
-    pip: { vraag: 'Hoeveel procent is 1/4?', opties: ['25%', '14%', '4%'], goed: 0 },
+    mek: { vraag: 'Hoeveel procent is 1/4?', opties: ['25%', '14%', '4%'], goed: 0 },
     trucs: ['B12', 'B22'], verbinding: 'verhouding-procent'
   });
 
@@ -849,7 +849,7 @@
       q: [G(TA, 'easy'), G(TA, 'easy'), G(TA, 'easy')]
     },
     zelf: { gen: TA, diff: 'easy', n: 6 },
-    pip: { vraag: 'Wat zegt de noemer?', opties: ['In hoeveel gelijke punten de taart is verdeeld', 'Hoeveel punten je eet', 'Hoeveel taarten er zijn'], goed: 0 },
+    mek: { vraag: 'Wat zegt de noemer?', opties: ['In hoeveel gelijke punten de taart is verdeeld', 'Hoeveel punten je eet', 'Hoeveel taarten er zijn'], goed: 0 },
     trucs: ['B04']
   });
 
@@ -858,7 +858,7 @@
     id: 'taart-2', titel: 'Taartpunten erbij en eraf', doel: 'Ik tel breuken met dezelfde noemer op.',
     warm: [G(TA, 'easy'), G(BR, 'easy')],
     film: [
-      tt('Pip eet 1/8 van de taart. Sem eet 2/8.', 8, [0, 1, 2]),
+      tt('Mek eet 1/8 van de taart. Sem eet 2/8.', 8, [0, 1, 2]),
       tt('De punten blijven achtsten. De noemer blijft 8.', 8, [0, 1, 2]),
       tt(`${T.tel}: 1 + 2 = 3. Samen 3/8.`, 8, [0, 1, 2], J('Wat is 1/8 + 2/8?', ['3/8', '3/16', '2/8'], 0)),
       tt('Pas op: 1/4 + 1/4 is 2/4, niet 2/8.', 4, [0, 1]),
@@ -885,7 +885,7 @@
       C(`Wat is 3/5 + 1/5?`, '4/5', ['4/10', '3/10'], `Noemer blijft 5.`, `${f(4, 5)}.`, { pos: 1 }),
       G(TA, 'medium'), G(BR, 'medium'), G(TA, 'medium')
     ],
-    pip: { vraag: 'Wat gebeurt er met de noemer bij 1/4 + 1/4?', opties: ['Die blijft 4', 'Die wordt 8', 'Die verdwijnt'], goed: 0 },
+    mek: { vraag: 'Wat gebeurt er met de noemer bij 1/4 + 1/4?', opties: ['Die blijft 4', 'Die wordt 8', 'Die verdwijnt'], goed: 0 },
     trucs: ['B04', 'B10']
   });
 
@@ -920,7 +920,7 @@
       N(`Hoeveel minuten is 2/3 uur?`, 40, `60 : 3 = 20. Dan keer 2.`, `<b>40</b>.`, { comma: false }),
       G(TA, 'medium'), G(BR, 'medium'), G(TA, 'hard')
     ],
-    pip: { vraag: 'Hoeveel minuten is een kwart uur?', opties: ['15', '25', '4'], goed: 0 },
+    mek: { vraag: 'Hoeveel minuten is een kwart uur?', opties: ['15', '25', '4'], goed: 0 },
     trucs: ['B05', 'B06'], verbinding: 'klok-breuk'
   });
 

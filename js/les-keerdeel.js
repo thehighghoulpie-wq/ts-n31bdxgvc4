@@ -11,7 +11,7 @@
   const rotate = (opts, goed) => { const r = (cnt++) % opts.length; return { opts: opts.slice(r).concat(opts.slice(0, r)), goed: (goed - r + opts.length) % opts.length }; };
   const CH = (text, choices, goed, hint, explain, fouten) => { const R = rotate(choices, goed); return Object.assign({ kind: 'choice', text, choices: R.opts, answer: R.goed, hint, explain }, fouten ? { fouten } : {}); };
   const draai = o => { const R = rotate(o.opties, o.goed); o.opties = R.opts; o.goed = R.goed; return o; };
-  const klaar = d => { d.lessen.forEach(l => { l.film.concat(l.extra.film || []).forEach(sx => sx.jouw && draai(sx.jouw)); draai(l.pip); }); return d; };
+  const klaar = d => { d.lessen.forEach(l => { l.film.concat(l.extra.film || []).forEach(sx => sx.jouw && draai(sx.jouw)); draai(l.mek); }); return d; };
   const sc = (say, model, st, jouw) => Object.assign({ say, model, st }, jouw ? { jouw } : {});
   const jw = (vraag, opties, goed) => ({ vraag, opties, goed });
   const B = (rijen, kolommen, split) => ({ model: 'blokken', st: Object.assign({ rijen, kolommen, kleur: 'a' }, split != null ? { split } : {}) });
@@ -96,7 +96,7 @@
         },
         zelf: [{ gen: 'rekenen/tafels', diff: 'easy' }, tm(6, 4, 'Blok: 6 rijen van 4. Bekend: 5 × 4 = 20.', '5 × 4 = 20, plus 4 is <b>24</b>.'), ctx('Op de markt liggen 7 rijen met 4 mango\'s. Hoeveel mango\'s liggen er?', 7, 4, 'Blok: 7 rijen van 4. Bekend: 7 × 2 = 14, dubbel dat.', '7 × 4 = <b>28</b>.'),
           { gen: 'rekenen/tafels', diff: 'medium' }, ctx('In de bioscoop zijn 8 rijen met 6 stoelen. Hoeveel stoelen?', 8, 6, 'Blok: 8 rijen van 6. Bekend: 8 × 5 = 40, plus 8.', '8 × 5 = 40, plus 8 is 48. Dus 8 × 6 = <b>48</b>.'), { gen: 'rekenen/tafels', diff: 'medium' }],
-        pip: { vraag: 'Waarom is 3 × 8 hetzelfde als 8 × 3?', opties: ['Je draait dezelfde rechthoek om', 'Omdat de getallen klein zijn', 'Dat is toeval'], goed: 0 },
+        mek: { vraag: 'Waarom is 3 × 8 hetzelfde als 8 × 3?', opties: ['Je draait dezelfde rechthoek om', 'Omdat de getallen klein zijn', 'Dat is toeval'], goed: 0 },
         trucs: ['T20', 'T23', 'X04'], verbinding: 'tafel-rechthoek'
       },
       /* ---------- 2. x5 en x9 ---------- */
@@ -122,7 +122,7 @@
           q: [t5(4), t9(3), t5(7)]
         },
         zelf: [t5(9), t9(5), t9(9), ctx('Op een rij staan 9 emmers met elk 4 schelpen. Hoeveel schelpen?', 9, 4, h9(4), '10 × 4 = 40, min 4 is 36. Dus 9 × 4 = <b>36</b>.'), { gen: 'rekenen/tafels', diff: 'medium' }, { gen: 'rekenen/tafels', diff: 'medium' }],
-        pip: { vraag: 'Hoe reken je 9 × 6 handig?', opties: ['10 × 6 = 60, min één keer 6', '10 × 6 = 60, plus 6', 'Gewoon raden'], goed: 0 },
+        mek: { vraag: 'Hoe reken je 9 × 6 handig?', opties: ['10 × 6 = 60, min één keer 6', '10 × 6 = 60, plus 6', 'Gewoon raden'], goed: 0 },
         trucs: ['T01', 'T02', 'T03', 'T06', 'T07'], verbinding: 'keer-sprongen'
       },
       /* ---------- 3. x6 x4 x8 ---------- */
@@ -147,7 +147,7 @@
           q: [t6(4), t4(5), t8(3)]
         },
         zelf: [t6(7), t4(9), t8(7), t6(6), ctx('Een carnavalswagen heeft 8 rijen van 8 lampjes. Hoeveel lampjes?', 8, 8, 'Bekend: 8 → 16 → 32. Bouw: nog een keer verdubbelen.', '8 → 16 → 32 → <b>64</b>.'), { gen: 'rekenen/tafels', diff: 'hard' }],
-        pip: { vraag: 'Hoe kom je van 3 × 7 naar 6 × 7?', opties: ['Verdubbelen: 21 + 21', 'Er 3 bij optellen', '7 min 3'], goed: 0 },
+        mek: { vraag: 'Hoe kom je van 3 × 7 naar 6 × 7?', opties: ['Verdubbelen: 21 + 21', 'Er 3 bij optellen', '7 min 3'], goed: 0 },
         trucs: ['T08', 'T09', 'T10', 'T11', 'T12'], verbinding: 'keer-sprongen'
       },
       /* ---------- 4. analogie ---------- */
@@ -166,13 +166,13 @@
           { stap: 'Bouw: tel de nullen', q: an(6, 7, 2, 0) },
           { stap: 'Bekijk: tel ze nog een keer', q: an(4, 9, 1, 1) }
         ],
-        check: [an(7, 8, 0, 1), an(5, 6, 2, 0), ctx('Een doos heeft 300 kralen. Pip koopt 4 dozen. Hoeveel kralen?', 3, 400, 'Bekend: 3 × 4 = 12. Bouw: twee nullen erachter.', '3 × 4 = 12. Met twee nullen: <b>1200</b>.')],
+        check: [an(7, 8, 0, 1), an(5, 6, 2, 0), ctx('Een doos heeft 300 kralen. Mek koopt 4 dozen. Hoeveel kralen?', 3, 400, 'Bekend: 3 × 4 = 12. Bouw: twee nullen erachter.', '3 × 4 = 12. Met twee nullen: <b>1200</b>.')],
         extra: {
           film: [sc('4 × 3 = 12. Dus 4 × 30 = 120.', 'tabel', { rijen: [['rekensom', '4 × 3', '4 × 30'], ['uitkomst', 12, 120]], pijlen: [{ van: 1, naar: 2, label: '+ 1 nul' }] }), sc('En 4 × 300 is 1200. Twee nullen erbij.', 'tabel', { rijen: [['rekensom', '4 × 3', '4 × 300'], ['uitkomst', 12, 1200]], pijlen: [{ van: 1, naar: 2, label: '+ 2 nullen' }] })],
           q: [an(2, 4, 1, 0), an(3, 5, 1, 0), an(2, 3, 2, 0)]
         },
         zelf: [an(9, 4, 1, 0), an(6, 6, 2, 0), an(8, 7, 1, 1), an(7, 5, 0, 2), ctx('Een bus rijdt 5 keer per dag een rondje van 80 km. Hoeveel km per dag?', 5, 80, 'Bekend: 5 × 8 = 40. Bouw: één nul erbij.', '5 × 8 = 40, met één nul: <b>400</b> km.'), { gen: 'rekenen/tafels', diff: 'hard' }],
-        pip: { vraag: 'Hoe reken je 60 × 70 uit?', opties: ['6 × 7 = 42, dan twee nullen erbij', '6 × 7 = 42, dan één nul erbij', '60 + 70'], goed: 0 },
+        mek: { vraag: 'Hoe reken je 60 × 70 uit?', opties: ['6 × 7 = 42, dan twee nullen erbij', '6 × 7 = 42, dan één nul erbij', '60 + 70'], goed: 0 },
         trucs: ['T19', 'T17', 'G06'], verbinding: 'analogie-nullen'
       },
       /* ---------- 5. splitsen ---------- */
@@ -198,7 +198,7 @@
           q: [sp(2, 13), sp(3, 15), sp(4, 21)]
         },
         zelf: [sp(7, 38), sp(4, 27), sp(9, 23), sp(6, 45), ctx('Op het strand liggen 12 rijen met 15 ligbedden. Hoeveel ligbedden?', 12, 15, 'Bekend: 12 × 10 en 12 × 5. Bouw: tel op.', '12 × 10 = 120 en 12 × 5 = 60. Samen <b>180</b>.', { 135: 'Bijna! Je liet een stukje weg. Reken 12 × 10 en 12 × 5.' }), { gen: 'rekenen/tafels', diff: 'hard' }],
-        pip: { vraag: 'Hoe reken je 7 × 38 met splitsen?', opties: ['7 × 30 + 7 × 8', '7 × 30 + 8', '7 + 38'], goed: 0 },
+        mek: { vraag: 'Hoe reken je 7 × 38 met splitsen?', opties: ['7 × 30 + 7 × 8', '7 × 30 + 8', '7 + 38'], goed: 0 },
         trucs: ['T14', 'T21', 'T22'], verbinding: 'rechthoek-splitsen'
       },
       /* ---------- 6. compenseren / verwisselen / schatten ---------- */
@@ -228,7 +228,7 @@
         zelf: [K('9 × 99 =', 891, 'Bekend: 9 × 100 = 900. Bouw: min 9.', '900 − 9 = <b>891</b>.', { 909: 'Bijna! Het moet er juist af.', 899: 'Bijna! Je haalde 1 eraf, maar het zijn 9 keer 1.' }), K('15 × 99 =', 1485, 'Bekend: 15 × 100 = 1500. Bouw: min 15.', '1500 − 15 = <b>1485</b>.', { 1515: 'Bijna! Het moet er juist af.' }),
           K('8 × 98 =', 784, 'Bekend: 8 × 100 = 800. Bouw: 8 × 2 = 16 eraf.', '800 − 16 = <b>784</b>.', { 816: 'Bijna! Het moet er juist af.' }), K('4 × 17 × 25 =', 1700, 'Blok: verwissel. Bekend: 4 × 25 = 100.', '4 × 25 = 100, dan 100 × 17 = <b>1700</b>.'),
           CH('Bekijk: 99 × 61 is ...', ['iets minder dan 6100', 'iets meer dan 6100', 'precies 6100'], 0, 'Bekijk: 99 is 1 minder dan 100.', '99 × 61 is net minder dan 100 × 61 = 6100. Het antwoord is 6039.', { 'iets meer dan 6100': 'Bijna! 99 is minder dan 100, dus ook de uitkomst.', 'precies 6100': 'Bijna! 99 is niet 100.' }), { gen: 'rekenen/tafels', diff: 'hard' }],
-        pip: { vraag: 'Waarom doe je bij 12 × 99 min 12 en niet plus 12?', opties: ['Want 99 is minder dan 100', 'Want 12 is groot', 'Dat is toeval'], goed: 0 },
+        mek: { vraag: 'Waarom doe je bij 12 × 99 min 12 en niet plus 12?', opties: ['Want 99 is minder dan 100', 'Want 12 is groot', 'Dat is toeval'], goed: 0 },
         trucs: ['T16', 'T20', 'G18', 'X01'], verbinding: 'schatten-controleren'
       },
       /* ---------- 7. verdubbelen-halveren ---------- */
@@ -256,7 +256,7 @@
         },
         zelf: [K('12 × 25 =', 300, 'Bekend: 6 × 50. Bouw: de helft van 600.', '12 × 25 = 6 × 50 = <b>300</b>.', { 150: 'Bijna! Je verdubbelde de 25 niet.' }), K('16 × 25 =', 400, 'Bekend: 4 × 100.', '16 × 25 = 4 × 100 = <b>400</b>.'), K('25 × 44 =', 1100, 'Bekend: 44 × 100 : 4.', '4400 : 4 = <b>1100</b>.'),
           K('32 × 25 =', 800, 'Bekend: 8 × 100.', '32 × 25 = 8 × 100 = <b>800</b>.'), ctx('Een zaal heeft 18 rijen met 25 stoelen. Hoeveel stoelen?', 18, 25, 'Bekend: 9 × 50 = 900 : 2.', '18 × 25 = 9 × 50 = <b>450</b>.', { 225: 'Bijna! Je verdubbelde de 25 niet.' }), { gen: 'rekenen/tafels', diff: 'hard' }],
-        pip: { vraag: 'Waarom blijft 18 × 25 gelijk aan 9 × 50?', opties: ['De helft zo breed en dubbel zo hoog is dezelfde rechthoek', 'Omdat 9 bij 18 hoort', 'Dat is toeval'], goed: 0 },
+        mek: { vraag: 'Waarom blijft 18 × 25 gelijk aan 9 × 50?', opties: ['De helft zo breed en dubbel zo hoog is dezelfde rechthoek', 'Omdat 9 bij 18 hoort', 'Dat is toeval'], goed: 0 },
         trucs: ['T15', 'T13', 'T18', 'T06'], verbinding: 'keer25-kwart'
       },
       /* ---------- 8. vlot ---------- */
@@ -281,7 +281,7 @@
           q: [dt(3, 4), dt(5, 6), tm(2, 9, 'Bekend: 9 + 9.', '9 + 9 = <b>18</b>.')]
         },
         zelf: [{ gen: 'rekenen/tafels', diff: 'medium' }, { gen: 'rekenen/tafels', diff: 'hard' }, dt(6, 9), dt(7, 7), tm(8, 8, 'Bekend: 8 → 16 → 32 → 64.', '<b>64</b>.'), { gen: 'rekenen/delen', diff: 'easy' }],
-        pip: { vraag: 'Hoe vind je 56 : 7 als je 7 × 8 kent?', opties: ['Omdraaien: 7 × 8 = 56, dus 56 : 7 = 8', '56 + 7', '56 − 7'], goed: 0 },
+        mek: { vraag: 'Hoe vind je 56 : 7 als je 7 × 8 kent?', opties: ['Omdraaien: 7 × 8 = 56, dus 56 : 7 = 8', '56 + 7', '56 − 7'], goed: 0 },
         trucs: ['T23', 'T02', 'T09'], verbinding: 'tabel-tafels'
       }
     ],
@@ -304,8 +304,8 @@
   const BUS = { model: 'blokken', st: { stapels: [40, 40, 40, 5], gelijk: false } };
   registerLes('rekenen/delen', klaar({
     aanpak: {
-      naam: 'De Pip-hap-aanpak',
-      ezel: 'Keer – Hap – Rest – Check: Pip hapt eerst groot!', // eigen ezelsbrug
+      naam: 'De Mek-hap-aanpak',
+      ezel: 'Keer – Hap – Rest – Check: Mek hapt eerst groot!', // eigen ezelsbrug
       stappen: ['Keer: maak er een keersom van', 'Hap: neem grote happen', 'Rest: kijk wat overblijft', 'Check: keer terug en plus rest'],
       voorbeeld: { som: '361 : 7', regels: ['Keer: 7 × ? = 361', 'Hap: 7 × 50 = 350, nog 11', 'Hap: 7 × 1 = 7, nog 4', 'Rest: 51 rest 4', 'Check: 51 × 7 + 4 = 361 ✓'] }
     },
@@ -332,7 +332,7 @@
           q: [dt(2, 5), dt(3, 4), dt(5, 5)]
         },
         zelf: [dt(6, 7), dt(8, 8), dt(9, 6), K('54 koekjes in 6 gelijke dozen. Hoeveel per doos?', 9, 'Keer: 6 × ? = 54. Denk aan 6 × 9.', '6 × 9 = 54, dus 54 : 6 = <b>9</b>.', { 48: 'Bijna! Delen is niet min. Vraag: 6 × ? = 54.' }), { gen: 'rekenen/delen', diff: 'easy' }, { gen: 'rekenen/delen', diff: 'easy' }],
-        pip: { vraag: 'Hoe vind je 42 : 6 als je 6 × 7 kent?', opties: ['6 × 7 = 42, dus 42 : 6 = 7', '42 − 6', '42 + 6'], goed: 0 },
+        mek: { vraag: 'Hoe vind je 42 : 6 als je 6 × 7 kent?', opties: ['6 × 7 = 42, dus 42 : 6 = 7', '42 − 6', '42 + 6'], goed: 0 },
         trucs: ['T23', 'T33'], verbinding: 'keer-deel-omkeren'
       },
       /* ---------- 2. rest ---------- */
@@ -357,7 +357,7 @@
           q: [dq(13, 4), drest(13, 4), drest(17, 5)]
         },
         zelf: [drest(38, 6), dq(52, 8), drest(52, 8), K('25 : 6 = 4 rest ?', 1, 'Hap: 6 × 4 = 24. Rest: 25 − 24.', '25 − 24 = <b>1</b>.', { 7: 'Bijna! Rest 7 is groter dan 6. Neem een hap meer.' }), { gen: 'rekenen/delen', diff: 'medium' }, { gen: 'rekenen/delen', diff: 'medium' }],
-        pip: { vraag: 'Waarom kan bij delen door 6 de rest nooit 6 zijn?', opties: ['Dan past er nog een hap in', 'Omdat 6 een even getal is', 'Dat mag niet van de juf'], goed: 0 },
+        mek: { vraag: 'Waarom kan bij delen door 6 de rest nooit 6 zijn?', opties: ['Dan past er nog een hap in', 'Omdat 6 een even getal is', 'Dat mag niet van de juf'], goed: 0 },
         trucs: ['T26', 'T27'], verbinding: 'keer-deel-omkeren'
       },
       /* ---------- 3. betekenis rest ---------- */
@@ -389,7 +389,7 @@
           K('Een lint van 100 cm. Je knipt stukken van 30 cm. Hoeveel hele stukken?', 3, 'Rest: 100 : 30 = 3 rest 10. De rest is te kort voor een stuk.', '3 × 30 = 90. Er blijft 10 cm over: <b>3</b> stukken.', { 4: 'Bijna! Het laatste stukje is maar 10 cm. Dat is geen heel stuk.' }),
           K('Een busje vervoert 8 mensen. Hoeveel busjes voor 50 mensen?', 7, 'Keer: 50 : 8 = 6 rest 2. De rest moet ook mee.', '6 volle busjes en 2 mensen: <b>7</b> busjes.', { 6: 'Bijna! De 2 mensen die overblijven moeten ook mee.' }),
           K('17 stickers eerlijk over 5 kinderen. Hoeveel stickers over?', 2, 'Hap: 5 × 3 = 15. Rest: 17 − 15.', '17 − 15 = <b>2</b> stickers over.', { 3: 'Bijna! Dat is het aantal stickers per kind. De rest is wat overblijft.' }), { gen: 'rekenen/delen', diff: 'medium' }, { gen: 'rekenen/verhaal', diff: 'medium' }],
-        pip: { vraag: 'Wanneer rond je de rest omhoog af?', opties: ['Als alles mee moet, zoals kinderen in bussen', 'Altijd', 'Nooit'], goed: 0 },
+        mek: { vraag: 'Wanneer rond je de rest omhoog af?', opties: ['Als alles mee moet, zoals kinderen in bussen', 'Altijd', 'Nooit'], goed: 0 },
         trucs: ['T26', 'T27', 'X02'], verbinding: 'rest-breuk'
       },
       /* ---------- 4. analogie ---------- */
@@ -414,7 +414,7 @@
           q: [K('60 : 2 =', 30, 'Keer: 6 : 2 = 3. Zet een nul erbij.', '6 : 2 = 3, dus 60 : 2 = <b>30</b>.', { 3: 'Bijna! Je liet de nul vallen.' }), K('800 : 4 =', 200, 'Keer: 8 : 4 = 2. Twee nullen erbij.', '8 : 4 = 2, dus 800 : 4 = <b>200</b>.', { 20: 'Bijna! Er ontbreekt een nul.' }), K('200 : 20 =', 10, 'Schrap een nul boven en onder: 20 : 2.', '20 : 2 = <b>10</b>.', { 1: 'Bijna! Controleer: 1 × 20 = 20, niet 200.' })]
         },
         zelf: [dn(8, 4, 2, 1), dn(7, 6, 1, 0), dn(9, 5, 2, 1), dn(6, 8, 1, 1), K('Een toren van 2400 blokjes in stapels van 60. Hoeveel stapels?', 40, 'Keer: 24 : 6 = 4. Schrap de nul.', '2400 : 60 = <b>40</b> stapels.', { 4: 'Bijna! Je schrapte te veel nullen.' }), { gen: 'rekenen/delen', diff: 'hard' }],
-        pip: { vraag: 'Hoe reken je 3600 : 90 uit?', opties: ['Schrap een nul boven en onder: 360 : 9 = 40', 'Schrap alleen boven een nul', '36 : 9 = 4 en klaar'], goed: 0 },
+        mek: { vraag: 'Hoe reken je 3600 : 90 uit?', opties: ['Schrap een nul boven en onder: 360 : 9 = 40', 'Schrap alleen boven een nul', '36 : 9 = 4 en klaar'], goed: 0 },
         trucs: ['T24', 'T19', 'T33'], verbinding: 'analogie-nullen'
       },
       /* ---------- 5. splitsen ---------- */
@@ -439,7 +439,7 @@
           q: [spd(48, 4, 40, 8), spd(63, 3, 60, 3), spd(55, 5, 50, 5)]
         },
         zelf: [spd(84, 7, 70, 14), spd(132, 4, 120, 12), spd(225, 5, 200, 25), spd(168, 8, 160, 8), K('Een lint van 192 cm in 6 gelijke stukken. Hoe lang is elk stuk? (splits 180 + 12)', 32, 'Hap: 180 : 6 = 30 en 12 : 6 = 2.', '30 + 2 = <b>32</b> cm.', { 302: 'Bijna! Plak 30 en 2 niet aan elkaar. Tel op.' }), { gen: 'rekenen/delen', diff: 'hard' }],
-        pip: { vraag: 'Hoe splits je 165 : 3 handig?', opties: ['150 : 3 en 15 : 3, dan optellen', '100 : 3 en 65 : 3', '165 − 3'], goed: 0 },
+        mek: { vraag: 'Hoe splits je 165 : 3 handig?', opties: ['150 : 3 en 15 : 3, dan optellen', '100 : 3 en 65 : 3', '165 − 3'], goed: 0 },
         trucs: ['T25', 'T31', 'T32'], verbinding: 'rechthoek-splitsen'
       },
       /* ---------- 6. happend delen ---------- */
@@ -465,7 +465,7 @@
           q: [happen(96, 4, 20), happen(75, 3, 20), happen(84, 6, 10)]
         },
         zelf: [happen(252, 6, 40), happen(378, 9, 40), happen(224, 7, 30), dq(361, 7), drest(361, 7), { gen: 'rekenen/delen', diff: 'hard' }],
-        pip: { vraag: 'Waarom begin je bij happend delen met een grote hap?', opties: ['Dan blijven er maar weinig happen over', 'Omdat het moet', 'Een grote hap is altijd goed'], goed: 0 },
+        mek: { vraag: 'Waarom begin je bij happend delen met een grote hap?', opties: ['Dan blijven er maar weinig happen over', 'Omdat het moet', 'Een grote hap is altijd goed'], goed: 0 },
         trucs: ['T26', 'T27', 'T33'], verbinding: 'breuk-delen'
       },
       /* ---------- 7. controleren ---------- */
@@ -490,7 +490,7 @@
           q: [K('6 × 4 = 24. Wat is 24 : 6?', 4, 'Keer: omgekeerde som.', '24 : 6 = <b>4</b>.', { 6: 'Bijna! Dat is de deler.' }), K('5 × 9 = 45. Wat is 45 : 5?', 9, 'Keer: omgekeerde som.', '45 : 5 = <b>9</b>.', { 5: 'Bijna! Dat is de deler.' }), drest(11, 3)]
         },
         zelf: [K('8 × 17 = 136. Wat is 136 : 8?', 17, 'Keer: omgekeerde som.', '136 : 8 = <b>17</b>.', { 8: 'Bijna! Dat is de deler.' }), CH('Welke uitkomst klopt: 83 : 9?', ['9 rest 2', '8 rest 11', '10 rest 2'], 0, 'Check: 9 × 9 + 2 = 83.', '9 × 9 = 81 en 81 + 2 = 83.', { '8 rest 11': 'Bijna! Rest 11 is groter dan 9.', '10 rest 2': 'Bijna! 10 × 9 + 2 = 92, niet 83.' }), K('Check: 12 × 6 + 5 = ?', 77, 'Check: 12 × 6 = 72.', '72 + 5 = <b>77</b>.'), dq(77, 6), drest(77, 6), { gen: 'rekenen/delen', diff: 'hard' }],
-        pip: { vraag: 'Hoe check je 252 : 6 = 42?', opties: ['42 × 6 = 252', '252 + 6', '42 + 6'], goed: 0 },
+        mek: { vraag: 'Hoe check je 252 : 6 = 42?', opties: ['42 × 6 = 252', '252 + 6', '42 + 6'], goed: 0 },
         trucs: ['T33', 'T27', 'T23', 'X01'], verbinding: 'keer-deel-omkeren'
       },
       /* ---------- 8. vlot ---------- */
@@ -515,7 +515,7 @@
           q: [dt(2, 6), dt(5, 8), drest(14, 4)]
         },
         zelf: [{ gen: 'rekenen/delen', diff: 'easy' }, { gen: 'rekenen/delen', diff: 'medium' }, dt(9, 9), dt(8, 7), drest(53, 8), { gen: 'rekenen/delen', diff: 'medium' }],
-        pip: { vraag: 'Welke deelsommen horen bij 6 × 7 = 42?', opties: ['42 : 6 = 7 en 42 : 7 = 6', '42 : 6 = 6', '42 : 7 = 7'], goed: 0 },
+        mek: { vraag: 'Welke deelsommen horen bij 6 × 7 = 42?', opties: ['42 : 6 = 7 en 42 : 7 = 6', '42 : 6 = 6', '42 : 7 = 7'], goed: 0 },
         trucs: ['T23', 'T26', 'T28'], verbinding: 'tabel-tafels'
       }
     ],

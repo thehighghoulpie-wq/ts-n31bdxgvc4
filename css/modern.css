@@ -145,3 +145,6 @@ body.noanim *, body.noanim *::before, body.noanim *::after { animation: none !im
 .seg.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .seg .opt { min-width: 0; padding-left: 6px; padding-right: 6px; font-size: .95rem; }
 .seg .opt { overflow: hidden; }
+
+/* wit op lichtblauw (Papiamentu) beter leesbaar */
+.btn:not(.ghost) { text-shadow: 0 1px 2px rgba(20, 10, 70, .55); }

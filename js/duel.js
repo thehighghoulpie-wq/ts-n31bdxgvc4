@@ -9,10 +9,19 @@
    Kindvriendelijk: je kunt niet verliezen. Een fout vangt je schild op en je ziet
    meteen het goede antwoord. Een verslagen ondeugniet wordt je vriendje.
    ===================================================================== */
-const DUEL_FOES = [   // ondeugende diertjes die de sterren hebben gepikt (onze eigen huisdieren, met een maskertje)
-  { pet: 'kat', name: 'Miepie de Snoeper', hp: 4 }, { pet: 'flamingo', name: 'Flip Fladder', hp: 4 }, { pet: 'leguaan', name: 'Luna Lol', hp: 5 },
-  { pet: 'uil', name: 'Hoepla Hups', hp: 5 }, { pet: 'wolk', name: 'Pluis Plons', hp: 6 }, { pet: 'schildpad', name: 'Turbo Treuzel', hp: 6 },
-  { pet: 'eenhoorn', name: 'Glitter Giebel', hp: 7 }, { pet: 'draak', name: 'Vonk de Vlam', hp: 8 }];
+// De Etui-bende: spullen uit een vergeten etui, tot leven gekomen. val = hoe ze verliezen (zo gênant mogelijk), dank = daarna
+const DUEL_FOES = [
+  { id: 'prop', hp: 4, val: 'O nee! Prop vouwt open. Er staat een tekening van een pony op.', dank: 'Jij hangt hem op de koelkast. Hij huilt van geluk.' },
+  { id: 'vlek', hp: 4, val: 'Vlek schrikt zich een hoedje en wordt van schrik… roze met stipjes.', dank: 'Hij vindt het eigenlijk best mooi staan.' },
+  { id: 'poef', hp: 5, val: 'HATSJOE! Poef niest zichzelf het lokaal uit.', dank: 'Hij komt terug met een zakdoek. En met sorry.' },
+  { id: 'plak', hp: 5, val: 'Plak plakt vast aan zijn eigen neus en rolt zich helemaal af.', dank: 'Jij rolt hem weer netjes op. Hij laat je niet meer los.' },
+  { id: 'knoop', hp: 6, val: 'Knoop struikelt over zichzelf en wordt per ongeluk een schattig strikje.', dank: 'Hij durft niet te zeggen dat hij het leuk vindt.' },
+  { id: 'nietes', hp: 6, val: '"Nietes! Nietes! WELLES! …Wacht." Nietes heeft van zichzelf verloren.', dank: 'Hij oefent nu op het woord "misschien".' },
+  { id: 'scherp', hp: 7, val: 'Scherp hapt in zijn eigen staart. Au. Nu heeft hij een krulletje.', dank: 'Hij slijpt voortaan alleen nog potloden. Beloofd.' },
+  { id: 'rinkel', hp: 8, val: 'TRRR… rrr… zzz. Rinkel valt midden in het gevecht in slaap.', dank: 'Jij zet hem goed. Voor het eerst in zijn leven loopt hij gelijk.' }];
+DUEL_FOES.forEach(f => { f.name = WIE[f.id].name; });
+const foeSVG = (f, stand = 'blij', cls = '') => figuur(f.id, stand, 'pet ' + cls);
+const foeStand = (stand, ms) => { const el = $('#dfoe .fig'); if (!el) return; const n = figZet(el, stand); clearTimeout(DS.ft); if (ms) DS.ft = setTimeout(() => { if (n.isConnected) figZet(n, DS.hp <= 1 ? 'zweet' : 'blij'); }, ms); };
 const DS = { on: false };   // toestand van het duel
 
 /* ---------- geluid (eigen synth, zacht en in één toonladder) ---------- */
@@ -187,11 +196,11 @@ function openDuel() {
   const gd = D.games.duel || {};
   DS.on = false; G.over = true;
   gameShell('⚔️ Toverduel', `<div class="gba win intro">
-      <div class="gba-pic">${avatarSVG(look(), 'lach', 'mini')}<span class="vs">VS</span>${petSVG(DUEL_FOES[Math.min(gd.round || 0, DUEL_FOES.length - 1)].pet, 'flip')}</div>
+      <div class="gba-pic">${avatarSVG(look(), 'lach', 'mini')}<span class="vs">VS</span>${foeSVG(DUEL_FOES[Math.min(gd.round || 0, DUEL_FOES.length - 1)], 'aanval')}</div>
       <p class="gba-txt" id="dintro"></p><div class="gba-menu" id="dmenu"></div></div>`);
   $('#gstat').textContent = `🏆 ${gd.wins || 0}`;
-  const intro = tri(['De ondeugende diertjes hebben sterren gepikt! Beantwoord vragen om spreuken te toveren. Een fout? Je schild vangt het op. Welk vak kies je?', 'E bestianan malkriado a horta strea! Kontestá preguntanan pa hasi hechizo. Un fout? Bo eskudo ta tene. Kua materia bo ta skohe?', 'The cheeky critters stole stars! Answer questions to cast spells. A mistake? Your shield catches it. Which subject?']);
-  typeOut($('#dintro'), intro).then(() => {
+  const intro = tri(['De Etui-bende heeft sterren gepikt! Goed antwoord? Dan tover je een spreuk. Fout? Je schild vangt het op. Welk vak kies je?', null, 'The Pencil Case Gang stole stars! A right answer casts a spell. A mistake? Your shield catches it. Which subject?']);
+  typeOut($('#dintro'), intro).then(() => { if (!$('#dmenu')) return;
     const subs = [['rekenen', '🔢 ' + tri(['Rekenen', 'Matemátika', 'Maths'])], ['taal', '📖 ' + tri(['Taal', 'Idioma', 'Language'])], ['papiamentu', '🏝️ Papiamentu'], ['mix', '🎲 ' + tri(['Alles door elkaar', 'Tur kos mesklá', 'Mixed'])]].filter(s => s[0] === 'mix' || SUBJECT[s[0]]);
     gbaMenu($('#dmenu'), subs.map(s => s[1]), i => duelStart(subs[i][0]));
   });
@@ -207,7 +216,7 @@ function duelStart(subj) {
       <div class="dbar foe"><b>${foe.name}</b><span class="dhp" id="dhp"></span></div>
       <div class="dcombo" id="dcombo"></div>
       <div class="dactor me" id="dme">${avatarSVG(look(), 'blij', '')}</div>
-      <div class="dactor foe flip" id="dfoe">${petSVG(foe.pet, 'dfoe-pet')}<span class="dmask" aria-hidden="true"></span></div>
+      <div class="dactor foe" id="dfoe">${foeSVG(foe, 'blij', 'dfoe-pet')}</div>
       <div class="dground" aria-hidden="true"></div>
     </div>
     <div class="gba win dq"><div class="gba-txt" id="dqtext"></div><div class="dqvis" id="dqvis"></div><div class="gba-menu" id="dqmenu"></div></div>
@@ -268,7 +277,7 @@ async function duelAttack(st, sup) {
   if (sup) { st.classList.add('super'); DSFX.superr(); floatText(st, mx, my - 70, tri(['SUPERSPREUK!', 'SÚPER HECHIZO!', 'SUPER SPELL!']), 'super'); }
   await projectile(st, [mx + 40, my - 30], [fx, fy], sup);
   // raak: korte stilstand (hit-stop), witte flits op het doel, terugslag en sterretjes
-  DSFX.hit(); $('#dfoe').classList.add('hitflash'); sparks(st, fx, fy, sup ? 18 : 10, sup ? ['🌈', '✦', '★', '💖'] : undefined);
+  DSFX.hit(); foeStand('geraakt', 1100); $('#dfoe').classList.add('hitflash'); sparks(st, fx, fy, sup ? 18 : 10, sup ? ['🌈', '✦', '★', '💖'] : undefined);
   floatText(st, fx, fy - 50, sup ? '−2' : '−1', 'dmg');
   await dwait(90);
   go(fo, { x: sup ? 46 : 26, r: 10, sx: .9, sy: 1.1 }, 120, EASE.out).then(() => go(fo, { x: 0, r: 0, sx: 1, sy: 1 }, 520, EASE.spring));
@@ -279,7 +288,7 @@ async function duelAttack(st, sup) {
 }
 async function duelFoeTurn(st) {
   const me = DS.me, fo = DS.fo;
-  DSFX.almost();
+  DSFX.almost(); foeStand('aanval', 1500);
   $('#dqtext').innerHTML = `<b>${tri(['Bijna!', 'Kasi!', 'Almost!'])}</b> ${tri(['Het antwoord is', 'E kontesta ta', 'The answer is'])} <b class="ans">${DS.q.ans}</b>.`;
   await go(fo, { x: 18, sy: .88, sx: 1.08 }, 180, EASE.out);
   await go(fo, { x: -30, sy: 1.08, sx: .94 }, 130, EASE.in);
@@ -289,7 +298,7 @@ async function duelFoeTurn(st) {
   $('#dme').classList.add('shieldup'); DSFX.shield();
   await p;
   if (DS.shield > 0) DS.shield--;
-  else { DS.shield = 3; floatText(st, mx, my - 90, tri(['Pip geeft je nieuwe schilden!', 'Pip ta duna bo eskudo nobo!', 'Pip gives you new shields!']), 'help'); }
+  else { DS.shield = 3; floatText(st, mx, my - 90, tri(['Mek geeft je nieuwe schilden!', 'Mek ta duna bo eskudo nobo!', 'Mek gives you new shields!']), 'help'); }
   floatText(st, mx, my - 50, '🛡️', 'block'); sparks(st, mx + 20, my - 10, 8, ['💧', '✧']);
   duelBars();
   go(fo, { x: 0, sx: 1, sy: 1 }, 480, EASE.spring);
@@ -299,9 +308,12 @@ async function duelFoeTurn(st) {
 async function duelWin(st) {
   DS.on = false; DSFX.music(false);
   const fo = DS.fo, [fx, fy] = center($('#dfoe'), st);
-  await go(fo, { r: 720, sx: .2, sy: .2, y: -30 }, 700, EASE.in);
+  // verliezen doet de bende altijd zo gênant mogelijk; daarna worden ze je vriendje
+  foeStand('verlies'); $('#dqvis').classList.add('empty'); $('#dqmenu').innerHTML = ''; typeOut($('#dqtext'), DS.foe.val);
+  await dwait(3400); if (!st.isConnected) return;
+  await go(fo, { r: 360, sx: .2, sy: .2, y: -30 }, 500, EASE.in);
   DSFX.poof(); sparks(st, fx, fy, 22, ['✦', '★', '💖', '✨']);
-  $('#dfoe').innerHTML = petSVG(DS.foe.pet, 'dfoe-pet friend'); fo.r = 0; paint(fo);
+  $('#dfoe').innerHTML = foeSVG(DS.foe, 'vriend', 'dfoe-pet friend'); fo.r = 0; paint(fo);
   await go(fo, { sx: 1, sy: 1, y: 0 }, 600, EASE.back);
   floatText(st, fx, fy - 70, '💖', 'block');
   $('#dme').innerHTML = avatarSVG(look(), 'lach', 'pose-spring hopnow');
@@ -310,8 +322,8 @@ async function duelWin(st) {
   gd.wins = (gd.wins || 0) + 1; gd.round = ((gd.round || 0) + 1) % DUEL_FOES.length; G.result = pct; if (pct > (gd.best || 0)) gd.best = pct;
   addStars(stars); save(); confetti(70); checkBadges();
   await dwait(900);
-  modal(`<div class="m-ico">${petSVG(DS.foe.pet)}</div><h2>${tri(['Gewonnen!', 'Bo a gana!', 'You won!'])}</h2>
-    <p>${tri([`${DS.foe.name} geeft de sterren terug en is nu je vriendje.`, `${DS.foe.name} ta debolbe e streanan i awor ta bo amigu.`, `${DS.foe.name} gives the stars back and is your friend now.`])}<br>${DS.right}/${DS.turns} ${tri(['goed', 'bon', 'right'])} · <b>+${stars} ⭐</b></p>`,
+  modal(`<div class="m-ico">${foeSVG(DS.foe, 'vriend')}</div><h2>${tri(['Gewonnen!', 'Bo a gana!', 'You won!'])}</h2>
+    <p>${tri([`${DS.foe.name} geeft de sterren terug. ${DS.foe.dank}`, null, `${DS.foe.name} gives the stars back and is your friend now.`])}<br>${DS.right}/${DS.turns} ${tri(['goed', 'bon', 'right'])} · <b>+${stars} ⭐</b></p>`,
     [{ label: tri(['Volgende ronde', 'Siguiente ronda', 'Next round']) + ' ⚔️', cls: 'primary', fn: () => duelStart(DS.subj) }, { label: t('back'), cls: 'ghost', fn: openGames }]);
 }
 
@@ -323,7 +335,7 @@ async function duelWin(st) {
     const grid = $('#games .gamegrid'); if (!grid || $('#games .duelcard')) return;
     const gd = D.games.duel || {}, foe = DUEL_FOES[Math.min(gd.round || 0, DUEL_FOES.length - 1)];
     const c = document.createElement('button'); c.className = 'duelcard card';
-    c.innerHTML = `<div class="dc-art">${avatarSVG(look(), 'lach', 'mini')}<span class="vs">VS</span>${petSVG(foe.pet, 'flip')}</div>
+    c.innerHTML = `<div class="dc-art">${avatarSVG(look(), 'lach', 'mini')}<span class="vs">VS</span>${foeSVG(foe, 'aanval')}</div>
       <div class="dc-txt"><b>⚔️ Toverduel</b><small>${tri(['Tover spreuken met goede antwoorden. Nieuw!', 'Hasi hechizo ku kontesta bon. Nobo!', 'Cast spells with right answers. New!'])}</small>
       <span class="pill">${tri(['Ronde', 'Ronda', 'Round'])} ${(gd.round || 0) + 1} · 🏆 ${gd.wins || 0}</span></div>`;
     c.onclick = () => { SND.click(); openDuel(); };

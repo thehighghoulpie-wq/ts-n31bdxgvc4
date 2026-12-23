@@ -137,13 +137,13 @@ const TRUCS = [
   ["S17","'t kofschip: stam op t, k, f, s, ch, p → -te, anders -de (E6).","werkte, speelde; reizen–reisde","Kijk naar het hele werkwoord."],
   ["S18","Jij/hij + t; staat jij erachter, dan geen t (E6).","Hij werkt. Werk jij?","Zo hoor je het."],
   ["S19","Trema: twee losse klanken.","ideeën, tweeën","Zo lees je het goed."],
-  ["S20","Aanhalingstekens om gesproken woorden.","Pip zei: \"Kom maar!\"","Je ziet wie praat."],
+  ["S20","Aanhalingstekens om gesproken woorden.","Mek zei: \"Kom maar!\"","Je ziet wie praat."],
   ["S21","Ge als zj: weetwoord.","horloge, giraf","Leenwoord."],
   ["L01","Signaalwoorden: omdat, daarom, maar, dus.","Het regende, dus ik bleef thuis.","Ze tonen het verband."],
   ["L02","Verwijswoorden: wie of wat bedoelen ze?","Mila pakt haar fiets. Ze fietst weg.","Kijk terug in de tekst."],
   ["L03","Hoofdgedachte: zeg de tekst in één zin.","Titel + eerste en laatste zin","Waar het over gaat."],
   ["L04","Voorspellen: titel en plaatje.","Ik denk dat de tekst over … gaat.","Daarna controleer je het."],
-  ["L05","Persoonsvorm: maak er een vraag van.","Loopt Pip naar huis?","Het eerste woord is de pv."],
+  ["L05","Persoonsvorm: maak er een vraag van.","Loopt Mek naar huis?","Het eerste woord is de pv."],
   ["L06","Onderwerp: wie of wat + pv?","Wie blaft? De hond.","Let op: Het regent."],
   ["L07","Zelfstandig naamwoord: kan er de of het voor?","de fiets","Dan is het een zn."],
   ["L08","Werkwoord: zet het in de verleden tijd.","fietsen–fietste","Werkwoorden veranderen."],
@@ -154,7 +154,7 @@ const TRUCS = [
   ["X02","Lees de vraag twee keer.","\"Hoeveel blijft over?\"","Je beantwoordt de echte vraag."],
   ["X03","\"Ongeveer\" = schatten mag.","398+503 ≈ 900","Afronden volstaat."],
   ["X04","Teken het: strook of getallenlijn.","¾ van 20","Een plaatje maakt het zichtbaar."],
-  ["X05","Leg het uit aan Pip.","Hoe deed je 48+39?","Uitleggen laat gaten zien."],
+  ["X05","Leg het uit aan Mek.","Hoe deed je 48+39?","Uitleggen laat gaten zien."],
   ["X06","Van een vergissing leer je.","Klopte 83−29 niet? Probeer 83−30+1.","Je leert van wat je dacht."]
 ];
 const TRUC = {}; TRUCS.forEach(r => { TRUC[r[0]] = { id: r[0], sectie: r[0][0], truc: r[1], voorbeeld: r[2], waarom: r[3] }; });

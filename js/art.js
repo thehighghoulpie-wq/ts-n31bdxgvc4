@@ -1,6 +1,6 @@
 'use strict';
 /* =====================================================================
-   Tekeningen: eigen chibi-tovenaarsleerling, huisdieren, Pip en de leraren.
+   Tekeningen: eigen chibi-tovenaarsleerling, huisdieren, Mek en de leraren.
    Alles is zelf getekend in SVG (geen bestaande figuren).
    ===================================================================== */
 function shade(hex, amt) {
@@ -40,7 +40,8 @@ const COLKEYS = ['skin', 'hair', 'eyes', 'robe', 'trim', 'extra', 'cape', 'outli
 const colOf = (L, k, fb) => (L.col && typeof L.col[k] === 'string' && /^#[0-9a-fA-F]{6}$/.test(L.col[k])) ? L.col[k] : fb;
 // omlijning: aan of uit, en één eigen kleur voor alles
 let OLX = { on: true, c: null };
-const ol = (c, w, op = 1) => OLX.on ? `stroke="${OLX.c || c}" stroke-width="${w}" stroke-opacity="${OLX.c ? Math.max(op, .9) : op}" stroke-linejoin="round"` : 'stroke="none"';
+// dezelfde dikke inktlijn als de ploeg (PL uit ploeg-motor.js); zelf een lijnkleur kiezen kan nog steeds
+const ol = (c, w) => OLX.on ? `stroke="${OLX.c || PL}" stroke-width="${(w * 2).toFixed(1)}" stroke-linejoin="round"` : 'stroke="none"';
 const CLIPS = ['geen', 'strikjes', 'sterren', 'bloem', 'haarband', 'hoofddoek'];
 const ROBECOLS = ['#8B6CF0', '#4D6BDB', '#14A3C7', '#4FC8A4', '#FFB547', '#E85D5D', '#FF8FB8', '#2A2366'];
 const TEKENS = [['ster', '⭐'], ['maan', '🌙'], ['zee', '🌊'], ['zon', '☀️']];
@@ -85,14 +86,14 @@ const ITEMS = {
   ],
   pet: [
     { id: 'geen', name: 'Nog geen huisdier', price: 0 },
-    { id: 'kat', name: 'Sterrenkat Miepie', price: 40 },
-    { id: 'flamingo', name: 'Flamingo Flip', price: 50 },
-    { id: 'leguaan', name: 'Leguaan Luna', price: 50 },
-    { id: 'uil', name: 'Uiltje Hoepla', price: 60 },
-    { id: 'wolk', name: 'Wolkje Pluis', price: 70 },
-    { id: 'schildpad', name: 'Schildpad Turbo', price: 80 },
-    { id: 'eenhoorn', name: 'Eenhoorn Glitter', price: 120 },
-    { id: 'draak', name: 'Babydraak Vonk', price: 150 }
+    { id: 'kat', name: 'Rek de harmonicakat', price: 40 },
+    { id: 'flamingo', name: 'Strik de flamingo', price: 50 },
+    { id: 'leguaan', name: 'Dutje de leguaan', price: 50 },
+    { id: 'uil', name: 'Flap de vleermuis', price: 60 },
+    { id: 'wolk', name: 'Wiebel de luchtkwal', price: 70 },
+    { id: 'schildpad', name: 'Palmpje de schildpad', price: 80 },
+    { id: 'eenhoorn', name: 'Softie de eenhoorn', price: 120 },
+    { id: 'draak', name: 'Peper de draak', price: 150 }
   ]
 };
 const ITEM = {}; for (const k in ITEMS) for (const it of ITEMS[k]) ITEM[k + ':' + it.id] = it;
@@ -104,7 +105,7 @@ const DEFAULT_LOOK = { skin: 3, hair: 'staarten', hairColor: 0, eyes: 0, outfit:
 const BODIES = [['meisje', '🧙'], ['jongen', '🧥']];   // alleen de tekenstijl van de kleding (wijde mantel of tuniek met broek)
 // kant-en-klare startpersonages: niemand hoeft te kiezen "wie ben jij", iedereen kiest een gezicht dat past
 const STARTERS = [
-  { id: 'nova', name: 'Nova', look: { body: 'meisje', skin: 3, hair: 'staarten', hairColor: 0, eyes: 0, lashes: true, brows: 'zacht', blush: 1 } },
+  { id: 'zap', name: 'Lila', look: { body: 'meisje', skin: 3, hair: 'staarten', hairColor: 0, eyes: 0, lashes: true, brows: 'zacht', blush: 1 } },
   { id: 'kai', name: 'Kai', look: { body: 'jongen', skin: 4, hair: 'scheiding', hairColor: 0, eyes: 1, lashes: false, brows: 'recht', blush: 0 } },
   { id: 'zuri', name: 'Zuri', look: { body: 'meisje', skin: 6, hair: 'afro', hairColor: 0, eyes: 0, lashes: true, brows: 'zacht', blush: 0 } },
   { id: 'milo', name: 'Milo', look: { body: 'jongen', skin: 1, hair: 'krulkop', hairColor: 2, eyes: 2, lashes: false, brows: 'recht', blush: 1, sproet: true } },
@@ -135,36 +136,15 @@ function randomLook(L) {
 }
 
 /* ---------- ogen en gezichtjes (gedeeld) ---------- */
-function animeEye(x, y, col, s = 1, mood = 'blij', o = {}) {
-  if (mood === 'lach') return `<path d="M${x - 10 * s} ${y + 2 * s} Q${x} ${y - 10 * s} ${x + 10 * s} ${y + 2 * s}" stroke="#2B2140" stroke-width="${3.6 * s}" fill="none" stroke-linecap="round"/>`;
-  if (mood === 'sterogen') return `<g><ellipse cx="${x}" cy="${y}" rx="${12 * s}" ry="${15 * s}" fill="#fff"/><path d="${starPath(x, y + 1 * s, 11.5 * s, 4.8 * s)}" fill="#FFD36E" stroke="#E0A92A" stroke-width="${1 * s}"/><circle cx="${x + 4 * s}" cy="${y - 5 * s}" r="${2.2 * s}" fill="#fff"/></g>`;
-  if (mood === 'hartogen') return `<g><ellipse cx="${x}" cy="${y}" rx="${12 * s}" ry="${15 * s}" fill="#fff"/><path d="${heartPath(x, y + 2 * s, 1.35 * s)}" fill="#FF5E8E"/><circle cx="${x + 4 * s}" cy="${y - 5 * s}" r="${2.2 * s}" fill="#fff"/></g>`;
-  if (mood === 'slaap') return `<path d="M${x - 10 * s} ${y} Q${x} ${y + 7 * s} ${x + 10 * s} ${y}" stroke="#2B2140" stroke-width="${3.4 * s}" fill="none" stroke-linecap="round"/>`;
-  if (mood === 'oeps') return `<path d="M${x - 8 * s} ${y - 7 * s} L${x + 6 * s} ${y} L${x - 8 * s} ${y + 7 * s}" stroke="#2B2140" stroke-width="${3.4 * s}" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="${x > 100 ? `rotate(180 ${x} ${y})` : ''}"/>`;
-  const big = mood === 'wow' ? 1.12 : 1, sh = o.shape || 'rond', k = sh === 'slaperig' ? .78 : 1, side = x > 100 ? 1 : -1;
-  const lid = sh === 'slaperig' ? `<path d="M${x - 12 * s} ${y - 5 * s} Q${x} ${y - 12 * s} ${x + 12 * s} ${y - 5 * s}" stroke="#2B2140" stroke-width="${4 * s}" fill="none" stroke-linecap="round"/>`
-    : `<path d="M${x - 12 * s} ${y - 8 * s} Q${x} ${y - 20 * s} ${x + 12 * s} ${y - 8 * s}" stroke="#2B2140" stroke-width="${4.8 * s}" fill="none" stroke-linecap="round"/>`;
-  const flick = sh === 'kat' ? `<path d="M${x + side * 10 * s} ${y - 10 * s} L${x + side * 17 * s} ${y - 15 * s}" stroke="#2B2140" stroke-width="${3 * s}" stroke-linecap="round"/>` : '';
-  const lash = o.lashes ? `<path d="M${x + side * 9 * s} ${y - 13 * s} l${side * 5 * s} ${-5 * s} M${x + side * 4 * s} ${y - 16 * s} l${side * 3 * s} ${-6 * s}" stroke="#2B2140" stroke-width="${2.2 * s}" stroke-linecap="round"/>` : '';
-  const extra = sh === 'sprank' ? `<path d="M${x - 4 * s} ${y + 1 * s} l${1.2 * s} ${2.8 * s} l${2.8 * s} ${1.2 * s} l${-2.8 * s} ${1.2 * s} l${-1.2 * s} ${2.8 * s} l${-1.2 * s} ${-2.8 * s} l${-2.8 * s} ${-1.2 * s} l${2.8 * s} ${-1.2 * s}Z" fill="#fff"/>` : sh === 'ster' ? sparkle(x - 4.5 * s, y + 2 * s, 4.6 * s, '#fff') : sh === 'hart' ? `<path d="${heartPath(x - 4 * s, y + 3.5 * s, .55 * s)}" fill="#FFB3D1"/>` : '';
-  const gs = sh === 'groot' ? 1.14 : 1, rx = 12 * s * big * gs * (sh === 'druppel' ? .84 : 1), ry = 15 * s * big * k * gs * (sh === 'druppel' ? 1.1 : 1);
-  const flick2 = o.lashes ? '' : `<path d="M${x + side * 10 * s} ${y - 9 * s} l${side * 4 * s} ${-3 * s}" stroke="#2B2140" stroke-width="${2.4 * s}" stroke-linecap="round"/>`;
-  return `<g><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff"/>
-    <ellipse cx="${x}" cy="${y + 1 * s}" rx="${rx - 1.6 * s}" ry="${ry - 1.6 * s}" fill="${shade(col, -.32)}"/>
-    <ellipse cx="${x}" cy="${y + 3 * s}" rx="${rx - 2.6 * s}" ry="${ry - 4 * s}" fill="${col}"/>
-    <ellipse cx="${x}" cy="${y + 8 * s * k}" rx="${rx - 4.5 * s}" ry="${4.4 * s}" fill="${shade(col, .42)}" opacity=".8"/>
-    <ellipse cx="${x}" cy="${y + 3 * s}" rx="${5.2 * s}" ry="${6.8 * s * k}" fill="#1E1630"/>
-    <ellipse cx="${x + 4 * s}" cy="${y - 5 * s * k}" rx="${4.3 * s}" ry="${4.8 * s}" fill="#fff"/><circle cx="${x - 4.2 * s}" cy="${y + 6.4 * s * k}" r="${2 * s}" fill="#fff"/><circle cx="${x + 5.4 * s}" cy="${y + 4.4 * s}" r="${1 * s}" fill="#fff" opacity=".9"/>
-    <path d="M${x - 8 * s} ${y + 10.5 * s * k} Q${x} ${y + 15.5 * s * k} ${x + 8 * s} ${y + 10.5 * s * k}" stroke="#fff" stroke-width="${1.7 * s}" fill="none" opacity=".42" stroke-linecap="round"/>
-    ${extra}${lid}${flick}${lash}${flick2}</g>`;
-}
-function mouth(x, y, mood, s = 1) {
-  if (mood === 'wow') return `<ellipse cx="${x}" cy="${y + 2 * s}" rx="${5 * s}" ry="${6 * s}" fill="#7A2E3A"/>`;
-  if (mood === 'oeps') return `<path d="M${x - 7 * s} ${y + 3 * s} q${3.5 * s} ${-4 * s} ${7 * s} 0 q${3.5 * s} ${4 * s} ${7 * s} 0" stroke="#7A2E3A" stroke-width="${2.6 * s}" fill="none" stroke-linecap="round"/>`;
-  if (mood === 'verlegen') return `<path d="M${x - 6 * s} ${y + 4 * s} q${3 * s} ${3 * s} ${6 * s} 0 q${3 * s} ${-3 * s} ${6 * s} 0" stroke="#7A2E3A" stroke-width="${2.6 * s}" fill="none" stroke-linecap="round"/>`;
-  if (mood === 'slaap') return `<ellipse cx="${x}" cy="${y + 5 * s}" rx="${3.4 * s}" ry="${4 * s}" fill="#7A2E3A"/>`;
-  if (mood === 'lach' || mood === 'sterogen' || mood === 'hartogen') return `<path d="M${x - 9 * s} ${y} Q${x} ${y + 13 * s} ${x + 9 * s} ${y} Z" fill="#7A2E3A"/><path d="M${x - 5 * s} ${y + 6 * s} Q${x} ${y + 10 * s} ${x + 5 * s} ${y + 6 * s}" fill="#FF8FA3"/>`;
-  return `<path d="M${x - 7.5 * s} ${y} Q${x} ${y + 2.5 * s} ${x + 7.5 * s} ${y} Q${x + 5.5 * s} ${y + 11 * s} ${x} ${y + 11 * s} Q${x - 5.5 * s} ${y + 11 * s} ${x - 7.5 * s} ${y}Z" fill="#6B2535" stroke="#4A1624" stroke-width="${1.2 * s}" stroke-linejoin="round"/><path d="M${x - 6.4 * s} ${y + 1.2 * s} Q${x} ${y + 3.6 * s} ${x + 6.4 * s} ${y + 1.2 * s} L${x + 5.6 * s} ${y + 4.2 * s} Q${x} ${y + 6.2 * s} ${x - 5.6 * s} ${y + 4.2 * s}Z" fill="#fff"/><ellipse cx="${x}" cy="${y + 8 * s}" rx="${3.6 * s}" ry="${2.3 * s}" fill="#FF8FA3"/>`;
+/* de tovenaar kijkt met dezelfde ogen en lacht met dezelfde mond als de ploeg */
+const OOGMOOD = { lach: 'boog', sterogen: 'ster', hartogen: 'hart', slaap: 'slaap', oeps: 'sip', wow: 'groot' };
+const MONDMOOD = { wow: 'o', oeps: 'golf', verlegen: 'klein', slaap: 'oo', lach: 'groot', sterogen: 'groot', hartogen: 'groot' };
+function avatarOog(x, y, col, mood, o = {}) {
+  const kant = x > 100 ? 1 : -1, sh = o.shape || 'rond', S1 = 1.02;
+  const soort = OOGMOOD[mood] || (sh === 'slaperig' ? 'half' : sh === 'groot' ? 'groot' : 'open'), dicht = /boog|slaap/.test(soort);
+  const X = dicht || mood === 'sterogen' || mood === 'hartogen' ? '' : sh === 'kat' ? `<path d="M${x + kant * 13} ${y - 7} L${x + kant * 22} ${y - 14}" stroke="${PL}" stroke-width="4.4" stroke-linecap="round"/>`
+    : sh === 'sprank' ? sparkle(x - 4, y + 6, 5.4, '#fff') : sh === 'ster' ? `<path d="${starPath(x - 4, y + 6, 5)}" fill="#FFE27A"/>` : sh === 'hart' ? `<path d="${heartPath(x - 4, y + 6, .8)}" fill="#FFB3D1"/>` : '';
+  return `<g${sh === 'druppel' ? ` transform="translate(${x} ${y}) scale(.86 1.08) translate(${-x} ${-y})"` : ''}>${oog(x, y, S1, col, soort, kant, { wimper: o.lashes && !dicht, lid: o.lid })}${X}</g>`;
 }
 const blush = (x1, x2, y, s = 1, op = .38) => op ? `<ellipse cx="${x1}" cy="${y}" rx="${9 * s}" ry="${5 * s}" fill="#FF7FA8" opacity="${op}"/><ellipse cx="${x2}" cy="${y}" rx="${9 * s}" ry="${5 * s}" fill="#FF7FA8" opacity="${op}"/>` : '';
 const sparkle = (x, y, r, col = '#FFE27A') => `<path d="M${x} ${y - r} Q${x + r * .18} ${y - r * .18} ${x + r} ${y} Q${x + r * .18} ${y + r * .18} ${x} ${y + r} Q${x - r * .18} ${y + r * .18} ${x - r} ${y} Q${x - r * .18} ${y - r * .18} ${x} ${y - r}Z" fill="${col}"/>`;
@@ -190,7 +170,7 @@ function hairBack(style, H) {
     case 'kort': return shortBack;
     case 'buzz': return `<path d="M38 92 C36 50 66 30 100 30 C134 30 164 50 162 92 C162 104 158 110 154 114 L46 114 C42 110 38 104 38 92Z" fill="${Hd}"/>`;
     case 'stekel': case 'pixie': case 'scheiding': case 'krulkop': return `<path d="M36 92 C34 46 66 26 100 26 C134 26 166 46 164 92 C164 108 160 116 154 122 L46 122 C40 116 36 108 36 92Z" fill="${Hd}"/>`;
-    case 'afro': return `<circle cx="100" cy="84" r="84" fill="${Hd}"/>` + [[40, 50], [70, 22], [130, 22], [160, 50], [24, 100], [176, 100], [36, 146], [164, 146]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="14" fill="${H}" opacity=".35"/>`).join('');
+    case 'afro': return `<path d="${bobbels(100, 84, 80, 76, 13, .2)}" fill="${H}"/>` + [[44, 40], [30, 76], [170, 76], [156, 40], [40, 122], [160, 122]].map(([x, y]) => `<path d="M${x - 9} ${y + 3} q9 -12 18 0" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="4" stroke-linecap="round"/>`).join('');
     case 'afropuf': return `<circle cx="100" cy="4" r="40" fill="${H}"/>` + [[78, -10], [100, -24], [122, -10], [86, 16], [114, 16]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${Hd}" opacity=".35"/>`).join('') +
       `<path d="M36 94 C34 50 64 30 100 30 C136 30 166 50 164 94 C164 112 160 124 154 130 L46 130 C40 124 36 112 36 94Z" fill="${Hd}"/>`;
     case 'cornrows': return `<path d="M36 94 C34 50 64 30 100 30 C136 30 166 50 164 94 C164 112 160 124 154 130 L46 130 C40 124 36 112 36 94Z" fill="${Hd}"/>`;
@@ -413,7 +393,7 @@ function avatarSVG0(look, mood, cls) {
   const H = colOf(L, 'hair', HAIRCOLORS[L.hairColor] || HAIRCOLORS[0]), eye = colOf(L, 'eyes', EYECOLORS[L.eyes] || EYECOLORS[0]), tip = L.tips >= 0 ? HAIRCOLORS[L.tips] : '';
   const vormT = `translate(100 0) scale(${({ smal: .88, breed: 1.14 })[L.vorm] || 1} 1) translate(-100 0)`;
   const HT = 'translate(100 152) scale(1.1) translate(-100 -152)';   // groter hoofd: dat maakt het een echt personage
-  const lit = !/mini/.test(cls || ''), LA = lit ? ' filter="url(#lit)"' : '';
+  const lit = false, LA = lit ? ' filter="url(#lit)"' : '';
   const LITDEF = lit ? `<filter id="lit" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.8" result="b"/><feSpecularLighting in="b" surfaceScale="3" specularConstant=".52" specularExponent="24" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".6" k4="0"/></filter>` : '';
   const hatBlock = `<g${LA} ${ol('#2B2147', 1.6, .5)}>${hatSVG(L.hat)}</g>`;
   const wandHand = mood === 'oeps' ? '' : `<g class="wand"><line x1="146" y1="196" x2="172" y2="150" stroke="#7A4E2D" stroke-width="5" stroke-linecap="round"/>${wandTip(L.wand, 174, 146)}</g>`;
@@ -430,15 +410,15 @@ function avatarSVG0(look, mood, cls) {
     <rect x="92" y="140" width="16" height="16" rx="6" fill="${skinD}"/>${neckSVG(L)}
     <g transform="${HT}">
     ${L.hatBack ? hatBlock : ''}
-    <circle cx="36" cy="104" r="10" fill="${skin}"/><circle cx="164" cy="104" r="10" fill="${skin}"/>${earSVG(L.oorbel)}
+    <g ${ol('#2B2147', 1.6)}><circle cx="36" cy="104" r="10" fill="${skin}"/><circle cx="164" cy="104" r="10" fill="${skin}"/></g>${earSVG(L.oorbel)}
     <ellipse cx="100" cy="94" rx="64" ry="60" fill="url(#fc)" ${ol(shade(skin, -.42), 1.6)}/>
     <path d="M44 106 Q100 178 156 106 Q150 152 100 157 Q50 152 44 106Z" fill="${skinD}" opacity=".2"/>
     ${blush(60, 140, 126, 1, mood === 'verlegen' ? .75 : [0, .38, .62][L.blush == null ? 1 : L.blush])}${L.blush || mood === 'verlegen' ? `<path d="M57 121 l3 -4 M62 122 l3 -4 M67 121 l3 -4 M133 121 l3 -4 M138 122 l3 -4 M143 121 l3 -4" stroke="#FF5F8F" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>` : ''}<path d="M97.5 117 q2.5 2.6 5 0" stroke="${shade(skin, -.4)}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
     ${L.blush || mood === 'verlegen' ? '<circle cx="57" cy="124" r="2.2" fill="#fff" opacity=".55"/><circle cx="143" cy="124" r="2.2" fill="#fff" opacity=".55"/>' : ''}
     ${L.sproet ? [[58, 116], [66, 120], [62, 124], [134, 116], [142, 120], [138, 124]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="${shade(skin, -.35)}"/>`).join('') : ''}
     </g></g>
-    <g transform="${HT}"><g class="eyes">${animeEye(74, 109, eye, 1.2, mood, { shape: L.eyeShape, lashes: L.lashes })}${animeEye(126, 109, eye, 1.2, wink ? 'lach' : mood, { shape: L.eyeShape, lashes: L.lashes })}</g>
-    ${beardSVG(L.baard, H)}${mouth(100, 131, mood)}${maskSVG(L)}
+    <g transform="${HT}"><g class="eyes">${avatarOog(74, 108, eye, mood, { shape: L.eyeShape, lashes: L.lashes, lid: skin })}${avatarOog(126, 108, eye, wink ? 'lach' : mood, { shape: L.eyeShape, lashes: L.lashes, lid: skin })}</g>
+    ${beardSVG(L.baard, H)}${mond(100, 132, .82, MONDMOOD[mood] || 'lachje')}${maskSVG(L)}
     ${mood === 'oeps' ? `<path d="M156 66 q6 10 0 14 q-6 -4 0 -14Z" fill="#7FD3F7"/>` : ''}
     <path d="M42 80 Q100 60 158 80 L158 98 Q100 78 42 98Z" fill="${skinD}" opacity=".22"/>
     <g class="hair hair-f"${LA} ${ol(hairTone(H, -.55), 1.5)}>${hairFront(L.hair, H)}</g>
@@ -450,133 +430,8 @@ function avatarSVG0(look, mood, cls) {
 }
 
 /* ---------- huisdieren (viewBox 100×100) ---------- */
-function petSVG(id, cls = '') {
-  const E = (x, y, c = '#2B2140', s = .55) => animeEye(x, y, c, s);
-  let b = '';
-  switch (id) {
-    case 'kat': b = `<path d="M24 40 L26 12 L44 28Z M76 40 L74 12 L56 28Z" fill="#9D7CF2"/><path d="M28 34 L29 18 L40 28Z M72 34 L71 18 L60 28Z" fill="#FFB3D1"/>
-      <path d="M78 78 Q98 70 92 50" stroke="#9D7CF2" stroke-width="8" fill="none" stroke-linecap="round"/>
-      <ellipse cx="50" cy="76" rx="26" ry="18" fill="#9D7CF2"/><ellipse cx="50" cy="44" rx="28" ry="24" fill="#AE90F5"/>
-      <path d="${starPath(50, 28, 6)}" fill="#FFD36E"/>${E(39, 46)}${E(61, 46)}<path d="M47 56 q3 3 6 0" stroke="#2B2140" stroke-width="2" fill="none"/>${blush(32, 68, 54, .55)}`; break;
-    case 'flamingo': b = `<line x1="48" y1="70" x2="46" y2="96" stroke="#F06C9B" stroke-width="3"/><line x1="56" y1="70" x2="62" y2="84" stroke="#F06C9B" stroke-width="3"/>
-      <ellipse cx="54" cy="64" rx="22" ry="14" fill="#FF8FB8"/><path d="M44 58 Q30 40 40 26" stroke="#FF8FB8" stroke-width="9" fill="none" stroke-linecap="round"/>
-      <circle cx="44" cy="22" r="14" fill="#FF9EC4"/><path d="M54 22 Q66 24 64 34 L58 30Z" fill="#2B2140"/><path d="M54 22 Q62 22 62 28 L56 27Z" fill="#fff"/>${E(42, 20)}${blush(34, 50, 28, .45)}`; break;
-    case 'leguaan': b = `<path d="M70 76 Q96 80 96 60" stroke="#6FC46A" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <ellipse cx="52" cy="72" rx="28" ry="15" fill="#6FC46A"/><path d="M30 60 l5 -8 l5 8 l5 -8 l5 8 l5 -8 l5 8" fill="#4FA14C"/>
-      <ellipse cx="36" cy="50" rx="24" ry="18" fill="#7FD37A"/><ellipse cx="34" cy="64" rx="7" ry="5" fill="#FF9EC4"/>${E(28, 46)}${E(46, 46)}${blush(20, 52, 56, .45)}
-      <rect x="34" y="82" width="6" height="10" rx="3" fill="#4FA14C"/><rect x="62" y="82" width="6" height="10" rx="3" fill="#4FA14C"/>`; break;
-    case 'uil': b = `<path d="M26 30 L32 12 L44 24Z M74 30 L68 12 L56 24Z" fill="#B88A5A"/><ellipse cx="50" cy="56" rx="30" ry="34" fill="#C99A68"/><ellipse cx="50" cy="68" rx="18" ry="18" fill="#F3E2C8"/>
-      <circle cx="38" cy="44" r="12" fill="#fff"/><circle cx="62" cy="44" r="12" fill="#fff"/>${E(38, 45, '#5B3A29', .6)}${E(62, 45, '#5B3A29', .6)}<path d="M46 54 L54 54 L50 61Z" fill="#FFB547"/>`; break;
-    case 'wolk': b = `<g fill="#fff" stroke="#D6E4FF" stroke-width="2"><circle cx="30" cy="58" r="18"/><circle cx="52" cy="46" r="24"/><circle cx="74" cy="58" r="18"/><rect x="28" y="56" width="48" height="20" rx="10"/></g>
-      ${E(42, 56, '#5B7CF0')}${E(62, 56, '#5B7CF0')}<path d="M48 66 q4 4 8 0" stroke="#2B2140" stroke-width="2" fill="none"/>${blush(34, 70, 64, .5)}
-      <path d="M36 84 l-3 8 M52 86 l-3 8 M68 84 l-3 8" stroke="#7FB8FF" stroke-width="3" stroke-linecap="round"/>`; break;
-    case 'schildpad': b = `<ellipse cx="22" cy="66" rx="12" ry="10" fill="#8FD18A"/>${E(19, 63, '#2B2140', .45)}<path d="M18 70 q3 2 6 0" stroke="#2B2140" stroke-width="1.6" fill="none"/>
-      <ellipse cx="34" cy="82" rx="7" ry="5" fill="#8FD18A"/><ellipse cx="72" cy="82" rx="7" ry="5" fill="#8FD18A"/>
-      <path d="M30 76 Q32 40 58 40 Q86 40 86 76Z" fill="#3FA77B"/><path d="M44 50 L58 46 L72 50 L74 64 L58 70 L42 64Z" fill="#5CC496" stroke="#2E8A62" stroke-width="2"/><path d="M30 76 L86 76" stroke="#2E8A62" stroke-width="3"/>`; break;
-    case 'eenhoorn': b = `<path d="M46 20 L52 -2 L58 20Z" fill="#FFD36E"/><path d="M28 32 Q22 14 36 18 Z" fill="#fff"/>
-      <ellipse cx="54" cy="74" rx="26" ry="17" fill="#fff" stroke="#EADFFF" stroke-width="2"/><ellipse cx="50" cy="42" rx="26" ry="23" fill="#fff" stroke="#EADFFF" stroke-width="2"/>
-      <path d="M68 24 Q90 30 82 54 Q78 40 70 38 Q76 50 72 62 Q66 46 62 40Z" fill="#FF8FB8"/><path d="M74 30 Q88 38 84 50" stroke="#7E8CF4" stroke-width="4" fill="none"/>
-      ${E(40, 44)}${E(58, 44)}${blush(32, 64, 54, .5)}<path d="M46 56 q3 3 6 0" stroke="#2B2140" stroke-width="2" fill="none"/>`; break;
-    case 'draak': b = `<path d="M74 70 Q96 70 92 50 L86 56" stroke="#FF8A5C" stroke-width="8" fill="none" stroke-linecap="round"/>
-      <path d="M24 52 Q8 40 14 26 Q24 38 32 42Z M76 52 Q92 40 86 26 Q76 38 68 42Z" fill="#FFC27A"/>
-      <ellipse cx="50" cy="74" rx="24" ry="17" fill="#FF8A5C"/><ellipse cx="50" cy="78" rx="13" ry="10" fill="#FFE0B0"/>
-      <ellipse cx="50" cy="44" rx="26" ry="23" fill="#FF9C6E"/><path d="M38 24 L36 12 L44 22Z M62 24 L64 12 L56 22Z" fill="#FFD36E"/>
-      ${E(40, 46)}${E(60, 46)}<path d="M46 57 q4 3 8 0" stroke="#2B2140" stroke-width="2" fill="none"/>${blush(32, 68, 55, .5)}`; break;
-    default: return `<svg class="pet ${cls}" viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="62" text-anchor="middle" font-size="34" opacity=".3">?</text></svg>`;
-  }
-  return `<svg class="pet ${cls}" viewBox="0 -4 100 104" role="img" aria-label="Huisdier"><ellipse cx="50" cy="96" rx="30" ry="4" fill="#000" opacity=".1"/>${b}</svg>`;
-}
+const MEK_MOODS = ['blij', 'lach', 'oeps', 'slaap', 'wow', 'hart', 'cool', 'zwaai', 'trots', 'dans', 'zweet'];
 
-/* ---------- Pip, het sterrendraakje (de gids) ----------
-   Stemmingen: blij, lach (juichen), oeps (nadenken, nooit verdrietig) en slaap.
-   Vleugels, staart en ogen hebben eigen klassen, zodat ze kunnen bewegen. */
-const PIP_STAR = 'M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3Z';
-function pipSVG(mood = 'blij', cls = '') {
-  const M = mood, has = (...a) => a.includes(M);
-  const closed = has('lach', 'trots', 'dans'), look = has('oeps', 'zweet');
-  const eyes = closed ? `<path d="M66 112 Q78 94 90 112 M110 112 Q122 94 134 112" fill="none" stroke="#2B2147" stroke-width="5" stroke-linecap="round"/>`
-    : M === 'slaap' ? `<path d="M66 114 Q78 124 90 114 M110 114 Q122 124 134 114" fill="none" stroke="#2B2147" stroke-width="5" stroke-linecap="round"/>`
-    : M === 'wow' ? `<g fill="#FFD86B" stroke="#2B2147" stroke-width="2">${[78, 122].map(x => `<path transform="translate(${x} 110) scale(1.3)" d="${PIP_STAR}"/>`).join('')}</g>`
-    : M === 'hart' ? `<g fill="#FF5E8E">${[78, 122].map(x => `<path d="${heartPath(x, 104, 1.5)}"/>`).join('')}</g>`
-    : M === 'cool' ? `<g><path d="M60 100 h36 q0 18 -18 18 q-18 0 -18 -18Z M104 100 h36 q0 18 -18 18 q-18 0 -18 -18Z" fill="#2B2147"/><path d="M96 103 h8" stroke="#2B2147" stroke-width="4"/><path d="M66 105 h9 M110 105 h9" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>`
-    : `<g class="pip-eyes"><ellipse cx="78" cy="110" rx="11" ry="13" fill="#2B2147"/><ellipse cx="122" cy="110" rx="11" ry="13" fill="#2B2147"/>
-       <circle cx="${look ? 74 : 82}" cy="${look ? 104 : 105}" r="4.6" fill="#fff"/><circle cx="${look ? 118 : 126}" cy="${look ? 104 : 105}" r="4.6" fill="#fff"/>${look ? '' : '<circle cx="75" cy="115" r="2" fill="#fff"/><circle cx="119" cy="115" r="2" fill="#fff"/>'}</g>`;
-  const smile = `<path d="M82 126 Q100 156 118 126Z" fill="#5B1F3A"/><path d="M90 143 Q100 135 110 143 Q100 152 90 143Z" fill="#FF6F91"/>`;
-  const mouthP = has('lach', 'trots', 'dans', 'hart', 'zwaai') ? smile
-    : M === 'wow' ? `<ellipse cx="100" cy="136" rx="9" ry="11" fill="#5B1F3A"/><ellipse cx="100" cy="141" rx="5" ry="4" fill="#FF6F91"/>`
-    : M === 'cool' ? `<path d="M88 132 Q102 142 114 128" fill="none" stroke="#2B2147" stroke-width="4" stroke-linecap="round"/>`
-    : M === 'oeps' ? `<path d="M92 132 Q100 128 110 134" fill="none" stroke="#2B2147" stroke-width="4" stroke-linecap="round"/>`
-    : M === 'zweet' ? `<path d="M86 134 q4 -5 8 0 t8 0 t8 0" fill="none" stroke="#2B2147" stroke-width="4" stroke-linecap="round"/>`
-    : M === 'slaap' ? `<ellipse cx="100" cy="132" rx="6" ry="5" fill="#5B3FC0"/>`
-    : `<path d="M90 130 Q100 140 110 130" fill="none" stroke="#2B2147" stroke-width="4" stroke-linecap="round"/>`;
-  const armL = `<ellipse cx="42" cy="140" rx="9" ry="13" fill="#7A55EE" transform="rotate(22 42 140)"/>`;
-  const arms = has('lach', 'wow', 'dans') ? `<ellipse cx="28" cy="82" rx="10" ry="15" fill="#7A55EE" transform="rotate(-28 28 82)"/><ellipse cx="172" cy="82" rx="10" ry="15" fill="#7A55EE" transform="rotate(28 172 82)"/>`
-    : M === 'zwaai' ? `${armL}<g class="pip-wave"><ellipse cx="170" cy="80" rx="10" ry="15" fill="#7A55EE" transform="rotate(32 170 80)"/></g>`
-    : look ? `${armL}<ellipse cx="146" cy="128" rx="9" ry="13" fill="#7A55EE" transform="rotate(-60 146 128)"/>`
-    : `${armL}<ellipse cx="158" cy="140" rx="9" ry="13" fill="#7A55EE" transform="rotate(-22 158 140)"/>`;
-  const stars = `<g fill="#FFD86B">${[[22, 30, 1], [180, 34, 1], [100, 12, .7], [8, 110, .6], [192, 112, .6]].map(([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" d="${PIP_STAR}"/>`).join('')}</g>`;
-  const extra = has('lach', 'trots') ? stars
-    : M === 'dans' ? `<g fill="#FFD86B"><circle cx="24" cy="56" r="6"/><rect x="28" y="28" width="3.4" height="28"/><circle cx="174" cy="44" r="6"/><rect x="178" y="16" width="3.4" height="28"/></g>`
-    : M === 'hart' ? `<g fill="#FF8FB8">${[[26, 50, 1], [176, 40, 1.2], [160, 14, .8]].map(([x, y, s]) => `<path d="${heartPath(x, y, s)}"/>`).join('')}</g>`
-    : M === 'wow' ? `<g fill="#FFD86B">${[[26, 40, .7], [176, 36, .8]].map(([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" d="${PIP_STAR}"/>`).join('')}</g>`
-    : M === 'cool' ? `<path transform="translate(140 94) scale(.6)" d="${PIP_STAR}" fill="#fff"/>`
-    : M === 'zweet' ? `<path d="M152 64 q7 11 0 16 q-7 -5 0 -16Z" fill="#7FD3F7"/>`
-    : M === 'oeps' ? `<path d="M66 92 Q78 84 90 92 M110 88 Q122 78 134 90" fill="none" stroke="#5B3FC0" stroke-width="4" stroke-linecap="round"/><g fill="#fff" stroke="#CDBBFF" stroke-width="2"><circle cx="150" cy="58" r="5"/><circle cx="163" cy="42" r="7"/><circle cx="180" cy="22" r="10"/></g>`
-    : M === 'slaap' ? `<g fill="none" stroke="#FFD86B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M142 46 h20 l-20 22 h20"/><path d="M170 18 h13 l-13 15 h13"/></g>` : '';
-  return `<svg class="pip mood-${mood} ${cls}" viewBox="0 0 200 200" role="img" aria-label="Pip het draakje">
-    <ellipse cx="100" cy="188" rx="54" ry="8" fill="#000" opacity=".12"/>
-    <path class="pip-wl" d="M46 98 Q8 70 16 36 Q46 50 64 84Z" fill="#B79CFF"/><path class="pip-wr" d="M154 98 Q192 70 184 36 Q154 50 136 84Z" fill="#B79CFF"/>
-    <g class="pip-tail"><path d="M150 160 Q194 164 186 124 Q176 146 148 142Z" fill="#7A55EE"/><path d="M186 124 L198 112 L200 130Z" fill="#FFD86B"/></g>
-    <ellipse cx="72" cy="178" rx="18" ry="10" fill="#7A55EE"/><ellipse cx="128" cy="178" rx="18" ry="10" fill="#7A55EE"/>
-    <ellipse cx="100" cy="118" rx="60" ry="62" fill="#8E6BFF"/><ellipse cx="100" cy="146" rx="36" ry="30" fill="#E9DEFF"/>
-    <path d="M80 140 h40 M82 152 h36" stroke="#CDBBFF" stroke-width="3" stroke-linecap="round"/>
-    <path d="M62 72 L56 32 L84 58Z M138 72 L144 32 L116 58Z" fill="#FFD86B"/><path d="M90 58 L100 40 L110 58Z" fill="#FFB800"/>
-    <ellipse cx="72" cy="88" rx="14" ry="8" fill="#fff" opacity=".28" transform="rotate(-30 72 88)"/>
-    ${eyes}<ellipse cx="58" cy="128" rx="9" ry="6" fill="#FF9EC0" opacity=".8"/><ellipse cx="142" cy="128" rx="9" ry="6" fill="#FF9EC0" opacity=".8"/>
-    ${closed || M === 'slaap' ? '' : '<circle cx="95" cy="123" r="1.6" fill="#5B3FC0"/><circle cx="105" cy="123" r="1.6" fill="#5B3FC0"/>'}<g class="pip-mouth">${mouthP}</g>${arms}${extra}
-  </svg>`;
-}
-// alle stemmingen van Pip (afwisseling bij goede antwoorden)
-const PIP_MOODS = ['blij', 'lach', 'oeps', 'slaap', 'wow', 'hart', 'cool', 'zwaai', 'trots', 'dans', 'zweet'];
-
-/* ---------- de leraren ---------- */
-function teacherSVG(id, cls = '') {
-  if (typeof CASTIMG !== 'undefined' && CASTIMG[id]) return castImg(id, cls);   // nieuwe vriendjes (js/cast.js)
-  if (id === 'yuana_oud') id = 'yuana-oud';
-  if (id === 'uil') return `<svg class="teacher ${cls}" viewBox="0 0 120 130" role="img" aria-label="Professor Uilenbal">
-    <ellipse cx="60" cy="124" rx="30" ry="4" fill="#000" opacity=".08"/>
-    <ellipse cx="60" cy="76" rx="40" ry="44" fill="#7C5CD6"/><path d="M22 80 Q14 96 30 108 Q28 92 34 82Z M98 80 Q106 96 90 108 Q92 92 86 82Z" fill="#6A4BC4"/>
-    <ellipse cx="60" cy="94" rx="24" ry="22" fill="#EDE6FF"/>
-    <circle cx="44" cy="64" r="16" fill="#fff"/><circle cx="76" cy="64" r="16" fill="#fff"/>
-    ${animeEye(44, 66, '#2E3A59', .72)}${animeEye(76, 66, '#2E3A59', .72)}
-    <circle cx="44" cy="64" r="17" fill="none" stroke="#FFD36E" stroke-width="3"/><circle cx="76" cy="64" r="17" fill="none" stroke="#FFD36E" stroke-width="3"/><line x1="61" y1="64" x2="59" y2="64" stroke="#FFD36E" stroke-width="3"/>
-    <polygon points="54,80 66,80 60,90" fill="#FFB547"/>
-    <path d="M30 40 L62 -2 Q66 -6 70 -2 L92 40Z" fill="#3C2A6E"/><ellipse cx="60" cy="40" rx="38" ry="8" fill="#2E2058"/><path d="${starPath(66, 18, 6)}" fill="#FFD36E"/>
-    <ellipse cx="50" cy="119" rx="7" ry="3.5" fill="#FFB547"/><ellipse cx="70" cy="119" rx="7" ry="3.5" fill="#FFB547"/></svg>`;
-  if (id === 'inkie') return `<svg class="teacher ${cls}" viewBox="0 0 120 130" role="img" aria-label="Juf Inkie">
-    <ellipse cx="60" cy="124" rx="34" ry="4" fill="#000" opacity=".08"/>
-    ${[20, 36, 52, 68, 84, 100].map((x, i) => `<path d="M${x} 86 Q${x + (i % 2 ? 8 : -8)} 104 ${x + (i % 2 ? -4 : 4)} 120" stroke="#FF7FA8" stroke-width="10" fill="none" stroke-linecap="round"/>`).join('')}
-    <ellipse cx="60" cy="60" rx="44" ry="40" fill="#FF8FB8"/><ellipse cx="44" cy="34" rx="10" ry="6" fill="#FFB3D1" opacity=".8"/>
-    ${animeEye(44, 64, '#2B6FD6', .8)}${animeEye(76, 64, '#2B6FD6', .8)}
-    <rect x="30" y="52" width="28" height="22" rx="8" fill="none" stroke="#5B47C9" stroke-width="3"/><rect x="62" y="52" width="28" height="22" rx="8" fill="none" stroke="#5B47C9" stroke-width="3"/><line x1="58" y1="60" x2="62" y2="60" stroke="#5B47C9" stroke-width="3"/>
-    ${blush(30, 90, 80, .7)}${mouth(60, 84, 'blij', .8)}
-    <path d="M100 98 L116 70" stroke="#5B47C9" stroke-width="6" stroke-linecap="round"/><path d="M114 72 L118 62 L120 72Z" fill="#2B2140"/>
-    <path d="M86 26 Q96 10 110 16" stroke="#FFD36E" stroke-width="4" fill="none" stroke-linecap="round"/>${sparkle(110, 14, 6)}</svg>`;
-  // Shon Yuana, de leguaan met strohoed
-  return `<svg class="teacher ${cls}" viewBox="0 0 120 130" role="img" aria-label="Shon Yuana">
-    <ellipse cx="60" cy="124" rx="34" ry="4" fill="#000" opacity=".08"/>
-    <path d="M86 108 Q118 112 112 84" stroke="#5FBF5A" stroke-width="10" fill="none" stroke-linecap="round"/>
-    <ellipse cx="60" cy="98" rx="30" ry="22" fill="#6FCB68"/><ellipse cx="60" cy="102" rx="18" ry="14" fill="#C9F0B8"/>
-    <path d="M34 60 l6 -10 l6 10 l6 -10 l6 10 l6 -10 l6 10 l6 -10 l6 10" fill="#3F9F45"/>
-    <ellipse cx="60" cy="66" rx="40" ry="30" fill="#7FD877"/><ellipse cx="60" cy="88" rx="12" ry="7" fill="#FF9EC4"/>
-    ${animeEye(44, 66, '#7A4E2D', .74)}${animeEye(76, 66, '#7A4E2D', .74)}
-    ${blush(30, 90, 80, .6)}${mouth(60, 80, 'lach', .7)}
-    <ellipse cx="60" cy="40" rx="50" ry="10" fill="#F1CF7A"/><path d="M34 40 Q36 12 60 10 Q84 12 86 40Z" fill="#E9BF5C"/><path d="M34 34 Q60 26 86 34 L86 40 Q60 32 34 40Z" fill="#1E4FB8"/>
-    <g transform="translate(78 30)">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="4" ry="7" cy="-5" fill="#FF4F6E" transform="rotate(${a})"/>`).join('')}<circle r="2.6" fill="#FFD36E"/></g>
-    <ellipse cx="44" cy="120" rx="8" ry="4" fill="#5FBF5A"/><ellipse cx="76" cy="120" rx="8" ry="4" fill="#5FBF5A"/></svg>`;
-}
-
-/* ---------- plaatjes voor de schoolkaart ---------- */
 function placeArt(id) {
   // nieuwe plaatjes (v6): dikke vormen, lichte kant, donkere onderkant en een dun donker randje
   const O = 'stroke="#2B2147" stroke-opacity=".5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
@@ -628,18 +483,3 @@ function placeArt(id) {
   return `<svg viewBox="0 0 100 92" aria-hidden="true">${A[id] || ''}</svg>`;
 }
 const STARICO = (on = true) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="${on ? 's-on' : 's-off'}" d="M12 2.4l2.95 6 6.6.95-4.78 4.65 1.13 6.57L12 17.47l-5.9 3.1 1.13-6.57L2.45 9.35l6.6-.95z"/></svg>`;
-
-/* ---------- dezelfde glans en diepte voor Pip, huisdieren en de oude leraren ---------- */
-let glossN = 0;
-function glossy(svg) {
-  if (/class="[^"]*\bmini\b/.test(svg)) return svg;
-  const id = 'gl' + (++glossN);
-  const def = `<defs><filter id="${id}" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/><feSpecularLighting in="b" surfaceScale="3" specularConstant=".5" specularExponent="24" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".55" k4="0"/></filter></defs>`;
-  return svg.replace(/(<svg[^>]*>)([\s\S]*)(<\/svg>)/, (m, a, b, c) => `${a}${def}<g filter="url(#${id})">${b}</g>${c}`);
-}
-{
-  const _pip = pipSVG, _pet = petSVG, _teach = teacherSVG;
-  pipSVG = (...a) => glossy(_pip(...a));
-  petSVG = (...a) => glossy(_pet(...a));
-  teacherSVG = (...a) => { const r = _teach(...a); return /^<svg/.test(r) ? glossy(r) : r; };
-}

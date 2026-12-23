@@ -68,14 +68,14 @@ const STICKERS = [
   ['kibrahacha', '🌼', ['Kibrahacha', 'Kibrahacha', 'Kibrahacha'], ['Laat een plant helemaal bloeien in de tuin', null, 'Make a garden plant bloom fully'], () => Object.keys(TOPIC).some(k => topicStatus(k) === 'super')],
   ['schildpad', '🐢', ['Zeeschildpad', null, 'Sea turtle'], ['Oefen op 3 verschillende dagen', null, 'Practise on 3 different days'], d => d.days.length >= 3],
   ['dividivi', '🌳', ['Dividiviboom', 'Dividivi', 'Divi-divi tree'], ['Oefen in alle drie de klassen', null, 'Practise in all three classes'], d => Object.keys(d.subjectsTried).length >= 3],
-  ['brug', '🌉', ['Emmabrug', null, 'Queen Emma bridge'], ['Win een uitdaging met Dax', null, 'Win a challenge with Dax'], d => d.counters.challenge >= 1],
+  ['brug', '🌉', ['Emmabrug', null, 'Queen Emma bridge'], ['Win een uitdaging met Blik', null, 'Win a challenge with Blik'], d => d.counters.challenge >= 1],
   ['cactus', '🌵', ['Cactus', null, 'Cactus'], ['Haal 3 sterren op Moeilijk', null, 'Get 3 stars on Hard'], d => d.counters.hard3 >= 1],
   ['zeester', '⭐', ['Zeester', null, 'Starfish'], ['Haal 10 goed op een rij', null, 'Get 10 right in a row'], d => d.counters.bestStreak >= 10],
   ['parkiet', '🦜', ['Parkiet', null, 'Parakeet'], ['Beantwoord 50 Papiamentu-vragen goed', null, 'Answer 50 Papiamentu questions right'], d => d.counters.pap >= 50],
   ['huisjes', '🏘️', ['Handelskade', null, 'Handelskade'], ['Maak 3 eilandwandelingen', null, 'Take 3 island walks'], d => d.counters.walks >= 3],
   ['telefoon', '📞', ['Telefoon van Wela', null, 'Wela’s phone'], ['Bel 2 keer met Wela', null, 'Call Wela twice'], d => d.counters.calls >= 2],
   ['muziek', '🎵', ['Muzieknoot', null, 'Music note'], ['Speel een liedje na op de Toverpiano', null, 'Repeat a tune on the Magic Piano'], d => d.counters.piano >= 1],
-  ['geheim', '🐉', ['Het geheim van Pip', null, 'Pip’s secret'], ['Vind het geheim van Pip (tik vaak op hem!)', null, 'Find Pip’s secret (tap him a lot!)'], d => d.counters.secret >= 1],
+  ['geheim', '🌟', ['Het geheim van Mek', null, 'Mek’s secret'], ['Vind het geheim van Mek (tik vaak op hem!)', null, 'Find Mek’s secret (tap him a lot!)'], d => d.counters.secret >= 1],
   ['vlag', '🇨🇼', ['Vlag van Curaçao', null, 'Flag of Curaçao'], ['Maak op één dag alle dagopdrachtjes af', null, 'Finish all daily quests in one day'], d => d.counters.questAll >= 1]
 ];
 function stickersCheck() {
@@ -116,7 +116,7 @@ function openAlbum() {
 const MONTHS_NL = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const monthName = m => lang() === 'en' ? MONTHS_EN[m] : lang() === 'pap' ? PAP.maanden[m][0] : MONTHS_NL[m];
-// stempelkalender: elke dag dat je oefende krijgt een sterretje van Pip (nooit iets over "missen")
+// stempelkalender: elke dag dat je oefende krijgt een sterretje van Mek (nooit iets over "missen")
 function calendarHTML(y, m) {
   const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), lead = (first.getDay() + 6) % 7, set = new Set(D.days), td = today();
   const wd = lang() === 'en' ? ['M', 'T', 'W', 'T', 'F', 'S', 'S'] : ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'];
@@ -126,10 +126,11 @@ function calendarHTML(y, m) {
 }
 function progressExtras(el) {
   const now = new Date(), h = $('.sect', el); if (!h) return;
-  h.insertAdjacentHTML('afterend', `<div class="pbtns"><button class="btn" id="toalbum">📒 ${t('albumTitle')}</button><button class="btn" id="tobook">📖 ${t('bookTitle')}</button><button class="btn" id="tofriends">🧙 ${t('friendsTitle')}</button>${typeof openTrucs === 'function' ? `<button class="btn" id="totrucs">📔 ${ls('trucjes')}</button><button class="btn" id="toverb">🔗 ${ls('verbs')}</button>` : ''}</div>${calendarHTML(now.getFullYear(), now.getMonth())}`);
+  h.insertAdjacentHTML('afterend', `<div class="pbtns"><button class="btn" id="toalbum">📒 ${t('albumTitle')}</button><button class="btn" id="tobook">📖 ${t('bookTitle')}</button><button class="btn" id="tofriends">🧙 ${t('friendsTitle')}</button><button class="btn" id="towoord">📕 Mijn woorden</button>${typeof openTrucs === 'function' ? `<button class="btn" id="totrucs">📔 ${ls('trucjes')}</button><button class="btn" id="toverb">🔗 ${ls('verbs')}</button>` : ''}</div>${calendarHTML(now.getFullYear(), now.getMonth())}`);
   $('#toalbum', el).onclick = () => { SND.click(); openAlbum(); };
   $('#tobook', el).onclick = () => { SND.click(); openBook(); };
   $('#tofriends', el).onclick = () => { SND.click(); openFriends(); };
+  $('#towoord', el).onclick = () => { SND.click(); openWoorden(); };
   if ($('#totrucs', el)) { $('#totrucs', el).onclick = () => { SND.click(); openTrucs(); }; $('#toverb', el).onclick = () => { SND.click(); openVerbindingen(); }; }
 }
 function openBook() {
@@ -148,7 +149,7 @@ function openBook() {
     <div class="stats">${[['📅', days, t('days')], ['✅', ok, t('correctAns')], ['📝', q, t('bookQ')], ['⏱️', min, t('bookMin')], ['📖', lessons, t('bookLessons')], ['🌺', bloom.length, t('bookBloom')], ['📒', D.stickers.length, t('bookStickers')]].map(([i, n, l]) => `<div class="stat card"><span>${i}</span><b>${n}</b><small>${l}</small></div>`).join('')}</div>
     ${best ? `<p class="book-line">🌟 ${t('bookBest', { d: +best[0].slice(8), m: monthName(m), n: best[1].ok })}</p>` : ''}
     ${fav ? `<p class="book-line">🌺 ${t('bookFav', { t: tTopic(fav) })}</p>` : ''}
-    <div class="pipline">${pipSVG('trots', 'tiny')}<span>${t(days ? 'bookPip' : 'bookPip0')}</span></div></div>
+    <div class="mekline">${mekSVG('trots', 'tiny')}<span>${t(days ? 'bookMek' : 'bookMek0')}</span></div></div>
     ${calendarHTML(y, m)}</div>`;
   bindCommon(el); show('book');
   $$('.book .stat b', el).forEach((b, i) => { const n = +b.textContent; b.textContent = '0'; setTimeout(() => countUp(b, n), 120 + i * 90); });

@@ -61,8 +61,8 @@
 .ls-opt.right { background: var(--ok-l); box-shadow: 0 4px 0 #9FDDBF, inset 0 0 0 3px var(--ok); }
 .ls-opt.tried { opacity: .55; text-decoration: line-through; }
 .ls-jmsg { min-height: 1.4em; margin-top: 8px; font-weight: 800; }
-.ls-pipq { display: flex; align-items: center; gap: 12px; }
-.ls-pipq .pip { width: 72px; flex: none; }
+.ls-mekq { display: flex; align-items: center; gap: 12px; }
+.ls-mekq .mek { width: 72px; flex: none; }
 
 /* film */
 .ls-filmcard { padding: 12px; }
@@ -165,7 +165,7 @@
 .ls-mini { width: 100%; height: auto; background: linear-gradient(180deg, #F7F4FF, #EEF7FF); border-radius: 16px; box-shadow: inset 0 0 0 2px var(--line); }
 
 /* boodschap-schermen, stempel */
-.ls-msg .pip, .ls-msg .avatar { max-width: 120px; margin: 0 auto; }
+.ls-msg .mek, .ls-msg .avatar { max-width: 120px; margin: 0 auto; }
 .ls-stampwrap { display: flex; justify-content: center; margin: 8px 0; }
 .ls-stamp { width: 170px; height: 170px; transform: rotate(-8deg); }
 .ls-stamp .o { fill: #FFF3C4; stroke: #E3A512; stroke-width: 6; }

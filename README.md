@@ -10,13 +10,13 @@ App-taal: Nederlands, Papiamentu of English (de lessen en vragen zelf zijn Neder
 - `js/util.js` – hulpjes en het register (`registerSubject`, `registerTopic`, `registerWidget`)
 - `js/i18n.js` – vertalingen van knoppen en menu's
 - `js/visuals.js` – klok, breukstroken, getallenlijn, cijferen, grafieken, geld + interactieve lesonderdelen
-- `js/art.js` – het chibi-personage, huisdieren, Pip en de leraren
+- `js/art.js` – het chibi-personage, huisdieren, Mek en de leraren
 - `js/fun.js` – grapjes en grappige reacties
 - `js/groepen.js` – groep 1 t/m 8: welke onderwerpen bij welke groep horen, nieuwe onderwerpen (tellen, vormen, rekenen tot 20, splitsen, rijmen, eerste letter, woorden lezen, verhoudingen, procenten, 't kofschip) en eigen liedjes
 - `js/leerhulp.js` – lesmotor: foute vragen komen terug, hulp die opklimt, "bijna"-opmerkingen, "Samen in stapjes", niveau per vak, "Waar begin je?", "Ik kan…"
 - `js/inhoud.js` – meer onderwerpen voor groep 1-3 en 6-8, leesboekjes en De Route (figuurtje per onderwerp)
-- `js/leven.js` – ster die naar de teller vliegt, Pip's mond volgt de stem, scènes als gegevens, Rustmoment, poets-timer
-- `js/eiland.js` – Mijn Eiland: bouwen en spelen, huisjes verven, cadeautjes van Pip de postbode
+- `js/leven.js` – ster die naar de teller vliegt, Mek's mond volgt de stem, scènes als gegevens, Rustmoment, poets-timer
+- `js/eiland.js` – Mijn Eiland: bouwen en spelen, huisjes verven, cadeautjes van Mek de postbode
 - `js/gezin.js` – ei uitbroeden, Brievenbus, sterren met een reden, gast en meerdere spelers, speeltijden, Ouderhoek-tab Gezin
 - `js/editor2.js` – Toverspiegel 4.0: onderdelen met pijltjes en dobbelsteen, kleurenwiel met eigen kleuren, gezichtsvoorbeelden, outfit-sets, omlijning aan/uit, vleugels/staart/cape, 12 poses, 8 gezichtjes, personages bewaren en kopiëren
 - `js/strip.js` – Stripmaker: stripverhaal van tot 4 plaatjes met personages, achtergrond en tekstballonnen
@@ -28,14 +28,22 @@ App-taal: Nederlands, Papiamentu of English (de lessen en vragen zelf zijn Neder
 - `js/review.js` – herhalen met Leitner-doosjes en de dagelijkse Toverdrank
 - `js/voice.js` – familie-stemmen: opnemen en afspelen (IndexedDB, blijft op de tablet)
 - `js/theme.js` – dag en nacht volgens de klok van de tablet (ouders kunnen het vastzetten) en de havenscène
-- `js/motion.js` – veerkrachtige bewegingen (knoppen, Pip, sterren); uit met "Animaties" of "minder beweging"
+- `js/motion.js` – veerkrachtige bewegingen (knoppen, Mek, sterren); uit met "Animaties" of "minder beweging"
 - Mijn Eiland (`js/eiland.js`) heeft 5 werelden (strand, bos, stad, rif, ruimte), elk met eigen voorwerpen en bord, en tover-regels (lichtknop, feestknop, regenwolk). Werelden gaan open door lessen af te maken.
 - `js/garden.js` – Geheime Tuin: elk onderwerp is een plant van Curaçao die in 4 stappen groeit
-- `js/delight.js` – plezier: Pip-gezichtjes en praten, bliksem bij 5/10 goed, labeltjes, uitdagingsmodus, figuurtjes op de kaart, feestdagen, welkom, voorlezen, Toverspiegel 3.0
+- `js/delight.js` – plezier: Mek-gezichtjes en praten, bliksem bij 5/10 goed, labeltjes, uitdagingsmodus, figuurtjes op de kaart, feestdagen, welkom, voorlezen, Toverspiegel 3.0
 - `js/collect.js` – dagopdrachtjes, Eilandalbum (stickers), karnavalskostuum, Toverboek en stempelkalender
 - `js/games2.js` – Koppelkoorts, Toverpiano, Eilandwandeling en Bellen met Wela
 - `js/leerschool.js` + `css/leerschool.css` – De Leerschool (v27): lessen in 6 stappen (warm-up, filmpje, samen, check, zelf, klaar), Vaste aanpak per onderwerp, uitlegfilmpjes als live SVG (14 modellen), Meesterproef, Trucjesboek, verbindingen, "Volgende stap", ouder-voortgang
 - `js/les-*.js` – de lessen per vakgebied als gegevens (`registerLes`), `js/verbindingen.js` (58 verbindingen), `js/trucs.js` (153 trucs). Controleren: `node tools/check-les.js`
+- `js/avontuur.js` + `css/avontuur.css` – het avontuur: elk nieuw onderwerp in 7 stappen (verhaal, ontdek, kijk, samen, zelf, leg uit, slot) en later herhalen
+- `js/av-*.js` – de 51 hoofdstukken als gegevens (breuken, tafels, getallen, meten, verhaaltjessommen, taal, woorden, Papiamentu); `av-dingen*.js` = speelgoed, `av-kunst.js` = tekeningen en geluid. Controleren: `node tools/check-av.js 60`
+- `js/wereld.js` + `css/wereld.css` – de eilandenkaart op het beginscherm, kleur komt terug per hoofdstuk
+- `js/ploeg-*.js` + `css/ploeg.css`, `js/cast.js`, `js/nies.js` – de figuren en hun verhaal (zie `FIGUREN.md`)
+- `js/ouder.js` – ouderpagina "Deze week" en 📕 Mijn woorden
+- `js/av-baas.js` – het Gumkasteel: 9 gevechten met vragen die het kind lastig vindt
+- `js/sw-register.js` – zet offline aan (de APK vervangt dit bestand)
+- `js/start.js` – start de app, altijd het laatste script
 - `img/scene/` – de Handelskade en de Emmabrug in lagen: lucht, wolken, zee, huizen, brug, lichtjes
 - `sw.js` – offline werken (verhoog `VERSION` na elke wijziging)
 

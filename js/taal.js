@@ -6,8 +6,8 @@
 
 registerSubject({
   id: 'taal', name: 'Woordspreuken', school: 'Taal', ico: '📚', place: 'bieb', placeName: 'De Woordenbibliotheek',
-  teacher: 'maanlicht', teacherName: 'Juf Maanlicht', color: '#E85D9E', light: '#FFEEF6', dark: '#B8326F',
-  hello: 'Hallo-hallo! Ik ben Juf Maanlicht. Wolkje en ik lezen graag voor. Welke spreuk leren we vandaag?'
+  teacher: 'slijm', teacherName: 'Juf Slijm', color: '#E85D9E', light: '#FFEEF6', dark: '#B8326F',
+  hello: 'Haaaallo. Ik ben Juf Slijm. Ik ga langzaam. Dan proef je de woorden beter. Welk woord… zullen we vandaag… proeven?'
 });
 
 // zin met ~ op de plek van het woord; het woord krijgt een gat
@@ -19,7 +19,7 @@ const fullSentence = (sentence, word) => sentence.replace('~', `<b>${word}</b>`)
 
 /* ---------- ei / ij ---------- */
 const EIIJ = [
-  ['trein', 'De ~ vertrekt om acht uur.'], ['klein', 'Pip is een heel ~ draakje.'], ['plein', 'We spelen tikkertje op het ~.'], ['geit', 'De ~ eet het gras op.'],
+  ['trein', 'De ~ vertrekt om acht uur.'], ['klein', 'Mek is een heel ~ geitje.'], ['plein', 'We spelen tikkertje op het ~.'], ['geit', 'De ~ eet het gras op.'],
   ['reis', 'We maken een lange ~ naar Curaçao.'], ['meisje', 'Het ~ draagt een tovermantel.'], ['eiland', 'Curaçao is een mooi ~.'], ['zeil', 'Het ~ van de boot is wit.'],
   ['steil', 'De berg is erg ~.'], ['veilig', 'Steek ~ over bij het zebrapad.'], ['weinig', 'Er zit nog maar ~ limonade in de fles.'], ['geheim', 'Kun jij een ~ bewaren?'],
   ['feit', 'Dat is een ~: de aarde is rond.'], ['reiger', 'Een ~ staat stil in het water.'], ['eind', 'Aan het ~ van de dag ben ik moe.'], ['trein', 'In de ~ lees ik een boek.'],
@@ -27,7 +27,7 @@ const EIIJ = [
   ['blij', 'Ik ben ~ met mijn cadeau.'], ['fijn', 'Wat een ~e vakantie!'], ['vrij', 'Morgen zijn we ~ van school.'], ['pijl', 'De ~ wijst naar links.'],
   ['spijker', 'Papa slaat een ~ in de muur.'], ['krijt', 'De juf schrijft met ~ op het bord.'], ['tijger', 'De ~ heeft strepen.'], ['ijzer', 'Een magneet trekt ~ aan.'],
   ['schrijven', 'Ik kan al mooi ~.'], ['kijken', 'Mag ik even ~?'], ['glijbaan', 'De ~ is superhoog.'], ['dijk', 'Achter de ~ ligt de zee.'],
-  ['wijzer', 'De grote ~ staat op de 12.'], ['rijst', 'We eten ~ met kip.'], ['vrolijk', 'Pip zingt een ~ liedje.'], ['eerlijk', 'Het is ~ om de snoepjes te verdelen.'],
+  ['wijzer', 'De grote ~ staat op de 12.'], ['rijst', 'We eten ~ met kip.'], ['vrolijk', 'Mek zingt een ~ liedje.'], ['eerlijk', 'Het is ~ om de snoepjes te verdelen.'],
   ['gezondheid', 'Hatsjoe! ~!'], ['waarheid', 'Vertel altijd de ~.']
 ];
 const eiijRule = w => /lijk$/.test(w) ? 'Woorden die eindigen op <b>-lijk</b> schrijf je altijd met <b>ij</b>: vrolijk, eerlijk, vriendelijk.'
@@ -49,7 +49,7 @@ const AUOU = [
   ['flauw', 'Dat is een ~e grap.'], ['rauw', 'Wortels kun je ook ~ eten.'], ['astronaut', 'De ~ vliegt naar de maan.'],
   ['oud', 'Mijn opa is al heel ~.'], ['goud', 'De schat is van ~.'], ['hout', 'De tafel is van ~ gemaakt.'], ['zout', 'Zeewater is ~.'], ['koud', 'In de winter is het ~.'],
   ['kous', 'Ik heb een gat in mijn ~.'], ['fout', 'Een ~ maken is niet erg.'], ['vrouw', 'De ~ zwaait naar ons.'], ['touw', 'We springen over het ~.'], ['mouw', 'Mijn ~ is nat.'],
-  ['schouder', 'Pip zit op mijn ~.'], ['kabouter', 'De ~ heeft een rode muts.'], ['bouwen', 'We ~ een zandkasteel.'], ['vouwen', 'Ik kan een vliegtuigje ~.'], ['houden', 'Ik ~ van pastechi.']
+  ['schouder', 'Mek zit op mijn ~.'], ['kabouter', 'De ~ heeft een rode muts.'], ['bouwen', 'We ~ een zandkasteel.'], ['vouwen', 'Ik kan een vliegtuigje ~.'], ['houden', 'Ik ~ van pastechi.']
 ];
 function genAuou(diff) {
   const [w, s] = kies(AUOU), ans = w.includes('au') ? 'au' : 'ou';
@@ -67,7 +67,7 @@ const GCH = [
   ['la_', 'ch', 'lachen', 'Wat een grappige ~!'], ['ku_', 'ch', 'kuchen', 'Opa geeft een ~je.'], ['to_', 'ch', 'tochten', 'We maken een ~ door het bos.'],
   ['li_t', 'ch', '', 'Doe het ~ aan, het is donker.'], ['na_t', 'ch', '', 'In de ~ zie je sterren.'], ['a_t', 'ch', '', 'Een spin heeft ~ poten.'], ['lu_t', 'ch', '', 'De ~ is blauw.'],
   ['za_t', 'ch', '', 'Het kussen is heel ~.'], ['kra_t', 'ch', '', 'Een draak heeft veel ~.'], ['gra_t', 'ch', '', 'In Amsterdam varen bootjes door de ~.'], ['sle_t', 'ch', '', 'Wat een ~ weer vandaag!'],
-  ['e_t', 'ch', '', 'Is dat ~ waar?'], ['di_t', 'ch', '', 'Doe de deur ~.'], ['bo_t', 'ch', '', 'De weg maakt een ~.'], ['zu_t', 'ch', '', 'Pip slaakt een diepe ~.']
+  ['e_t', 'ch', '', 'Is dat ~ waar?'], ['di_t', 'ch', '', 'Doe de deur ~.'], ['bo_t', 'ch', '', 'De weg maakt een ~.'], ['zu_t', 'ch', '', 'Mek slaakt een diepe ~.']
 ];
 function genGch(diff) {
   const [gw, ans, long, s] = kies(GCH), w = gw.replace('_', ans);
@@ -107,7 +107,7 @@ function genDubbel(diff) {
 const DT_END = [['hon_', 'd', 'honden', 'De ~ blaft.'], ['han_', 'd', 'handen', 'Steek je ~ op.'], ['paar_', 'd', 'paarden', 'Het ~ galoppeert.'], ['kaar_', 't', 'kaarten', 'Ik stuur oma een ~.'],
   ['be_', 'd', 'bedden', 'Mijn ~ is lekker zacht.'], ['broo_', 'd', 'broden', 'De bakker bakt ~.'], ['win_', 'd', 'winden', 'De ~ waait hard.'], ['kran_', 't', 'kranten', 'Opa leest de ~.'],
   ['plan_', 't', 'planten', 'De ~ heeft water nodig.'], ['fees_', 't', 'feesten', 'Wat een leuk ~!'], ['woor_', 'd', 'woorden', 'Dat ~ is moeilijk.'], ['tan_', 'd', 'tanden', 'Mijn ~ wiebelt.'],
-  ['hoe_', 'd', 'hoeden', 'De tovenaar draagt een ~.'], ['voe_', 't', 'voeten', 'Mijn ~ is koud.'], ['vrien_', 'd', 'vrienden', 'Pip is mijn beste ~.'], ['baar_', 'd', 'baarden', 'De tovenaar heeft een lange ~.'], ['poor_', 't', 'poorten', 'De ~ van het kasteel is dicht.']];
+  ['hoe_', 'd', 'hoeden', 'De tovenaar draagt een ~.'], ['voe_', 't', 'voeten', 'Mijn ~ is koud.'], ['vrien_', 'd', 'vrienden', 'Mek is mijn beste ~.'], ['baar_', 'd', 'baarden', 'De tovenaar heeft een lange ~.'], ['poor_', 't', 'poorten', 'De ~ van het kasteel is dicht.']];
 const VERBS = [
   ['worden', 'word', '~ heel goed in toveren.'], ['vinden', 'vind', '~ de sleutel onder de mat.'], ['rijden', 'rijd', '~ op een vliegende bezem.'], ['antwoorden', 'antwoord', '~ heel snel op de vraag.'],
   ['landen', 'land', '~ zachtjes op het dak.'], ['houden', 'houd', '~ van pastechi.'], ['raden', 'raad', '~ het geheime woord.'], ['snijden', 'snijd', '~ de taart in acht stukken.'],
@@ -123,7 +123,7 @@ function genDt(diff) {
       explain: `<div class="sentence">${fullSentence(s, w)}</div>Verleng het woord: <b>${long}</b>. Je hoort een <b>${ans}</b>, dus: <b>${w}</b>.` };
   }
   const [inf, stam, tail] = kies(VERBS);
-  const subj = diff === 'easy' ? kies(['Ik', 'Hij', 'Zij', 'Pip']) : kies(['Ik', 'Hij', 'Zij', 'Pip', 'Juf Maanlicht', 'Jij', 'Het meisje', 'INV']);
+  const subj = diff === 'easy' ? kies(['Ik', 'Hij', 'Zij', 'Mek']) : kies(['Ik', 'Hij', 'Zij', 'Mek', 'Juf Slijm', 'Jij', 'Het meisje', 'INV']);
   const tEnd = /t$/.test(stam);
   let form, sentence, why;
   if (subj === 'INV') {
@@ -147,7 +147,7 @@ function genDt(diff) {
 
 /* ---------- woordenschat ---------- */
 const WOORDEN = [
-  ['nieuwsgierig', 'iets graag willen weten', 'Pip is ~ wat er in het pakje zit.'], ['verbaasd', 'heel erg verrast', 'Ik was ~ toen de kat begon te praten.'], ['eerlijk', 'je liegt niet en je bedriegt niet', 'Wees ~ als je iets kapot hebt gemaakt.'],
+  ['nieuwsgierig', 'iets graag willen weten', 'Mek is ~ wat er in het pakje zit.'], ['verbaasd', 'heel erg verrast', 'Ik was ~ toen de kat begon te praten.'], ['eerlijk', 'je liegt niet en je bedriegt niet', 'Wees ~ als je iets kapot hebt gemaakt.'],
   ['gierig', 'je wilt niets weggeven', 'De ~e draak deelt zijn snoep met niemand.'], ['vergelijken', 'kijken wat hetzelfde is en wat anders is', 'We gaan de twee tekeningen ~.'], ['behulpzaam', 'je helpt graag anderen', 'Lisa is ~: ze draagt de tas van oma.'],
   ['verlegen', 'je durft niet zo goed, je bent een beetje bang voor anderen', 'Het nieuwe meisje is nog wat ~.'], ['schitteren', 'heel fel glinsteren', 'De sterren ~ aan de hemel.'], ['onzichtbaar', 'je kunt het niet zien', 'Met deze mantel word je ~!'],
   ['de oplossing', 'het antwoord op een probleem', 'Na lang denken vond ik ~.'], ['voorzichtig', 'je let goed op, zodat er niets misgaat', 'Doe ~ met het toverdrankje!'], ['uitgeput', 'heel erg moe', 'Na de wandeling was ik ~.'],
@@ -156,7 +156,7 @@ const WOORDEN = [
   ['beroemd', 'heel veel mensen kennen je', 'Ze is een ~e zangeres.'], ['de uitvinding', 'iets nieuws dat iemand heeft bedacht', 'De lamp was een geweldige ~.'], ['breekbaar', 'het gaat snel kapot', 'Pas op, die vaas is ~.'],
   ['tevreden', 'blij met hoe iets is', 'Juf is ~ over mijn werk.'], ['geduldig', 'rustig kunnen wachten', 'Wees ~, de taart is bijna klaar.'], ['de omgeving', 'alles wat om je heen is', 'In de ~ van de school is een park.'],
   ['ruziën', 'boos tegen elkaar doen', 'De broers ~ over de laatste koek.'], ['trots', 'blij over iets wat jij of een ander goed gedaan heeft', 'Mama is ~ op mijn rapport.'], ['zorgvuldig', 'heel netjes en precies', 'Ze kleurt de tekening ~ in.'],
-  ['de gewoonte', 'iets wat je altijd doet', 'Het is mijn ~ om voor het slapen te lezen.'], ['vermoeiend', 'het maakt je moe', 'Rennen in de hitte is ~.'], ['het geheim', 'iets wat anderen niet mogen weten', 'Pip vertelt zijn ~ aan niemand.'],
+  ['de gewoonte', 'iets wat je altijd doet', 'Het is mijn ~ om voor het slapen te lezen.'], ['vermoeiend', 'het maakt je moe', 'Rennen in de hitte is ~.'], ['het geheim', 'iets wat anderen niet mogen weten', 'Mek vertelt zijn ~ aan niemand.'],
   ['bewonderen', 'iets of iemand heel goed of mooi vinden', 'We ~ het vuurwerk.'], ['de herinnering', 'iets wat je nog weet van vroeger', 'Ik heb een fijne ~ aan de vakantie.']
 ];
 const TEGEN = [['groot', 'klein'], ['warm', 'koud'], ['dapper', 'bang'], ['snel', 'langzaam'], ['vrolijk', 'verdrietig'], ['licht', 'donker'], ['open', 'dicht'], ['vol', 'leeg'], ['hoog', 'laag'], ['nat', 'droog'], ['sterk', 'zwak'], ['oud', 'jong'], ['lawaaierig', 'stil'], ['zwaar', 'licht'], ['vroeg', 'laat'], ['winnen', 'verliezen'], ['geven', 'nemen'], ['vriend', 'vijand']];
@@ -185,8 +185,8 @@ function genWoord(diff) {
 const TEKSTEN = [
   { t: 'Roze vogels op één poot', soort: 'informatieve tekst', p: ['Op Curaçao kun je flamingo\'s zien. Ze staan vaak in zoutmeren, zoals bij Sint Willibrordus. Flamingo\'s zijn roze, maar ze worden grijs geboren!', 'Hun roze kleur komt van hun eten. Ze eten kleine garnaaltjes en algen. Daar zit een kleurstof in die hun veren roze maakt.', 'Flamingo\'s staan vaak op één poot. Zo houden ze hun lichaam warm. De andere poot trekken ze op tegen hun buik.'],
     q: [['Welke kleur hebben flamingo\'s als ze geboren worden?', 'grijs', 'roze', 'wit', 'In de eerste alinea staat: ze worden grijs geboren.'], ['Waarom worden flamingo\'s roze?', 'door hun eten', 'door de zon', 'door het zoute water', 'In de tweede alinea staat dat de kleurstof in hun eten de veren roze maakt.'], ['Waarom staan flamingo\'s vaak op één poot?', 'om warm te blijven', 'omdat ze moe zijn', 'om beter te kunnen zien', 'In de laatste alinea staat: zo houden ze hun lichaam warm.'], ['Wat voor tekst is dit?', 'een informatieve tekst', 'een sprookje', 'een recept', 'De tekst geeft informatie over echte dieren. Dat is een informatieve tekst.']] },
-  { t: 'Pip en de verdwenen toverstok', soort: 'verhaal', p: ['Het was maandagochtend. Pip vloog naar het lokaal van Professor Uilenbal. Maar waar was zijn toverstok? Hij zocht onder zijn bed, in zijn rugzak en zelfs in de koelkast.', '"Misschien heb ik hem weggetoverd," zuchtte Pip. Toen hoorde hij gegiechel. Sterrenkat Miepie zat op de kast. Ze speelde met iets glimmends.', '"Miepie!" riep Pip. De kat liet de toverstok vallen. Pip lachte opgelucht. "Volgende keer verstop ik hem beter," zei hij.'],
-    q: [['Op welke dag speelt het verhaal?', 'maandag', 'zondag', 'vrijdag', 'De eerste zin is: Het was maandagochtend.'], ['Wie had de toverstok?', 'Sterrenkat Miepie', 'Professor Uilenbal', 'Pip zelf', 'Miepie zat op de kast te spelen met iets glimmends: de toverstok.'], ['Hoe voelde Pip zich aan het eind?', 'opgelucht', 'boos', 'bang', 'Er staat: Pip lachte opgelucht. Hij was blij dat de stok terug was.'], ['Wat betekent "gegiechel"?', 'zacht lachen', 'hard huilen', 'luid zingen', 'Giechelen is zacht en een beetje stiekem lachen.']] },
+  { t: 'Mek en de verdwenen toverstok', soort: 'verhaal', p: ['Het was maandagochtend. Mek huppelde naar het lokaal van Professor Knal. Maar waar was zijn toverstok? Hij zocht onder zijn bed, in zijn rugzak en zelfs in de koelkast.', '"Misschien heb ik hem opgegeten," zuchtte Mek. Toen hoorde hij gegiechel. Harmonicakat Rek zat op de kast. Ze speelde met iets glimmends.', '"Rek!" riep Mek. De kat liet de toverstok vallen. Mek lachte opgelucht. "Volgende keer verstop ik hem beter," zei hij.'],
+    q: [['Op welke dag speelt het verhaal?', 'maandag', 'zondag', 'vrijdag', 'De eerste zin is: Het was maandagochtend.'], ['Wie had de toverstok?', 'Harmonicakat Rek', 'Professor Knal', 'Mek zelf', 'Rek zat op de kast te spelen met iets glimmends: de toverstok.'], ['Hoe voelde Mek zich aan het eind?', 'opgelucht', 'boos', 'bang', 'Er staat: Mek lachte opgelucht. Hij was blij dat de stok terug was.'], ['Wat betekent "gegiechel"?', 'zacht lachen', 'hard huilen', 'luid zingen', 'Giechelen is zacht en een beetje stiekem lachen.']] },
   { t: 'Zo vouw je een papieren vliegtuig', soort: 'instructie', p: ['Je hebt nodig: één vel papier (A4).', '1. Vouw het papier in de lengte dubbel en vouw het weer open.', '2. Vouw de twee bovenhoeken naar de middenvouw. Zo krijg je een punt.', '3. Vouw de schuine kanten nog een keer naar het midden.', '4. Vouw het vliegtuig dubbel en vouw de vleugels naar beneden. Klaar! Gooi het rustig naar voren.'],
     q: [['Wat heb je nodig?', 'een vel papier', 'een schaar en lijm', 'karton en tape', 'Bovenaan staat: Je hebt nodig: één vel papier.'], ['Wat doe je bij stap 2?', 'de bovenhoeken naar het midden vouwen', 'de vleugels naar beneden vouwen', 'het vliegtuig gooien', 'Bij stap 2 vouw je de twee bovenhoeken naar de middenvouw.'], ['Waarom staan er nummers voor de zinnen?', 'zodat je de stappen in de goede volgorde doet', 'omdat het een rekenles is', 'om de zinnen te tellen', 'Bij een instructie moet je de stappen in volgorde doen. De nummers helpen daarbij.']] },
   { t: 'De brug die opzij zwaait', soort: 'informatieve tekst', p: ['In Willemstad, de hoofdstad van Curaçao, ligt een bijzondere brug: de Koningin Emmabrug. Het is een pontonbrug. Dat betekent dat de brug op drijvende boten ligt.', 'Als er een groot schip aankomt, zwaait de brug opzij. Een klein bootje met een motor duwt de brug naar de kant. Dan kan het schip erdoor.', 'Mensen noemen de brug ook wel "de swingende oude dame". Wil je toch naar de overkant terwijl de brug open is? Dan kun je gratis met een pontje mee.'],
@@ -197,8 +197,8 @@ const TEKSTEN = [
     q: [['Hoe heet de leguaan in het Papiamentu?', 'yuana', 'kachó', 'kabritu', 'In de eerste alinea staat: Op Curaçao heet hij "yuana".'], ['Waarom liggen leguanen \'s ochtends in de zon?', 'om warm te worden', 'om bruin te worden', 'om te slapen', 'Ze zijn koudbloedig en moeten opwarmen in de zon.'], ['Wat eten leguanen vooral?', 'planten en vruchten', 'vlees', 'vis', 'In de laatste alinea staat: vooral planten, bloemen en vruchten.']] },
   { t: 'Een brief aan oma', soort: 'brief', p: ['Lieve oma,', 'Hoe gaat het op Curaçao? Hier in Nederland is het koud. Gisteren lag er zelfs sneeuw! Ik heb met mijn klas een sneeuwpop gemaakt. Hij had een wortel als neus.', 'Ik mis jouw pastechi. Mama probeert ze ook te maken, maar die van jou zijn het lekkerst. In de zomer kom ik je bezoeken. Dan gaan we samen naar het strand.', 'Dushi brasa (dikke knuffel),<br>Kaylee'],
     q: [['Wie schrijft de brief?', 'Kaylee', 'oma', 'mama', 'Onderaan de brief staat de naam van de schrijver: Kaylee.'], ['Waar woont oma?', 'op Curaçao', 'in Nederland', 'in de sneeuw', 'Kaylee vraagt: Hoe gaat het op Curaçao?'], ['Wat mist Kaylee?', 'de pastechi van oma', 'de sneeuw', 'haar klas', 'Ze schrijft: Ik mis jouw pastechi.'], ['Wanneer gaat Kaylee naar oma?', 'in de zomer', 'morgen', 'met kerst', 'Er staat: In de zomer kom ik je bezoeken.']] },
-  { t: 'Regels van de toverbibliotheek', soort: 'regels', p: ['Welkom in de Woordenbibliotheek! Om het hier fijn te houden, hebben we een paar regels:', '• Fluister. Boeken schrikken van harde geluiden en klappen dan dicht.', '• Eten en drinken mag niet. Een plakkerige spreuk werkt niet meer.', '• Leen maximaal drie boeken tegelijk. Breng ze binnen twee weken terug.', '• Vliegende boeken? Niet achterna rennen! Roep Juf Inkie.'],
-    q: [['Hoeveel boeken mag je tegelijk lenen?', 'drie', 'twee', 'tien', 'Er staat: Leen maximaal drie boeken tegelijk.'], ['Waarom moet je fluisteren?', 'boeken schrikken van harde geluiden', 'Juf Inkie slaapt', 'het is verboden om te praten', 'Er staat: Boeken schrikken van harde geluiden en klappen dan dicht.'], ['Wat doe je als er een boek wegvliegt?', 'Juf Inkie roepen', 'het boek achterna rennen', 'het boek vangen met een net', 'De laatste regel zegt: Niet achterna rennen! Roep Juf Inkie.'], ['Waarom is deze tekst geschreven?', 'om te vertellen wat de regels zijn', 'om je aan het lachen te maken', 'om te leren koken', 'De tekst vertelt de regels van de bibliotheek.']] }
+  { t: 'Regels van de toverbibliotheek', soort: 'regels', p: ['Welkom in de Woordenbibliotheek! Om het hier fijn te houden, hebben we een paar regels:', '• Fluister. Boeken schrikken van harde geluiden en klappen dan dicht.', '• Eten en drinken mag niet. Een plakkerige spreuk werkt niet meer.', '• Leen maximaal drie boeken tegelijk. Breng ze binnen twee weken terug.', '• Vliegende boeken? Niet achterna rennen! Roep Juf Slijm.'],
+    q: [['Hoeveel boeken mag je tegelijk lenen?', 'drie', 'twee', 'tien', 'Er staat: Leen maximaal drie boeken tegelijk.'], ['Waarom moet je fluisteren?', 'boeken schrikken van harde geluiden', 'Juf Slijm slaapt', 'het is verboden om te praten', 'Er staat: Boeken schrikken van harde geluiden en klappen dan dicht.'], ['Wat doe je als er een boek wegvliegt?', 'Juf Slijm roepen', 'het boek achterna rennen', 'het boek vangen met een net', 'De laatste regel zegt: Niet achterna rennen! Roep Juf Slijm.'], ['Waarom is deze tekst geschreven?', 'om te vertellen wat de regels zijn', 'om je aan het lachen te maken', 'om te leren koken', 'De tekst vertelt de regels van de bibliotheek.']] }
 ];
 function genLezen(diff) {
   const T = kies(TEKSTEN), [vr, good, w1, w2, uitleg] = kies(T.q);
@@ -212,12 +212,12 @@ function genLezen(diff) {
 /* ---------- grammatica: zinsdelen en woordsoorten ---------- */
 // woord|tags  (ow = onderwerp, pv = persoonsvorm, ww = werkwoord, zn = zelfstandig nw, bn = bijvoeglijk nw)
 const ZINNEN = [
-  'De|ow kleine|bn,ow kat|zn,ow springt|pv,ww op de tafel|zn .', 'Pip|ow,zn eet|pv,ww een grote|bn pastechi|zn .', 'Mijn|ow oma|zn,ow woont|pv,ww op Curaçao|zn .',
+  'De|ow kleine|bn,ow kat|zn,ow springt|pv,ww op de tafel|zn .', 'Mek|ow,zn eet|pv,ww een grote|bn pastechi|zn .', 'Mijn|ow oma|zn,ow woont|pv,ww op Curaçao|zn .',
   'Morgen gaan|pv,ww wij|ow naar het strand|zn .', 'De|ow juf|zn,ow leest|pv,ww een spannend|bn verhaal|zn .', 'Het|ow witte|bn,ow konijn|zn,ow huppelt|pv,ww door de tuin|zn .',
   'Wij|ow hebben|pv,ww een nieuwe|bn toverstok|zn gekocht|ww .', 'In de zomer|zn zwemmen|pv,ww de|ow kinderen|zn,ow in de zee|zn .', 'De|ow flamingo|zn,ow staat|pv,ww op één poot|zn .',
-  'Professor|ow,zn Kiko|ow,zn schrijft|pv,ww een moeilijke|bn som|zn op het bord|zn .', 'Kun|pv,ww jij|ow mij helpen|ww ?', 'De|ow oude|bn,ow brug|zn,ow drijft|pv,ww op het water|zn .',
+  'Professor|ow,zn Knal|ow,zn schrijft|pv,ww een moeilijke|bn som|zn op het bord|zn .', 'Kun|pv,ww jij|ow mij helpen|ww ?', 'De|ow oude|bn,ow brug|zn,ow drijft|pv,ww op het water|zn .',
   'Mijn|ow broertje|zn,ow heeft|pv,ww rode|bn laarzen|zn .', 'Gisteren vond|pv,ww Yara|ow,zn een glimmende|bn schelp|zn .', 'De|ow leguaan|zn,ow ligt|pv,ww in de warme|bn zon|zn .',
-  'Zij|ow wil|pv,ww later piloot|zn worden|ww .', 'Het|ow kleine|bn,ow draakje|zn,ow niest|pv,ww gouden|bn sterretjes|zn .', 'Wanneer begint|pv,ww de|ow les|zn,ow ?',
+  'Zij|ow wil|pv,ww later piloot|zn worden|ww .', 'Het|ow kleine|bn,ow geitje|zn,ow niest|pv,ww gouden|bn sterretjes|zn .', 'Wanneer begint|pv,ww de|ow les|zn,ow ?',
   'De|ow kinderen|zn,ow van|ow groep|zn,ow 6|ow spelen|pv,ww op het plein|zn .', 'Papa|ow,zn bakt|pv,ww heerlijke|bn pannenkoeken|zn .', 'Op zaterdag|zn gaat|pv,ww de|ow hele|bn,ow familie|zn,ow naar de markt|zn .',
   'Een|ow grote|bn,ow vogel|zn,ow vliegt|pv,ww over het huis|zn .', 'Lisa|ow,zn en|ow Noor|ow,zn maken|pv,ww een mooie|bn tekening|zn .', 'De|ow tovenaar|zn,ow is|pv,ww zijn hoed|zn verloren|ww .',
   'Vanavond kijken|pv,ww wij|ow naar de heldere|bn sterren|zn .', 'De|ow slimme|bn,ow uil|zn,ow zit|pv,ww op een dikke|bn tak|zn .'
@@ -353,22 +353,22 @@ registerTopic('taal', { id: 'lezen', name: 'Begrijpend lezen', sub: 'teksten en 
   { t: 'Soorten teksten', h: '<ul class="tips"><li><b>Verhaal</b>: vertelt over iets wat (misschien) gebeurd is.</li><li><b>Informatieve tekst</b>: geeft uitleg over iets echts.</li><li><b>Instructie</b>: vertelt stap voor stap hoe je iets doet.</li><li><b>Brief</b>: met een aanhef (Lieve oma) en een afsluiting.</li></ul>' }
 ] });
 registerTopic('taal', { id: 'zinsdelen', name: 'Onderwerp & persoonsvorm', sub: 'zinsdelen', ico: '🧩', gen: genZinsdelen, pace: { easy: 3, medium: 3, hard: 2.5 }, lesson: [
-  { t: 'De persoonsvorm', h: 'De <b>persoonsvorm</b> is het werkwoord dat verandert als je de tijd verandert.<br>Pip <b>eet</b> een koekje. → Pip <b>at</b> een koekje.<br>Truc: maak er een vraag van. <b>Eet</b> Pip een koekje? Het woord dat vooraan komt, is de persoonsvorm!' },
+  { t: 'De persoonsvorm', h: 'De <b>persoonsvorm</b> is het werkwoord dat verandert als je de tijd verandert.<br>Mek <b>eet</b> een koekje. → Mek <b>at</b> een koekje.<br>Truc: maak er een vraag van. <b>Eet</b> Mek een koekje? Het woord dat vooraan komt, is de persoonsvorm!' },
   { t: 'Het onderwerp', h: 'Het <b>onderwerp</b> is wie of wat iets doet. Stel de vraag: <b>Wie of wat</b> + persoonsvorm?', w: 'stappen', o: { lines: ['<i>De kleine kat springt op tafel.</i>', 'Persoonsvorm: <b>springt</b>', 'Vraag: <b>Wie springt?</b>', 'Antwoord: <b>De kleine kat</b> is het onderwerp.'] } },
   { t: 'Let op!', h: 'Het onderwerp staat niet altijd vooraan.<br><i>Morgen gaan <b>wij</b> naar het strand.</i><br>Wie gaan? → wij.<br>Het onderwerp kan ook uit meer woorden bestaan: <i><b>De kinderen van groep 6</b> spelen buiten.</i>' },
   { t: 'Zo doe je het in de quiz', h: 'Tik op de woorden. Ze worden gekleurd. Tik nog een keer om een woord weer los te laten. Klaar? Druk op <b>Tover!</b>' }
 ] });
 registerTopic('taal', { id: 'woordsoort', name: 'Woordsoorten', sub: 'naamwoorden & werkwoorden', ico: '🏷️', gen: genWoordsoort, pace: { easy: 3, medium: 3, hard: 2.5 }, lesson: [
-  { t: 'Zelfstandig naamwoord', h: 'Een mens, dier, ding of plek. Je kunt er <b>de</b>, <b>het</b> of <b>een</b> voor zetten.<br>de <b>kat</b>, het <b>huis</b>, een <b>draak</b>. Namen zoals <b>Curaçao</b> en <b>Pip</b> horen er ook bij.' },
+  { t: 'Zelfstandig naamwoord', h: 'Een mens, dier, ding of plek. Je kunt er <b>de</b>, <b>het</b> of <b>een</b> voor zetten.<br>de <b>kat</b>, het <b>huis</b>, een <b>draak</b>. Namen zoals <b>Curaçao</b> en <b>Mek</b> horen er ook bij.' },
   { t: 'Bijvoeglijk naamwoord', h: 'Vertelt <b>hoe</b> iets is. Het staat vaak vóór het zelfstandig naamwoord.<br>de <b>kleine</b> kat, een <b>spannend</b> boek, <b>rode</b> laarzen.' },
-  { t: 'Werkwoord', h: 'Zegt wat iemand <b>doet</b> of wat er <b>gebeurt</b>. Je kunt er <b>ik</b> of <b>wij</b> voor zetten.<br>Pip <b>vliegt</b>. Wij <b>hebben</b> een taart <b>gebakken</b>. (Twee werkwoorden!)' }
+  { t: 'Werkwoord', h: 'Zegt wat iemand <b>doet</b> of wat er <b>gebeurt</b>. Je kunt er <b>ik</b> of <b>wij</b> voor zetten.<br>Mek <b>vliegt</b>. Wij <b>hebben</b> een taart <b>gebakken</b>. (Twee werkwoorden!)' }
 ] });
 registerTopic('taal', { id: 'meervoud', name: 'Meervoud & verkleinwoord', sub: 'boeken, boekje', ico: '🐣', gen: genMeervoud, pace: { easy: 5, medium: 4, hard: 3.5 }, lesson: [
   { t: 'Meervoud', h: 'Meervoud = meer dan één.<ul class="tips"><li>Meestal <b>-en</b>: boek → boeken</li><li>Op -el, -em, -en, -er: <b>-s</b>: tafel → tafels</li><li>Op a, o, u, i, y: <b>\'s</b>: auto → auto\'s</li><li>f wordt v, s wordt z: wolf → wolven, huis → huizen</li><li>Uitzonderingen: kind → kinderen, ei → eieren, stad → steden</li></ul>' },
   { t: 'Verkleinwoord', h: 'Iets kleins maken:<ul class="tips"><li><b>-je</b>: boek → boekje</li><li><b>-tje</b>: na klinker, l, n, r, w: stoel → stoeltje</li><li><b>-pje</b>: na m: boom → boompje</li><li><b>-etje</b>: na korte klank: bal → balletje</li><li><b>-kje</b>: koning → koninkje</li></ul>' },
   { t: 'Oefenkaarten', h: 'Tik op de kaarten.', w: 'kaarten', o: { cards: [['kind', 'kinderen', '👧'], ['auto', 'auto\'s', '🚗'], ['wolf', 'wolven', '🐺'], ['bal (klein)', 'balletje', '⚽'], ['boom (klein)', 'boompje', '🌳'], ['zon (klein)', 'zonnetje', '☀️']] } }
 ] });
-registerTopic('taal', { id: 'spreuk', name: 'Spreekwoorden', sub: 'en uitdrukkingen', ico: '🦉', gen: genSpreuk, pace: { easy: 4, medium: 3.5, hard: 3 }, lesson: [
+registerTopic('taal', { id: 'spreuk', name: 'Spreekwoorden', sub: 'en uitdrukkingen', ico: '🥄', gen: genSpreuk, pace: { easy: 4, medium: 3.5, hard: 3 }, lesson: [
   { t: 'Wat is een uitdrukking?', h: 'Een uitdrukking betekent iets anders dan er letterlijk staat.<br><i>Het regent pijpenstelen</i> betekent niet dat er pijpen uit de lucht vallen, maar dat het heel hard regent! 🌧️' },
   { t: 'Spreekwoord', h: 'Een spreekwoord is een wijze les in een korte zin.<br><i>Oefening baart kunst</i> = door veel te oefenen, word je er goed in. Dat is precies wat jij nu doet! ✨' },
   { t: 'Oefenkaarten', h: 'Tik op de kaarten.', w: 'kaarten', o: { cards: SPREUK.slice(0, 8).map(([e, m]) => [e, m]) } }

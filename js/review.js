@@ -27,7 +27,7 @@ function autoDiff(key) {
 }
 
 /* ---------- de Toverdrank van vandaag ---------- */
-const POTION_SUBJ = { id: 'potion', color: '#9B5DE5', light: '#F1E8FF', dark: '#6A3FB5', teacher: 'nova', teacherName: 'Nova' };
+const POTION_SUBJ = { id: 'potion', color: '#9B5DE5', light: '#F1E8FF', dark: '#6A3FB5', teacher: 'zap', teacherName: 'Zap' };
 const POTIONS = [['pot0', '#FFD36E'], ['pot1', '#C9D6FF'], ['pot2', '#4FC8BA'], ['pot3', '#FF6F91'], ['pot4', '#FF9EC4'], ['pot5', '#8FD3FF'], ['pot6', '#FF8A3D']];
 const potionName = i => t(POTIONS[i][0]);
 const streakTxt = n => n === 1 ? t('potStreak1') : t('potStreak', { n });
@@ -49,7 +49,7 @@ function startPotion() {
   Object.assign(S, { mode: 'practice', diff: 'medium', count: S.queue.length });
   startQuiz();
 }
-// streak telt door als je gisteren brouwde; één gemiste dag per week houdt Pip warm
+// streak telt door als je gisteren brouwde; één gemiste dag per week houdt Mek warm
 function potionStreakNow() {
   const P = D.potion;
   if (P.last === today() || P.last === addDays(-1)) return P.streak;
@@ -70,23 +70,27 @@ function potionComplete() {
   return { streak: P.streak, warm, potion: pi, bonus: 5 };   // vast: een langere reeks levert niet meer sterren op (geen druk)
 }
 
+/* Borrel, de drankfles van Zap: slaapt als hij leeg is, wordt wakker als hij volloopt en straalt als hij vol is */
+const potGezicht = lv => { const s = lv >= 1 ? 'ster' : lv > .55 ? 'groot' : lv > .2 ? 'open' : 'slaap'; return oog(35, 82, .72, '#7A4FE0', s, -1) + oog(65, 82, .72, '#7A4FE0', s, 1) + mond(50, 98, .62, lv >= 1 ? 'groot' : lv > .2 ? 'lachje' : 'oo'); };
 function potionSVG(level = 0, col = '#FFD36E', cls = '') {
   const lv = Math.max(0, Math.min(1, level)), top = 112 - lv * 62;
   const id = 'pc' + Math.random().toString(36).slice(2, 7);
   return `<svg class="potion ${cls}" viewBox="0 0 100 130" role="img" aria-label="Toverdrank">
     <defs><clipPath id="${id}"><path d="M38 34 L38 50 C18 58 12 76 14 92 C16 112 32 122 50 122 C68 122 84 112 86 92 C88 76 82 58 62 50 L62 34Z"/></clipPath></defs>
-    <path d="M38 34 L38 50 C18 58 12 76 14 92 C16 112 32 122 50 122 C68 122 84 112 86 92 C88 76 82 58 62 50 L62 34Z" fill="#fff" fill-opacity=".55" stroke="#6A3FB5" stroke-width="3.5"/>
+    <path d="M38 34 L38 50 C18 58 12 76 14 92 C16 112 32 122 50 122 C68 122 84 112 86 92 C88 76 82 58 62 50 L62 34Z" fill="#fff" fill-opacity=".55" />
     <g clip-path="url(#${id})"><rect class="pot-liquid" x="0" y="${top}" width="100" height="130" fill="${col}"/>
       <path class="pot-wave" d="M0 ${top} Q12 ${top - 5} 25 ${top} T50 ${top} T75 ${top} T100 ${top} V${top + 8} H0Z" fill="${shade(col, .35)}"/>
       ${lv > .05 ? `<circle class="bub b1" cx="40" cy="108" r="3" fill="#fff" opacity=".7"/><circle class="bub b2" cx="58" cy="112" r="2.4" fill="#fff" opacity=".7"/><circle class="bub b3" cx="50" cy="104" r="2" fill="#fff" opacity=".7"/>` : ''}</g>
-    <rect x="33" y="22" width="34" height="14" rx="5" fill="#B9845A"/><rect x="36" y="14" width="28" height="10" rx="4" fill="#9A6A44"/>
+    <path d="M38 34 L38 50 C18 58 12 76 14 92 C16 112 32 122 50 122 C68 122 84 112 86 92 C88 76 82 58 62 50 L62 34Z" fill="none" stroke="${PL}" stroke-width="4" stroke-linejoin="round"/>
+    <g stroke="${PL}" stroke-width="3.4" class="pot-kurk"><rect x="36" y="13" width="28" height="12" rx="4" fill="#9A6A44"/><rect x="33" y="23" width="34" height="13" rx="5" fill="#C8925F"/></g>
+    ${potGezicht(lv)}
     <path d="M28 80 Q26 68 34 62" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>
     ${lv >= 1 ? sparkle(82, 26, 8, '#FFE27A') + sparkle(18, 44, 6, '#fff') : ''}</svg>`;
 }
 function potionCard() {
-  const P = D.potion, done = P.last === today(), due = srDue().length, streak = potionStreakNow();
+  const P = D.potion, done = P.last === today(), due = srDue().length;
   return `<div class="potcard card ${done ? 'done' : ''}"><div class="pc-bottle">${potionSVG(done ? 1 : .3, done ? POTIONS[((P.total || 1) - 1) % POTIONS.length][1] : nextPotion()[1])}</div>
     <div class="pc-txt"><b>${t('potTitle')}</b><span>${done ? t('potDone') : t('potSub', { n: D.settings.dailyGoal })}</span>
-      <span class="pc-pills">${streak ? `<span class="pill fire">🔥 ${streakTxt(streak)}</span>` : ''}${due ? `<span class="pill">🔁 ${t('potDue', { n: due })}</span>` : ''}</span></div>
+      <span class="pc-pills">${due ? `<span class="pill">🔁 ${t('potDue', { n: due })}</span>` : ''}</span></div>
     <button class="btn ${done ? 'ghost' : 'primary'}" id="potgo">${done ? t('potAgain') : t('potGo')}</button></div>`;
 }

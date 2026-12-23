@@ -2,7 +2,7 @@
 /* =====================================================================
    Stripmaker: zelf een kort stripverhaal maken (tot 4 plaatjes)
    Kies per plaatje een achtergrond, twee personages (jij, een vriendje van
-   de klas, Pip, je huisdier of een bewaard personage), een gezichtje voor
+   de klas, Mek, je huisdier of een bewaard personage), een gezichtje voor
    elk, en een tekstballon. Je kunt het verhaal bewaren (tot 6) en afspelen.
    Alles blijft op het apparaat. Geen delen, geen account.
    ===================================================================== */
@@ -12,20 +12,20 @@ const STRIP_BGS = [
   ['strand', '🏖️', 'linear-gradient(#BFE7FF 50%, #4FB8EE 50% 64%, #F3DFA2 64%)'], ['zee', '🌊', 'linear-gradient(#BFE7FF 40%, #3A9FD8 40%)'], ['klas', '🏫', 'linear-gradient(#FFF6DD 70%, #C9A66B 70%)'],
   ['bos', '🌳', 'linear-gradient(#CFEFD0 55%, #5FA85A 55%)'], ['feest', '🎉', 'linear-gradient(135deg, #FFE0F0, #E0D4FF)'], ['haven', '🏘️', '']
 ];
-const STRIP_ACTORS = ['me', 'nova', 'kiko', 'maanlicht', 'yuana', 'dax', 'pip', 'pet', 'c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'];
+const STRIP_ACTORS = ['me', 'zap', 'knal', 'slijm', 'koko', 'blik', 'sok', 'knip', 'gum', 'mek', 'pet', 'c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'];
 const STRIP_MOODS = FACES.map(f => f[0]);
 let SM = { story: null, i: 0, playing: false };
 
-const stripNew = () => ({ title: '', panels: [{ bg: 'dag', l: { a: 'me', m: 'blij' }, r: { a: 'nova', m: 'lach' }, tl: '', tr: '' }] });
+const stripNew = () => ({ title: '', panels: [{ bg: 'dag', l: { a: 'me', m: 'blij' }, r: { a: 'zap', m: 'lach' }, tl: '', tr: '' }] });
 function stripActor(a, mood) {
   if (a === 'me') return avatarSVG(look(), mood);
-  if (a === 'pip') return pipSVG({ blij: 'blij', lach: 'lach', wow: 'wow', oeps: 'oeps', knipoog: 'cool', sterogen: 'wow', hartogen: 'hart', verlegen: 'zweet', slaap: 'slaap' }[mood] || 'blij');
-  if (a === 'pet') { const p = look().pet; return p && p !== 'geen' ? petSVG(p, 'strip-pet') : pipSVG('blij'); }
+  const st = { blij: 'blij', lach: 'lach', wow: 'wow', oeps: 'oeps', knipoog: 'cool', sterogen: 'snap', hartogen: 'hart', verlegen: 'zweet', slaap: 'slaap' }[mood] || mood;
+  if (a === 'pet') { const p = look().pet; return p && p !== 'geen' ? petSVG(p, 'strip-pet', st) : mekSVG(st); }
   if (/^c\d$/.test(a)) { const c = (D.chars || [])[+a[1]]; return c ? avatarSVG(c.look, mood) : ''; }
-  if (typeof CASTIMG !== 'undefined' && CASTIMG[a]) return castImg(a, 'strip-cast');
+  if (WIE[a]) return castImg(a, 'strip-cast', st);
   return '';
 }
-const stripActorName = a => a === 'me' ? tri(['Ik', 'Mi', 'Me']) : a === 'pip' ? 'Pip' : a === 'pet' ? tri(['Huisdier', 'Mascota', 'Pet']) : /^c\d$/.test(a) ? ((D.chars || [])[+a[1]] || {}).name || '?' : ((CASTIMG[a] || {}).name || a).replace(/^(Professor|Juf|Shon) /, '');
+const stripActorName = a => a === 'me' ? tri(['Ik', 'Mi', 'Me']) : a === 'pet' ? tri(['Huisdier', 'Mascota', 'Pet']) : /^c\d$/.test(a) ? ((D.chars || [])[+a[1]] || {}).name || '?' : (WIE[a] || {}).kort || a;
 const stripActors = () => STRIP_ACTORS.filter(a => !/^c\d$/.test(a) || (D.chars || [])[+a[1]]);
 function stripPanelHTML(p) {
   const bg = STRIP_BGS.find(b => b[0] === p.bg) || STRIP_BGS[0];

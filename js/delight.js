@@ -1,7 +1,7 @@
 'use strict';
 /* =====================================================================
    Plezier en gevoel (Update 5)
-   Pip met veel gezichtjes en een mond die praat, bliksem bij 5 en 10 goed,
+   Mek met veel gezichtjes en een mond die praat, bliksem bij 5 en 10 goed,
    tonen die steeds hoger klinken, labeltjes bij vragen, voortgangsbalk met
    glinsters, zacht trillen, uitdagingsmodus, de cast viert mee, een teller
    die oprolt, figuurtjes op de kaart, feestdagen, geheimpjes, een welkom,
@@ -18,11 +18,11 @@ function okTone(n) {
   const step = [0, 2, 4, 5, 7, 9, 11, 12][Math.max(0, Math.min(n, 8) - 1)], f = 523 * Math.pow(2, step / 12);
   tone([f, f * 1.26, f * 1.5], .09, 'triangle', .06);
 }
-function pipTalk(box, ms = 1400) {
-  const p = box && (box.classList && box.classList.contains('pip') ? box : box.querySelector && box.querySelector('.pip'));
+function mekTalk(box, ms = 1400) {
+  const p = box && (box.classList && box.classList.contains('mek') ? box : box.querySelector && box.querySelector('.mek'));
   if (!p) return; p.classList.add('talk'); clearTimeout(p._talk); p._talk = setTimeout(() => p.classList.remove('talk'), ms);
 }
-function pipJoyMood() {
+function mekJoyMood() {
   if (S.streak >= 10) return 'cool';
   if (S.streak === 5) return 'wow';
   return kies(['lach', 'lach', 'hart', 'dans', 'trots', 'wow']);
@@ -67,7 +67,7 @@ function quizLabel(q) {
   const names = { again: '🔁 ' + t('lblAgain'), new: '✨ ' + t('lblNew'), spicy: '🌶️ ' + t('lblSpicy') };
   const top = $('#qtopic');
   if (lab) top.insertAdjacentHTML('beforeend', ` <span class="qlabel ql-${lab}">${names[lab]}</span>`);
-  if (S.challenge) top.insertAdjacentHTML('beforeend', `<div class="coach">${teacherSVG('dax', 'tiny')}<span>${tri(kies(COACH_LINES))}</span></div>`);
+  if (S.challenge) top.insertAdjacentHTML('beforeend', `<div class="coach">${teacherSVG('blik', 'tiny')}<span>${tri(kies(COACH_LINES))}</span></div>`);
   // voorlezen: lange teksten, vragen met een eigen voorleestekst en alles voor groep 1-3
   const readTxt = q.say || strip(q.text);
   if ((q.long || q.say || D.grade <= 3) && canRead()) {
@@ -77,9 +77,9 @@ function quizLabel(q) {
   } else if ($('#qread')) $('#qread').remove();
 }
 
-/* ---------- uitdagingsmodus: zelf gekozen, met Dax ---------- */
+/* ---------- uitdagingsmodus: zelf gekozen, met Blik ---------- */
 function challengeHTML() {
-  return `<button class="opt chall ${S.challenge ? 'on' : ''}" id="chall"><span class="o-ico">🌶️🦉</span><b>${t('challT')}</b><small>${t('challS')}</small></button>`;
+  return `<button class="opt chall ${S.challenge ? 'on' : ''}" id="chall"><span class="o-ico">${castImg('blik', 'oico')}</span><b>${t('challT')}</b><small>${t('challS')}</small></button>`;
 }
 function challengeBonus() {
   S.challengeWon = false;
@@ -90,21 +90,22 @@ function challengeBonus() {
 }
 
 /* ---------- uitslag: perfecte les, uitdaging en de cast viert mee ---------- */
-const CAST = [['pet', 'kat', 'Miepie'], ['pet', 'flamingo', 'Flip'], ['pet', 'leguaan', 'Luna'], ['pet', 'uil', 'Hoepla'], ['pet', 'schildpad', 'Turbo'],
-  ['pet', 'wolk', 'Pluis'], ['teacher', 'kiko', 'Professor Kiko'], ['teacher', 'maanlicht', 'Juf Maanlicht'], ['teacher', 'yuana', 'Shon Yuana'], ['teacher', 'nova', 'Nova'], ['teacher', 'dax', 'Dax']];
-const CHEERS = [['Hoera!', 'Hurá!', 'Hooray!'], ['Wat knap!', 'Bon hasi!', 'So clever!'], ['Ik ben trots op je!', null, 'I am proud of you!'], ['Feest!', 'Fiesta!', 'Party!']];
+// ieder juicht op zijn eigen manier
+const CAST = [['kat', ['Miauw-ie-auw-ie-AUW!', null, 'Mee-ow-ow-OW!']], ['knal', ['KNALGOED! Harrie doet een salto!', null, 'BOOMING! Harry does a flip!']], ['flamingo', ['Ik klap met mijn nek. Au.', null, 'I clap with my neck. Ouch.']], ['slijm', ['Mmm… "gelukt". Dat woord smaakt… heerlijk.', null, 'Mmm… "done". That word tastes… lovely.']],
+  ['leguaan', ['Ik juich… zzz… hoera.', null, 'I cheer… zzz… hooray.']], ['koko', ['Dushi! Hier krijg je soep voor!', null, 'Dushi! This calls for soup!']], ['uil', ['Hoera! Of is het: ¡ɐɹǝoɥ?', null, 'Hooray! Or upside down?']], ['zap', ['GAAAAF! Nog een keer! NU!', null, 'COOOOL! Again! NOW!']], ['schildpad', ['Feest op mijn eiland!', 'Fiesta!', 'Party on my island!']],
+  ['blik', ['Hoera, hoera, wat was dat knap! Ik maak van blijdschap bijna een lap!', null, 'Hooray, hooray, you saved the day!']], ['wolk', ['Blubbedieblub! Dat is: heel knap!', null, 'Blubbedy blub! That means: so clever!']], ['sok', ['Ik wist het antwoord ook! Het was: paars.', null, 'I knew it too! It was: purple.']], ['knip', ['Een medaille! Twee gelijke helften. De grote is voor mij.', null, 'A medal! Two equal halves. The big one is mine.']], ['draak', ['VUUUUR! Hik. …Bellen. Ook leuk.', null, 'FIIIRE! Hic. …Bubbles. Also nice.']]];
 function resultsExtras(el, r) {
   const res = $('.res', el); if (!res) return;
   if (S.answered >= 5 && S.correct === S.answered) {
     $('h2', res).insertAdjacentHTML('afterend', `<div class="banner zapb">⚡ ${t('perfect')}</div>`);
     setTimeout(() => tone([523, 659, 784, 1047, 1319, 1568], .08, 'square', .035), 500);
-    const pp = $('.pipline .pip', el); if (pp) pp.outerHTML = pipSVG('cool', 'tiny');
+    const pp = $('.mekline .mek', el); if (pp) pp.outerHTML = mekSVG('cool', 'tiny');
   }
   if (S.challengeWon) $('h2', res).insertAdjacentHTML('afterend', `<div class="banner">🌶️ ${t('challWon')}</div>`);
   if (r.stars >= 1) {
-    const c = CAST[D.counters.quizzes % CAST.length], art = c[0] === 'pet' ? petSVG(c[1], 'cast-cheer') : teacherSVG(c[1], 'cast-cheer');
+    const c = CAST[D.counters.quizzes % CAST.length], art = figuur(c[0], r.stars >= 2 ? 'feral' : 'lach', 'cast-cheer');
     const box = $('.res-art', el);
-    if (box) { box.insertAdjacentHTML('beforeend', `<div class="castbox">${art}<span class="bubble small">${c[2]}: ${tri(kies(CHEERS))}</span></div>`); move($('.castbox .cast-cheer', el), 'dance', { delay: 1000 }); }
+    if (box) { box.insertAdjacentHTML('beforeend', `<div class="castbox">${art}<span class="bubble small"><b>${WIE[c[0]].name}:</b> ${tri(c[1])}</span></div>`); setTimeout(() => figZet($('.castbox .cast-cheer', el), 'trots'), 5200); }
   }
   if (typeof questsCheck === 'function') setTimeout(() => { questsCheck(); stickersCheck(); costumeCheck(); }, 1400);
 }
@@ -133,13 +134,15 @@ function pickNlVoice() {
 // is voorlezen mogelijk? (de lijst met stemmen laadt soms pas later: dan laten we de knop staan)
 function canRead() { const ss = window.speechSynthesis; return !!ss && (ss.getVoices().length === 0 || !!pickNlVoice()); }
 function stopSpeech() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { } $$('.talking').forEach(x => x.classList.remove('talking')); }
+// wie er nu praat: in het avontuur de spreker, in een oefening de leraar, thuis Mek
+const stemVan = () => current === 'avontuur' && typeof AVR !== 'undefined' ? AVR.w : current === 'quiz' ? castForQuiz() : current === 'map' ? 'mek' : '';
 function speakNL(txt, el) {
   try {
     const ss = window.speechSynthesis; if (!ss || !txt) return;
     const v = pickNlVoice();
     if (!v) { toast(t('noLocalVoice'), 4500); return; }
     ss.cancel();
-    const u = new SpeechSynthesisUtterance(txt); u.voice = v; u.lang = v.lang; u.rate = .9;
+    const u = new SpeechSynthesisUtterance(txt); u.voice = v; u.lang = v.lang; { const st = (WIE[stemVan()] || {}).stem || [1.05, 1]; u.pitch = Math.max(.5, Math.min(1.7, st[0])); u.rate = Math.max(.72, Math.min(1.1, .9 * st[1])); }   // iedereen praat op zijn eigen manier
     if (el) { el.classList.add('talking'); u.onend = u.onerror = () => el.classList.remove('talking'); }
     ss.speak(u);
   } catch (e) { }
@@ -154,25 +157,25 @@ function lessonShown(el, st) {
 }
 
 /* ---------- de schoolkaart: figuurtjes, feestdagen, geheimpjes ---------- */
-const MAPCAST = {
-  day: [['leguaan', 'Luna', 'sun', 'left:3%;bottom:23%'], ['kat', 'Miepie', 'nap', 'left:21%;top:18%'], ['flamingo', 'Flip', 'wade', 'right:3%;bottom:1%'],
-    ['schildpad', 'Turbo', 'walk', 'left:13%;bottom:22%'], ['uil', 'Hoepla', 'read', 'right:17%;top:16%']],
-  night: [['uil', 'Hoepla', 'hoot', 'left:21%;top:17%'], ['kat', 'Miepie', 'stars', 'right:16%;top:17%'], ['wolk', 'Pluis', 'float', 'left:48%;top:4%'], ['leguaan', 'Luna', 'nap', 'left:3%;bottom:23%']]
+const MAPCAST = {   // [wie, wat, waar]
+  day: [['leguaan', 'nap', 'left:3%;bottom:23%'], ['kat', 'stars', 'left:21%;top:18%'], ['flamingo', 'wade', 'right:3%;bottom:1%'], ['schildpad', 'walk', 'left:13%;bottom:22%'], ['wolk', 'float', 'left:48%;top:4%']],
+  night: [['uil', 'hoot', 'left:21%;top:17%'], ['kat', 'stars', 'right:16%;top:17%'], ['wolk', 'float', 'left:48%;top:4%'], ['leguaan', 'nap', 'left:3%;bottom:23%']]
 };
-const ACT_EMO = { sun: '😎', nap: '💤', read: '📖', hoot: '🌙', stars: '✨' };
+const ACT_EMO = { hoot: '🌙' };
+const ACT_STAND = { nap: 'slaap' };
 const MAPLINES = {
-  leguaan: [['Lekker in de zon liggen…', null, 'Lovely sunbathing…'], ['Dushi warm vandaag!', null, 'Nice and warm today!']],
-  kat: [['Zzz… ik droom van sterren.', null, 'Zzz… dreaming of stars.'], ['Miauw! Kijk eens hoe hoog ik zit!', null, 'Meow! Look how high I am!']],
-  flamingo: [['Ik sta op één been. Kun jij dat ook?', null, 'I stand on one leg. Can you?'], ['Het water is lekker koel!', null, 'The water is nice and cool!']],
-  schildpad: [['Ik loop naar de brug. Rustig aan!', null, 'I am walking to the bridge. Slowly!'], ['Langzaam kom je er ook!', null, 'Slow and steady!']],
-  uil: [['Ik lees een boek over toverspreuken.', null, 'I am reading a book of spells.'], ['Hoe-hoe! Mooie nacht, hè?', null, 'Hoo-hoo! Lovely night, right?']],
-  wolk: [['Ik zweef over de haven.', null, 'I float over the harbour.'], ['Wil je een regenboogje?', null, 'Want a little rainbow?']]
+  leguaan: [['Ik slaap niet. Ik oefen dat ik slaap.', null, 'I am not asleep. I am practising.'], ['Wakker worden is iets voor morgen.', null, 'Waking up is for tomorrow.'], ['Zzz… 7 keer 8… zzz… 56… zzz.', null, 'Zzz… 7 times 8… zzz… 56… zzz.']],
+  kat: [['Mijn kop is hier. Mijn staart komt zo.', null, 'My head is here. My tail is on its way.'], ['Miauw-ie-auw! Dat was een liedje.', null, 'Mee-ow-ow! That was a song.'], ['Ik ben 1 kat lang. Of 4 katten. Ligt eraan.', null, 'I am 1 cat long. Or 4 cats. It depends.']],
+  flamingo: [['Mijn nek zit in de knoop. Is dat chic of een probleem?', null, 'My neck is in a knot. Is that posh or a problem?'], ['Ik ben mijn eigen cadeautje!', null, 'I am my own present!']],
+  schildpad: [['Er staat een palmboom op mijn rug. Water geven, hè!', null, 'There is a palm tree on my back. Water it!'], ['Ik neem mijn vakantie altijd mee.', null, 'I always take my holiday with me.']],
+  uil: [['Goedemorgen! O nee, jullie hangen op zijn kop. Goedenacht!', null, 'Good morning! Oh no, you are upside down. Good night!'], ['De maan ligt vandaag op de grond. Raar.', null, 'The moon is on the floor today. Odd.']],
+  wolk: [['Blub. Dat betekent: mooi weer.', null, 'Blub. That means: nice weather.'], ['Niet kietelen! Dan ga ik schudden als een pudding.', null, 'No tickling! I wobble like jelly.']]
 };
 function mapCastHTML() {
   const night = document.body.classList.contains('dark'), list = MAPCAST[night ? 'night' : 'day'];
   const d = new Date(), seed = d.getDate() + d.getMonth() * 31;
   const pick = list.map((x, i) => [x, (i * 7 + seed) % list.length]).sort((a, b) => a[1] - b[1]).slice(0, 3).map(x => x[0]);
-  return `<div class="mapcast">${pick.map(([id, name, act, pos]) => `<button class="mc-actor act-${act}" style="${pos}" data-cast="${id}" data-name="${name}" aria-label="${name}">${petSVG(id)}${ACT_EMO[act] ? `<span class="mc-emo">${ACT_EMO[act]}</span>` : ''}</button>`).join('')}</div>`;
+  return `<div class="mapcast">${pick.map(([id, act, pos]) => `<button class="mc-actor act-${act}" style="${pos}" data-cast="${id}" data-name="${DIERNAAM(id)}" aria-label="${DIERNAAM(id)}">${petSVG(id, '', ACT_STAND[act] || 'blij')}${ACT_EMO[act] ? `<span class="mc-emo">${ACT_EMO[act]}</span>` : ''}</button>`).join('')}</div>`;
 }
 function easterDay(y) {   // paasdatum (Gregoriaanse berekening)
   const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
@@ -219,20 +222,20 @@ function onMapShown(el) {
   // figuurtjes langs de haven
   scene.insertAdjacentHTML('beforeend', mapCastHTML());
   $$('.mc-actor', scene).forEach(b => b.onclick = e => {
-    e.stopPropagation(); SND.pop(); move(b, 'hop'); sparkleBurst(b, 6);
-    $('#pipsay').innerHTML = `<b>${b.dataset.name}:</b> ${tri(kies(MAPLINES[b.dataset.cast]))}`; move($('#pipsay'), 'pop');
+    e.stopPropagation(); const w = WIE[b.dataset.cast]; tone([w.toon, w.toon * 1.35], .07, 'triangle', .04); move(b, 'hop'); sparkleBurst(b, 6); figEven($('.fig', b), kies(['feral', 'gek', 'schrik', 'lach', 'hart']), 1800, b.classList.contains('act-nap') ? 'slaap' : 'blij');
+    $('#meksay').innerHTML = `<b>${b.dataset.name}:</b> ${tri(kies(MAPLINES[b.dataset.cast]))}`; move($('#meksay'), 'pop');
   });
   // dagopdrachtjes onder de toverdrank
   if (typeof questCardHTML === 'function') { const pc = $('.potcard', el) || $('.hero-row', el); pc.insertAdjacentHTML('afterend', questCardHTML()); }
-  // Pip praat als hij iets zegt
-  pipTalk($('#pipjoke')); $('#pipjoke').addEventListener('click', () => setTimeout(() => pipTalk($('#pipjoke'), 1800), 30));
-  // geheimpje: tik 7 keer snel op Pip
+  // Mek praat als hij iets zegt
+  mekTalk($('#mekjoke')); $('#mekjoke').addEventListener('click', () => setTimeout(() => mekTalk($('#mekjoke'), 1800), 30));
+  // geheimpje: tik 7 keer snel op Mek
   let taps = 0, tapT = 0;
-  $('#pipjoke').addEventListener('click', () => {
+  $('#mekjoke').addEventListener('click', () => {
     const now = Date.now(); taps = now - tapT < 3000 ? taps + 1 : 1; tapT = now;
     if (taps === 7) {
-      taps = 0; const p = $('#pipjoke .pip'); if (p) { p.classList.remove('superspin'); void p.getBoundingClientRect(); p.classList.add('superspin'); }
-      confetti(80); tone([523, 784, 1047, 1568], .1, 'triangle', .05); toast('🐉 ' + t('secretPip'), 3500);
+      taps = 0; const p = $('#mekjoke .mek'); if (p) { p.classList.remove('superspin'); void p.getBoundingClientRect(); p.classList.add('superspin'); }
+      confetti(80); tone([523, 784, 1047, 1568], .1, 'triangle', .05); toast('🌟 ' + t('secretMek'), 3500); mekReact($('#mekjoke'), 'feral', 'hop');
       if (!D.counters.secret) { D.counters.secret = 1; save(); }
     }
   });
@@ -252,13 +255,14 @@ function onMapShown(el) {
   // tik op je sterren
   $$('.pill.star', el).forEach(p => p.addEventListener('click', () => { sparkleBurst(p, 8); p.classList.remove('roll'); void p.offsetWidth; p.classList.add('roll'); }));
   if (typeof questsCheck === 'function') setTimeout(() => { questsCheck(); stickersCheck(); costumeCheck(); }, 700);
-  if (!D.toured) setTimeout(startTour, 900);
+  if (!D.ploeg) setTimeout(() => { if (current === 'map' && !D.ploeg && typeof startNies === 'function') startNies(); }, 500);
+  else if (!D.toured) setTimeout(startTour, 900);
 }
 
-/* ---------- welkom: Pip laat de school zien (één keer) ---------- */
+/* ---------- welkom: Mek laat de school zien (één keer) ---------- */
 function startTour() {
   if (current !== 'map' || D.toured) return;
-  const steps = [['.potcard', 'tour1'], ['.questcard', 'tour2'], ['.map .place', 'tour3'], ['#meact', 'tour4']].filter(([s]) => $(s));
+  const steps = [['#wvverder', 'tourV'], ['#wvzee', 'tourW'], ['.potcard', 'tour1'], ['#meact', 'tour4']].filter(([s]) => $(s));
   let i = 0;
   const card = document.createElement('div'); card.className = 'tourcard card';
   document.body.appendChild(card); document.body.classList.add('has-tour');   // de uitleg dekt niets af: er komt ruimte onderaan
@@ -269,8 +273,8 @@ function startTour() {
     $$('.tourspot').forEach(x => x.classList.remove('tourspot'));
     if (i >= steps.length || current !== 'map') return end();
     const tg = $(steps[i][0]); tg.classList.add('tourspot'); tg.scrollIntoView({ behavior: D.settings.anim ? 'smooth' : 'auto', block: 'center' });
-    card.innerHTML = `${pipSVG('zwaai', 'tiny')}<div><p>${t(steps[i][1])}</p><div class="sbtns"><button class="btn small primary" id="tnext">${i < steps.length - 1 ? t('next') : t('letsGo')}</button><button class="btn small ghost" id="tskip">${t('tourSkip')}</button></div></div>`;
-    pipTalk(card, 1600); move(card, 'inUp');
+    card.innerHTML = `${mekSVG('zwaai', 'tiny')}<div><p>${t(steps[i][1])}</p><div class="sbtns"><button class="btn small primary" id="tnext">${i < steps.length - 1 ? t('next') : t('letsGo')}</button><button class="btn small ghost" id="tskip">${t('tourSkip')}</button></div></div>`;
+    mekTalk(card, 1600); move(card, 'inUp');
     $('#tnext', card).onclick = () => { SND.click(); i++; draw(); };
     $('#tskip', card).onclick = end;
   };

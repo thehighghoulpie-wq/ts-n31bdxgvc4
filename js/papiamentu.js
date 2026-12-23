@@ -6,8 +6,8 @@
 
 registerSubject({
   id: 'papiamentu', name: 'Eilandmagie', school: 'Papiamentu', ico: '🏝️', place: 'strand', placeName: 'Het Eilandstrand',
-  teacher: 'yuana', teacherName: 'Shon Yuana', color: '#14A3C7', light: '#E3F7FC', dark: '#0B7A96',
-  hello: 'Bon bini! Mi ta Shon Yuana. (Welkom! Ik ben Shon Yuana.) Kom, dan leer ik je de taal van Curaçao. Dushi, hè?'
+  teacher: 'koko', teacherName: 'Tio Koko', color: '#14A3C7', light: '#E3F7FC', dark: '#0B7A96',
+  hello: 'Bon bini! Mi ta Tio Koko. (Welkom! Ik ben Tio Koko.) Kom zitten, er is soep. Dan leer ik je de taal van Curaçao. Dushi, hè?'
 });
 
 const PAP = {
@@ -40,9 +40,12 @@ const PAP_VERIFIED = new Set(['un', 'dos', 'tres', 'kuater', 'sinku', 'seis', 's
   'blou', 'maron', 'wela', 'welo', 'ruman', 'tanta', 'tio', 'keshi', 'aros', 'funchi', 'sòpi', 'webu', 'patia', 'fruta', 'kuminda', 'makaku', 'raton', 'kabai', 'kabritu',
   'luna', 'siman', 'awe', 'ayera', 'mañan', 'danki', 'kachó',
   // de-beijer.aw, Glosbe, majstro en het Handwoordenboek 1947 (alleen betekenis)
-  'bebi', 'kangreu', 'bakoba', 'primo', 'prima', 'famia', 'pan', 'pastechi', 'lechi', 'baka', 'yuana', 'oraño', 'galiña', 'flamingo', 'Bon dia', 'Bon tardi', 'Ayó', 'zonido', 'piská', 'para', 'kolebra', 'buriku', 'kòrá', 'bèrdè', 'hel', 'blanku', 'pretu', 'shinishi', 'mama', 'tata', 'yu', 'awa', 'aña',
+  'bebi', 'kangreu', 'bakoba', 'primo', 'prima', 'famia', 'pan', 'pastechi', 'lechi', 'baka', 'koko', 'oraño', 'galiña', 'flamingo', 'Bon dia', 'Bon tardi', 'Ayó', 'zonido', 'piská', 'para', 'kolebra', 'buriku', 'kòrá', 'bèrdè', 'hel', 'blanku', 'pretu', 'shinishi', 'mama', 'tata', 'yu', 'awa', 'aña',
   'djaluna', 'djamars', 'djarason', 'djaweps', 'djabièrnè', 'djasabra', 'djadumingu',
-  'yanüari', 'febrüari', 'mart', 'aprel', 'mei', 'yüni', 'yüli', 'ougùstùs', 'sèptèmber', 'òktober', 'novèmber', 'desèmber']);
+  'yanüari', 'febrüari', 'mart', 'aprel', 'mei', 'yüni', 'yüli', 'ougùstùs', 'sèptèmber', 'òktober', 'novèmber', 'desèmber',
+  // nagekeken 23-12-2026: woordenlijst Universiteit van Curaçao (11 t/m 20), Omniglot, Wikivoyage, In Your Pocket Curaçao, Relaxed Curaçao
+  'diestres', 'dieskuater', 'diessinku', 'diesseis', 'diesshete', 'diesocho', 'diesnuebe',
+  'Bon bini', 'Bon nochi', 'Masha danki', 'Danki', 'Por fabor', 'Kon ta bai?', 'Mi ta bon', 'Kon bo yama?', 'Mi yama', 'Te aworo', 'Mi tin hamber', 'Mi stima bo', 'Dushi']);
 const papStatus = p => PAP_VERIFIED.has(p) ? 'verified' : 'needs family check';
 const PAPCAT = { groeten: 'Groeten', getallen: 'Getallen', kleuren: 'Kleuren', familie: 'Familie', eten: 'Eten & drinken', dieren: 'Dieren', dagen: 'Dagen & tijd', maanden: 'Maanden', zinnen: 'Zinnetjes' };
 const ALLPAP = Object.entries(PAP).flatMap(([c, l]) => l.map(x => [...x, c]));

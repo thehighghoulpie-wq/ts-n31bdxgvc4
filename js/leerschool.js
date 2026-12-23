@@ -54,9 +54,9 @@ const LSTR = {
   checkExtra: ['Wil je het nog een keer rustig zien? Ik laat het makkelijker zien.', null, 'Shall I show it once more, a bit easier?'],
   extraH: ['Extra uitleg', null, 'Extra help'],
   zelfDone: ['Goed gewerkt!', null, 'Good work!'], zelfOf: ['{n} van {m} goed', null, '{n} of {m} right'],
-  stopNu: ['Stoppen voor nu', null, 'Stop for now'], afsluiten: ['Afsluiten met Pip', null, 'Finish with Pip'],
+  stopNu: ['Stoppen voor nu', null, 'Stop for now'], afsluiten: ['Afsluiten met Mek', null, 'Finish with Mek'],
   stopSub: ['Je mag nu stoppen. Je werk is bewaard.', null, 'You may stop now. Your work is saved.'],
-  pipVraag: ['Pip vraagt', null, 'Pip asks'], pipGoed: ['Ja! Zo is het.', null, 'Yes! That is it.'], pipOpnieuw: ['Bijna dichtbij. Kijk nog eens, tik een ander antwoord.', null, 'Look again and tap another answer.'],
+  mekVraag: ['Mek vraagt', null, 'Mek asks'], mekGoed: ['Ja! Zo is het.', null, 'Yes! That is it.'], mekOpnieuw: ['Bijna dichtbij. Kijk nog eens, tik een ander antwoord.', null, 'Look again and tap another answer.'],
   trucsH: ['Handige trucjes', null, 'Handy tricks'], trucNieuw: ['In je Trucjesboek', null, 'In your Trick book'],
   verbH: ['Een verbinding!', null, 'A connection!'], verbVraag: ['Welke past erbij?', null, 'Which one fits?'], verbKaart: ['Verbindingskaart', null, 'Connection card'], verbKijk: ['Bekijk het filmpje', null, 'Watch the film'], verbAl: ['Je kende deze verbinding al.', null, 'You already knew this connection.'],
   lesKlaar: ['Les klaar!', null, 'Lesson done!'], volgLes: ['Volgende les', null, 'Next lesson'], terugLessen: ['Naar de lessen', null, 'Back to the lessons'], naarProef: ['Meesterproef proberen', null, 'Try the Master test'],
@@ -255,7 +255,7 @@ MODELS.blokken = st => {
       cols.forEach(c => { if (spare.length && c.length < Math.ceil(avg)) c.push(spare.shift()); });
       while (spare.length) cols.reduce((m, c) => c.length < m.length ? c : m, cols[0]).push(spare.shift());
     }
-    cols.forEach((c, i) => c.forEach((b, j) => { o += kg('b' + b, x0 + i * (bw + gap), base - (j + 1) * u, `<rect class="ls-blok ${i % 2 ? 'b' : 'a'}" width="${f1(bw)}" height="${f1(u - 3)}" rx="4"/>`); }));
+    cols.forEach((c, i) => c.forEach((b, j) => { o += kg('b' + b, x0 + i * (bw + gap), base - (j + 1) * u, `<rect class="ls-blok ${i % 2 ? 'b' : 'a'}" width="${f1(bw)}" height="${f1(Math.max(u * .7, u - 3))}" rx="${u < 8 ? 1 : 4}"/>`); }));
     o += `<path class="ls-deck" d="M${x0 - 20} ${base + 2} H${x0 + tw + 20}"/>`;
     if (st.gelijk) o += kg('avg', 0, base - avg * u, `<path class="ls-zero" d="M${x0 - 24} 0 H${x0 + tw + 24}"/>` + tx(x0 + tw + 30, 5, tri(['gemiddelde', null, 'average']) + ' ' + fmt(avg), 'ls-small', 'start'));
     return o;
@@ -268,7 +268,7 @@ MODELS.blokken = st => {
   return o;
 };
 MODELS.plaats = st => {
-  const s = String(st.getal), ci = s.indexOf(','), ip = ci < 0 ? s : s.slice(0, ci), dp = ci < 0 ? '' : s.slice(ci + 1), digs = (ip + dp).split(''), L = ip.length;
+  const s = String(st.getal).replace(/\./g, ''), ci = s.indexOf(','), ip = ci < 0 ? s : s.slice(0, ci), dp = ci < 0 ? '' : s.slice(ci + 1), digs = (ip + dp).split(''), L = ip.length;
   const NM = { 0: 'eenheden', 1: 'tientallen', 2: 'honderdtallen', 3: 'duizendtallen', 4: 'tienduizendtallen', 5: 'honderdduizendtallen', 6: 'miljoenen', '-1': 'tienden', '-2': 'honderdsten', '-3': 'duizendsten' };
   const n = digs.length, cw = Math.min(78, 580 / n) * (st.uit ? 1 : .9), step = st.uit ? Math.min(96, 600 / n) : cw + 4, x0 = (MW - (n - 1) * step) / 2;
   let o = '';
@@ -570,7 +570,7 @@ function lsFrame(body, o = {}) {
   show('leerles'); window.scrollTo(0, 0);
 }
 function lsMsg(o) {
-  lsFrame(`<div class="card ls-msg center">${pipSVG(o.mood || 'blij')}<h2>${o.title}</h2>${o.text ? `<p>${o.text}</p>` : ''}${o.html || ''}<div class="ls-btns">${o.btns.map((b, i) => `<button class="btn ${b.cls || 'primary'} huge" data-i="${i}">${b.label}</button>`).join('')}</div></div>`, o);
+  lsFrame(`<div class="card ls-msg center">${mekSVG(o.mood || 'blij')}<h2>${o.title}</h2>${o.text ? `<p>${o.text}</p>` : ''}${o.html || ''}<div class="ls-btns">${o.btns.map((b, i) => `<button class="btn ${b.cls || 'primary'} huge" data-i="${i}">${b.label}</button>`).join('')}</div></div>`, o);
   $$('.ls-btns .btn', $('#leerles')).forEach(b => b.onclick = () => { SND.click(); o.btns[+b.dataset.i].fn(); });
 }
 function lsStamp(text, kind) {
@@ -655,7 +655,7 @@ function lsSkip() {
 }
 function lsMark(q, g, ci, neutral) {
   if (q.kind === 'choice') $$('#qinput .choice').forEach((b, i) => { b.disabled = true; if (neutral) { if (i === ci) b.classList.add('picked'); } else if (i === q.answer) b.classList.add('right'); else if (i === ci) b.classList.add('wrong'); });
-  if (!neutral && KINDS[q.kind] && KINDS[q.kind].mark) KINDS[q.kind].mark(q, g);
+  if (!neutral && KINDS[q.kind] && KINDS[q.kind].mark) try { KINDS[q.kind].mark(q, g && g.skip && KINDS[q.kind].guess ? KINDS[q.kind].guess() || g : g); } catch (e) { /* overgeslagen: niets om te kleuren */ }
   if (q.kind === 'tap') $$('.tw').forEach(b => { const i = +b.dataset.t; b.disabled = true; if (!neutral) { if (q.answer.includes(i)) b.classList.add('right'); else if (S.sel.has(i)) b.classList.add('wrong'); } });
   $$('#qinput button').forEach(b => { b.disabled = true; });
 }
@@ -818,23 +818,23 @@ function lsComplete(res) {
   if (lsAnimOK() && first) { confetti(60); SND.fanfare(); }
 }
 
-/* afsluiting: Pip-vraag, trucjes, verbinding */
+/* afsluiting: Mek-vraag, trucjes, verbinding */
 function lsPuzzle(o) {   // kan niet mislukken: fout = zacht opnieuw, na twee keer wijst hij het goede aan
   const sh = lsShuf(o.opties, o.goed); let wrong = 0;
-  lsFrame(`<div class="card ls-puz">${o.head ? `<div class="ls-qlab">${o.head}</div>` : ''}<div class="ls-pipq">${pipSVG('blij', 'tiny')}<div class="qtext">${esc(o.vraag || '')}</div></div>
+  lsFrame(`<div class="card ls-puz">${o.head ? `<div class="ls-qlab">${o.head}</div>` : ''}<div class="ls-mekq">${mekSVG('blij', 'tiny')}<div class="qtext">${esc(o.vraag || '')}</div></div>
     <div class="ls-opts big">${sh.opts.map((x, i) => `<button class="ls-opt" data-o="${i}">${esc(x)}</button>`).join('')}</div><div class="ls-jmsg" id="lpmsg" aria-live="polite"></div>
     <button class="btn primary huge hidden" id="lpnext">${ls('next')} →</button></div>`);
   const fin = () => { $$('.ls-opt').forEach(b => b.disabled = true); $('#lpnext').classList.remove('hidden'); $('#lpnext').onclick = o.onDone; };
   $$('.ls-opt').forEach(b => b.onclick = () => {
     const i = +b.dataset.o;
-    if (i === sh.goed) { b.classList.add('right'); b.insertAdjacentHTML('beforeend', ' ✓'); $('#lpmsg').textContent = ls('pipGoed'); SND.ok(); fin(); return; }
+    if (i === sh.goed) { b.classList.add('right'); b.insertAdjacentHTML('beforeend', ' ✓'); $('#lpmsg').textContent = ls('mekGoed'); SND.ok(); fin(); return; }
     wrong++; b.classList.add('tried'); b.disabled = true; b.insertAdjacentHTML('beforeend', ' ↻'); SND.click();
-    if (wrong >= 2) { const g = $$('.ls-opt')[sh.goed]; g.classList.add('right'); g.insertAdjacentHTML('beforeend', ' ✓'); $('#lpmsg').textContent = ls('pipGoed'); fin(); } else $('#lpmsg').textContent = ls('pipOpnieuw');
+    if (wrong >= 2) { const g = $$('.ls-opt')[sh.goed]; g.classList.add('right'); g.insertAdjacentHTML('beforeend', ' ✓'); $('#lpmsg').textContent = ls('mekGoed'); fin(); } else $('#lpmsg').textContent = ls('mekOpnieuw');
   });
 }
 function lsBKlaar() {
   const les = LEER.les, steps = [];
-  if (les.pip && les.pip.opties) steps.push(next => lsPuzzle({ head: ls('pipVraag'), vraag: les.pip.vraag, opties: les.pip.opties, goed: les.pip.goed, onDone: next }));
+  if (les.mek && les.mek.opties) steps.push(next => lsPuzzle({ head: ls('mekVraag'), vraag: les.mek.vraag, opties: les.mek.opties, goed: les.mek.goed, onDone: next }));
   const tr = lsList(les.trucs).filter(id => TRUC[id]);
   if (tr.length) steps.push(next => {
     tr.forEach(id => { lijn().trucs[id] = 1; }); save();
@@ -920,6 +920,7 @@ function leerBack() {
 PARENT.leerschool = 'class'; PARENT.trucs = 'progress'; PARENT.verbind = 'progress';
 // "Leren": de Leerschool als er lessen zijn, anders de oude uitleg
 function openLeren(key, from) {
+  if (typeof AVON !== 'undefined' && AVON[key] && from !== 'quiz') return openAvontuur(key);   // nieuw: het avontuur in 7 stappen
   if (LES[key] && LES[key].lessen && LES[key].lessen.length) openLeerschool(key); else openLesson(key, 0, from || 'class');
 }
 function openLeerschool(key) {

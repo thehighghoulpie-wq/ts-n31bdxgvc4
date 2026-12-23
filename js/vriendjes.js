@@ -1,72 +1,65 @@
 'use strict';
 /* =====================================================================
-   De vriendjes overal (cast v2 uitgebreid)
-   Elk vriendje heeft één getekend plaatje. Gevoelens maken we met beweging
-   (huppen, wiebelen, knikken) en een klein wolkje (🎉 ❓ 💭 💤), zodat ze
-   overal kunnen meedoen zonder dat er voor elke bui een nieuw plaatje is.
-   - quiz: de leraar van het vak staat naast je en reageert op je antwoord
-     (Nova bij de Toverdrank, Dax bij een Uitdaging)
-   - uitslag: Nova viert mee, of de leraar troost en moedigt aan
-   - kaart: Nova staat op de brug en vertelt grapjes
-   - Mijn Eiland: alle vijf kun je neerzetten
-   - voorlezen: ze knikken mee terwijl er gepraat wordt
-   Uit bij "minder beweging": dan alleen het wolkje.
+   De ploeg doet overal mee
+   Elk figuur kan van stemming wisselen (figEven in cast.js). Zo leven ze mee:
+   - quiz: de leraar van het vak staat naast je. Goed? Dan gaat die helemaal los.
+     Fout? Dan is er troost, en daarna uitleg. Nooit uitlachen, nooit teleurgesteld.
+     (Zap bij de Toverdrank, Ridder Blik bij een Uitdaging)
+   - uitslag: Zap viert mee, of de leraar troost en moedigt aan
+   - kaart: Mek staat op de brug en vertelt grapjes
+   - Mijn Eiland: de hele ploeg kun je neerzetten
+   Bij "minder beweging" wisselen de gezichten nog wel, maar springt er niemand.
    ===================================================================== */
 
-const CAST_BUBBLE = { cheer: '🎉', oeps: '💭', denk: '❓', wow: '❗', slaap: '💤', hart: '💜', blij: '✨', lach: '🎉' };
-const CAST_SUBJ = { rekenen: 'kiko', taal: 'maanlicht', papiamentu: 'yuana' };
+const CAST_SUBJ = { rekenen: 'knal', taal: 'slijm', papiamentu: 'koko' };
+// wat de rest van de app vraagt -> [stemming, hoe lang, en dan], beweging
+const CAST_STAND = { cheer: ['feral', 1500, 'trots'], lach: ['feral', 1500, 'lach'], blij: ['lach', 1300], oeps: ['troost', 2600, 'wijs'], denk: ['denk', 2600], wow: ['wow', 1500], slaap: ['slaap', 4000], hart: ['hart', 2200] };
 
 function castReact(box, mood) {
   const img = box && $('.cast-img', box); if (!img) return;
-  const bubble = CAST_BUBBLE[mood] || '✨';
-  if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
-  const b = document.createElement('span'); b.className = 'castbub'; b.textContent = bubble; box.appendChild(b);
-  setTimeout(() => b.remove(), 1500);
-  if (!motionOK()) return;
-  const A = {
-    cheer: [{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-22px) scale(1.08) rotate(-4deg)', offset: .3 }, { transform: 'translateY(0) scale(.96,1.04)', offset: .55 }, { transform: 'translateY(-14px) rotate(4deg)', offset: .78 }, { transform: 'translateY(0)' }],
-    oeps: [{ transform: 'rotate(0)' }, { transform: 'rotate(-6deg)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(-4deg)' }, { transform: 'rotate(0)' }],
-    blij: [{ transform: 'translateY(0)' }, { transform: 'translateY(-10px) scale(1.04)', offset: .4 }, { transform: 'translateY(0) scale(.98,1.02)' }],
-    denk: [{ transform: 'rotate(0)' }, { transform: 'rotate(-8deg) translateY(-2px)', offset: .4 }, { transform: 'rotate(-8deg) translateY(-2px)', offset: .8 }, { transform: 'rotate(0)' }],
-    slaap: [{ transform: 'translateY(0)' }, { transform: 'translateY(4px) scale(1,.97)' }, { transform: 'translateY(0)' }]
-  };
-  const key = mood === 'lach' ? 'cheer' : A[mood] ? mood : 'blij';
-  img.animate(A[key], { duration: key === 'cheer' ? 850 : key === 'denk' ? 900 : 520, easing: 'ease-out' });
+  const [st, ms, dan] = CAST_STAND[mood] || [mood, 1700];
+  const n = figZet(img, st); clearTimeout(box._fig);
+  box._fig = setTimeout(() => {
+    const x = $('.cast-img', box); if (!x || !x.isConnected || x.dataset.stand !== st) return;
+    const y = figZet(x, dan || 'blij'); if (dan) box._fig = setTimeout(() => { if (y.isConnected && y.dataset.stand === dan) figZet(y, 'blij'); }, 1500);
+  }, ms);
+  if (st === 'troost') move(n, 'think'); else if (st !== 'feral') move(n, 'pop');
 }
-// overal waar Pip een bui kreeg: staat daar een vriendje, dan reageert die
-{ const _pr = pipReact; pipReact = (box, mood, how) => { if (box && $('.cast-img', box)) return castReact(box, mood); return _pr(box, mood, how); }; }
+// overal waar Mek een bui kreeg: staat daar iemand van de ploeg, dan reageert die
+{ const _pr = mekReact; mekReact = (box, mood, how) => { if (box && $('.cast-img', box)) return castReact(box, mood); return _pr(box, mood, how); }; }
 
 /* ---------- quiz ---------- */
-const castForQuiz = () => S.challenge ? 'dax' : S.potion || !S.subject ? 'nova' : CAST_SUBJ[S.subject] || 'nova';
+const castForQuiz = () => S.challenge ? 'blik' : S.potion || !S.subject ? 'zap' : CAST_SUBJ[S.subject] || 'zap';
 function castQuizSwap() {
-  const b = $('#qpip'); if (!b) return;
+  const b = $('#qmek'); if (!b) return;
   const id = castForQuiz();
   if (b.dataset.cast !== id || !$('.cast-img', b)) { b.innerHTML = castImg(id, 'qcast cast-idle'); b.dataset.cast = id; }
 }
-{ const _rq = renderQuestion; renderQuestion = () => { _rq(); castQuizSwap(); }; }
+{ const _rq = renderQuestion; renderQuestion = () => { _rq(); castQuizSwap(); if (S.i === 1) qRoep('hoi'); else if (Math.random() < .35) qRoep('weet'); }; }
+/** De leraar op het podium roept iets terug. Bij een fout: altijd lief, nooit lachen om het kind. */
+function qRoep(soort) {
+  const b = $('#qroep'), set = QROEP[castForQuiz()]; if (!b || !set) return;
+  let z; do z = kies(set[soort]); while (set[soort].length > 1 && z === qRoep.vorig); qRoep.vorig = z;
+  b.textContent = z; b.classList.add('aan'); move(b, 'pop');
+  const f = $('#qmek .fig'); if (f) { f.classList.add('talk'); setTimeout(() => $$('#qmek .fig').forEach(x => x.classList.remove('talk')), Math.min(2600, 500 + z.length * 38)); }
+}
+{ const _fb = feedback; feedback = (ok, g, ci) => { _fb(ok, g, ci); qRoep(ok ? 'goed' : 'fout'); }; }
 
 /* ---------- uitslag ---------- */
 {
   const _rr = renderResults;
   renderResults = r => {
     _rr(r);
-    const el = $('#results'), p = $('.pipline .pip', el); if (!p) return;
-    const id = r.stars >= 2 ? 'nova' : r.stars === 0 ? 'dax' : castForQuiz();
+    const el = $('#results'), p = $('.mekline .mek', el); if (!p) return;
+    const line0 = $('.mekline', el);
+    if (r.stars === 3) { setTimeout(() => mekReact(line0, 'feral'), 600); return; }   // drie sterren: Mek zelf komt juichen
+    const id = castForQuiz();
     p.outerHTML = castImg(id, 'tiny cast-idle');
-    const line = $('.pipline', el);
-    setTimeout(() => castReact(line, r.stars >= 2 ? 'cheer' : r.stars === 0 ? 'hart' : 'blij'), 600);
+    const line = $('.mekline', el);
+    setTimeout(() => castReact(line, r.stars >= 2 ? 'cheer' : 'oeps'), 600);
   };
 }
 
-/* ---------- kaart ---------- */
-{
-  const _om = onMapShown;
-  onMapShown = el => {
-    _om(el);
-    const pj = $('#pipjoke', el); if (pj && !$('.cast-img', pj)) pj.innerHTML = castImg('nova', 'actor-cast cast-idle');
-  };
-}
-
-/* ---------- Mijn Eiland: alle vijf neerzetten ---------- */
-CAST2.forEach(c => { const it = { id: c.id, cat: 'vrienden', zone: 'land', name: c.name.replace(/^(Professor|Juf|Shon) /, ''), cast: c.id, act: 'hop' }; EI_ITEMS.push(it); EI_BY[c.id] = it; });
+/* ---------- Mijn Eiland: de ploeg neerzetten ---------- */
+CAST2.forEach(c => { const it = { id: c.id, cat: 'vrienden', zone: 'land', name: c.kort, cast: c.id, act: 'hop' }; EI_ITEMS.push(it); EI_BY[c.id] = it; });
 { const _ea = eiArt; eiArt = (it, cell) => it.cast ? `<span class="ei-av">${castImg(it.cast, 'ei-cast')}</span>` : _ea(it, cell); }

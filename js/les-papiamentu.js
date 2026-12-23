@@ -25,8 +25,8 @@ const card = (emo, txt) => `<div style="text-align:center;font-size:46px">${emo}
 const tekst = (say, emo, txt) => ({ say, model: 'tekst', st: { html: card(emo, txt) } });
 const jouwOf = (vraag, good, wrongs, pos) => { const c = place(good, wrongs, pos); return { vraag, opties: c.choices, goed: c.answer }; };
 const jouwQ = q => ({ vraag: plain(q.text), opties: q.choices, goed: q.answer });
-const LS = (id, titel, doel, warm, film, samen, check, exF, exQ, zelf, pip, vb) => {
-  const l = { id, titel, doel, warm, film, samen, check, extra: { film: exF, q: exQ }, zelf, pip };
+const LS = (id, titel, doel, warm, film, samen, check, exF, exQ, zelf, mek, vb) => {
+  const l = { id, titel, doel, warm, film, samen, check, extra: { film: exF, q: exQ }, zelf, mek };
   if (vb) l.verbinding = vb;
   return l;
 };
@@ -522,12 +522,12 @@ const fq = (i, pos) => {
 const cap0 = s => up(s);
 const fsc = (i, jouw) => Object.assign(tekst(WF[i][5], WF[i][4], 'Lees – Vertel – Check'), jouw ? { jouw } : {});
 const fj = (i, pos) => { const q = fq(i, pos); return jouwQ(q); };
-const wl = (id, titel, doel, intro, emo, f, s, c, ex, z, pip, warm) => LS(id, titel, doel, warm || [{ gen: 'papiamentu/weetjes', diff: 'easy' }, { gen: 'papiamentu/weetjes', diff: 'easy' }],
+const wl = (id, titel, doel, intro, emo, f, s, c, ex, z, mek, warm) => LS(id, titel, doel, warm || [{ gen: 'papiamentu/weetjes', diff: 'easy' }, { gen: 'papiamentu/weetjes', diff: 'easy' }],
   [tekst(intro, emo, 'Lees – Vertel – Check'), ...f.map((i, a) => fsc(i, a >= f.length - 2 ? fj(i, a) : null))],
   s.map((i, a) => ({ stap: ['Lees het weetje', 'Vertel het in eigen woorden', 'Check met het plaatje'][a], q: fq(i, a) })),
   c.map((i, a) => fq(i, a + 1)),
   [tekst(`Lees het weetje. ${WF[ex][5]}`, WF[ex][4], WF[ex][1]), fsc(ex)], [fq(ex, 0), fq(s[0], 1), fq(s[1], 2)],
-  z.map((i, a) => fq(i, a)).concat([{ gen: 'papiamentu/weetjes', diff: 'medium', n: 3 }]), pip);
+  z.map((i, a) => fq(i, a)).concat([{ gen: 'papiamentu/weetjes', diff: 'medium', n: 3 }]), mek);
 registerLes('papiamentu/weetjes', {
   aanpak: { naam: 'De Lees-Vertel-Check-aanpak', ezel: 'Lees – Vertel – Check', stappen: ['Lees het weetje', 'Vertel het in eigen woorden', 'Check met het plaatje'],
     voorbeeld: { som: 'De hoofdstad van Curaçao', regels: ['Lees het weetje: Willemstad', 'Vertel het in eigen woorden: daar staan kleurige huizen', 'Check met het plaatje 🏙️ ✓'] } },
@@ -718,13 +718,13 @@ const gpScn = (i, jouw) => {
   return [tekst(`${MG.a}: ${w} ${nw}`, '👵', w),
     Object.assign(tekst(`${MG.b} ${MG.c}: ${a} ${MG.d}!`, '🧒', `${a} (${na})`), jouw ? { jouw } : {})];
 };
-const gpLes = (id, titel, doel, idx, intro, pip) => LS(id, titel, doel,
+const gpLes = (id, titel, doel, idx, intro, mek) => LS(id, titel, doel,
   [{ gen: 'papiamentu/groeten', diff: 'easy' }, { gen: 'papiamentu/gesprekpap', diff: 'easy' }],
   [tekst(intro, '👵💬', 'Lees – Denk – Kies'), ...flat(idx.slice(0, 3).map((i, a) => gpScn(i, a > 0 ? jouwQ(gpQ(i)) : null)))],
   [{ stap: MG.a, q: gpQ(idx[0]) }, { stap: MG.b, q: gpQ(idx[1]) }, { stap: MG.c, q: gpQ(idx[2]) }],
   [gpQ(idx[3]), gpQ(idx[0], { off: 1 }), gpQ(idx[1], { off: 2 })],
   gpScn(idx[0]), [gpQ(idx[0], { k: 1 }), gpQ(idx[1], { k: 1 }), gpQ(idx[2], { k: 1 })],
-  { gen: 'papiamentu/gesprekpap', diff: 'easy', n: 6 }, pip);
+  { gen: 'papiamentu/gesprekpap', diff: 'easy', n: 6 }, mek);
 registerLes('papiamentu/gesprekpap', {
   aanpak: { naam: 'De Lees-Denk-Kies-aanpak', ezel: 'Lees – Denk – Kies', stappen: [MG.a, MG.b, MG.c],
     voorbeeld: { som: 'Bon dia!', regels: ['Lees wat Wela zegt: Bon dia!', 'Denk: wat past erbij? Een groet.', 'Kies het antwoord: Bon dia!', 'Zeg het hardop ✓'] } }, // pap: verified
